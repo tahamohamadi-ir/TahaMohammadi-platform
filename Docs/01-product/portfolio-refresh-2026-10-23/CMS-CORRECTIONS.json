@@ -1,0 +1,183 @@
+{
+  "status": "DRAFT_FOR_REVIEW",
+  "apply_automatically": false,
+  "source_precedence": "Owner instruction > source PDF facts > historical seed. Supplying sources does not authorize public disclosure of all source contents.",
+  "changes": [
+    {
+      "surface": "profile experience; Home timeline; About; CV",
+      "locales": [
+        "en",
+        "fa"
+      ],
+      "selector": {
+        "seed_content_id": "experience.mci.{locale}",
+        "seed_slug": "software-engineer-mci",
+        "organization": "MCI / Hamrahe Aval"
+      },
+      "value": {
+        "start_month": "2024-09",
+        "end_month": null,
+        "period_en": "Sep 2024–Present",
+        "period_fa": "سپتامبر ۲۰۲۴–اکنون"
+      },
+      "source": "cv-adams-current p2; technical CV p2; master CV professional experience",
+      "note": "Resolve the current record ID through authenticated CMS; do not create a duplicate from the seed slug if the live legacy row differs."
+    },
+    {
+      "surface": "profile experience; Home timeline; About; CV",
+      "locales": [
+        "en",
+        "fa"
+      ],
+      "selector": {
+        "seed_content_id": "experience.naeo.{locale}",
+        "seed_slug": "researcher-dashboard-product-designer"
+      },
+      "value": {
+        "start_month": "2023-08",
+        "end_month": "2025-08",
+        "period_en": "Aug 2023–Aug 2025 · concurrent R&D",
+        "period_fa": "اوت ۲۰۲۳–اوت ۲۰۲۵؛ پژوهش‌وتوسعهٔ هم‌زمان"
+      },
+      "source": "cv-adams-current p2; master CV"
+    },
+    {
+      "surface": "profile experience",
+      "locales": [
+        "en",
+        "fa"
+      ],
+      "selector": {
+        "seed_content_id": "experience.shaparak.{locale}"
+      },
+      "value": {
+        "start_month": "2023-12",
+        "end_month": "2024-09"
+      },
+      "source": "all supplied CV versions professional experience"
+    },
+    {
+      "surface": "profile experience",
+      "locales": [
+        "en",
+        "fa"
+      ],
+      "selector": {
+        "seed_content_id": "experience.sajaya.{locale}"
+      },
+      "value": {
+        "combined_period": "2021-09 to 2023-12",
+        "full_stack_period": "2021-09 to 2023-07",
+        "java_role_period": "2022-12 to 2023-12",
+        "overlap": true
+      },
+      "source": "master CV separate roles; current compact CV combined period",
+      "note": "Keep overlapping roles explicit; do not sum overlapping periods into total full-time years."
+    },
+    {
+      "surface": "publication",
+      "locales": [
+        "en",
+        "fa"
+      ],
+      "selector": {
+        "public_slug": "dashboard-design-data-storytelling"
+      },
+      "value": {
+        "work_status_en": "Unpublished book manuscript; scientific/editorial revision ongoing",
+        "work_status_fa": "دست‌نوشتهٔ کتاب منتشرنشده؛ در حال بازنگری علمی و ویراستاری",
+        "title_en": "Design and Engineering of Analytical Dashboards: From Meaning and Visualization to Narrative and Decision",
+        "title_fa": "طراحی و مهندسی داشبوردهای تحلیلی",
+        "scholarly_date": null
+      },
+      "source": "master CV Unpublished writing and manuscripts; supplied book PDF",
+      "note": "The old guideline and current book are versions of one work. Preserve public slug. Do not label as a published book or overwrite original AI-assistance disclosure."
+    },
+    {
+      "surface": "publication",
+      "locales": [
+        "en",
+        "fa"
+      ],
+      "selector": {
+        "public_slug": "visual-discourse-presidential-elections"
+      },
+      "value": {
+        "work_status_en": "Manuscript under revision; unpublished",
+        "work_status_fa": "دست‌نوشته در حال بازنگری؛ منتشرنشده",
+        "scholarly_date": null
+      },
+      "source": "master CV Unpublished writing and manuscripts"
+    },
+    {
+      "surface": "publication",
+      "locales": [
+        "en",
+        "fa"
+      ],
+      "selector": {
+        "public_slug": "vtd-edge-persian-nlp-to-sql"
+      },
+      "value": {
+        "work_status_en": "Technical manuscript in preparation; unpublished",
+        "work_status_fa": "دست‌نوشتهٔ فنی در حال آماده‌سازی؛ منتشرنشده",
+        "scholarly_date": null
+      },
+      "source": "master CV and current compact CV",
+      "note": "Do not infer submitted, accepted, peer reviewed or journal affiliation."
+    },
+    {
+      "surface": "education",
+      "locales": [
+        "en",
+        "fa"
+      ],
+      "selector": {
+        "new_record": "AI master's admission"
+      },
+      "value": {
+        "program_fa": "مهندسی و علم کامپیوتر — هوش مصنوعی",
+        "institution_fa": "مؤسسهٔ علوم شناختی",
+        "status_en": "Admitted; registration pending",
+        "status_fa": "پذیرفته‌شده؛ ثبت‌نام در انتظار انجام",
+        "start_date": null,
+        "end_date": null,
+        "degree_completed": false,
+        "enrolled": false
+      },
+      "source": "owner statement 2026-10-23 and private admission screenshot",
+      "note": "Do not publish screenshot, applicant identifiers, completed-degree language or an invented enrollment date. Review official English institution/program spelling before publishing English copy."
+    },
+    {
+      "surface": "public CV download",
+      "value": {
+        "selected_asset": "C:/Users/Taha/Desktop/Taha_Mohammadi_ADaMS_CV.pdf",
+        "sha256": "1506062233a57d21abb9a93d85fdf84b70560a101820a8f47a251e565f951dc4",
+        "owner_approved": true,
+        "include_phone": true,
+        "preserve_original_wording": true
+      },
+      "source": "three targeted public-facing CV candidates and two explicitly private master CVs",
+      "blocker": "Publication authorised by owner in this chat. Upload/rebuild not performed: SSH banner timeout and current admin UI renders a blank shell."
+    },
+    {
+      "surface": "EAM case study",
+      "locales": [
+        "en",
+        "fa"
+      ],
+      "value": {
+        "summary_en": "Team engineering on enterprise Java/Spring Boot services and a Persian reporting assistant using FastAPI, hybrid retrieval, controlled read-only Oracle queries and result-grounded outputs.",
+        "summary_fa": "مشارکت تیمی در سرویس‌های سازمانی Java/Spring Boot و دستیار گزارش‌گیری فارسی با FastAPI، بازیابی ترکیبی، پرس‌وجوی کنترل‌شده و فقط‌خواندنی Oracle و خروجی مبتنی بر نتیجه.",
+        "deployment_performance": "unverified",
+        "public_repository_url": null
+      },
+      "source": "owner CV; bounded review of private EAM AI reporting architecture",
+      "note": "No internal schema, identifiers, endpoints, metrics or screenshots are cleared for public disclosure by this draft. Kafka and vector databases must not be claimed as deployed EAM reporting dependencies."
+    }
+  ],
+  "publication_authorization": {
+    "desktop_cv": "Explicit owner authorisation, including phone, 2026-10-23",
+    "website_master_cv": "Owner requested completion with latest projects; create updated EN/FA site versions without overwriting private source masters."
+  }
+}

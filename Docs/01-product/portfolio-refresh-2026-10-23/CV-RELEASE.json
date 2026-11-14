@@ -1,0 +1,55 @@
+{
+  "updated_at": "2026-10-23T16:45:38.070726+00:00",
+  "selected_existing_cv": {
+    "path": "C:\\Users\\Taha\\Desktop\\Taha_Mohammadi_ADaMS_CV.pdf",
+    "sha256": "1506062233a57d21abb9a93d85fdf84b70560a101820a8f47a251e565f951dc4",
+    "owner_authorized_publication": true,
+    "include_phone_and_original_wording": true,
+    "modifications": 0
+  },
+  "website_master_versions": [
+    {
+      "locale": "en",
+      "path": "C:\\Users\\Taha\\.codex\\visualizations\\2026\\10\\23\\01a1697e-6209-7300-af2a-12e4a97cf4e0\\output\\pdf\\Taha_Mohammadi_Website_Master_CV_EN.pdf",
+      "sha256": "c997ac2863af681b1a0545eb9662c53f2c8f6f52b1add269c6e421471e3cfa19",
+      "pages": 5,
+      "links": [
+        "https://github.com/tahamohamadi-ir",
+        "https://github.com/tahamohamadi-ir/ADHD-VTD",
+        "https://github.com/tahamohamadi-ir/TahaMohammadi-platform",
+        "https://github.com/tahamohamadi-ir/hydraulic-multisensor-fusion",
+        "https://github.com/tahamohamadi-ir/image-processor",
+        "https://github.com/tahamohamadi-ir/sensor-dropout-robustness",
+        "https://github.com/tahamohamadi-ir/wearlab-watch8",
+        "https://orcid.org/0009-0006-7736-7638",
+        "https://tahamohamadi.ir/",
+        "https://www.linkedin.com/in/taha-mohammadi"
+      ],
+      "source_content": "WEBSITE-MASTER-CV.fa-en.json",
+      "publication_state": "prepared; not uploaded"
+    },
+    {
+      "locale": "fa",
+      "path": "C:\\Users\\Taha\\.codex\\visualizations\\2026\\10\\23\\01a1697e-6209-7300-af2a-12e4a97cf4e0\\output\\pdf\\Taha_Mohammadi_Website_Master_CV_FA.pdf",
+      "sha256": "2589bbe830669336a6f0b771ce98d186d94a90b2f6b7687dd953634d70cf0efa",
+      "pages": 5,
+      "links": [
+        "https://github.com/tahamohamadi-ir",
+        "https://github.com/tahamohamadi-ir/ADHD-VTD",
+        "https://github.com/tahamohamadi-ir/TahaMohammadi-platform",
+        "https://github.com/tahamohamadi-ir/hydraulic-multisensor-fusion",
+        "https://github.com/tahamohamadi-ir/image-processor",
+        "https://github.com/tahamohamadi-ir/sensor-dropout-robustness",
+        "https://github.com/tahamohamadi-ir/wearlab-watch8",
+        "https://orcid.org/0009-0006-7736-7638",
+        "https://tahamohamadi.ir/",
+        "https://www.linkedin.com/in/taha-mohammadi"
+      ],
+      "source_content": "WEBSITE-MASTER-CV.fa-en.json",
+      "publication_state": "prepared; not uploaded"
+    }
+  ],
+  "source_master_pdfs_modified": false,
+  "production_upload": "NOT_DONE: SSH timeout before authentication; browser admin shell has no login or content controls",
+  "download_routes": "Use existing authenticated CMS media/downloads; do not invent media IDs or commit uploaded PDFs into product repositories."
+}
