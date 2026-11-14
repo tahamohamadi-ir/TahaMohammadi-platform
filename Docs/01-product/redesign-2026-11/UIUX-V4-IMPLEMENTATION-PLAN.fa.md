@@ -870,4 +870,6 @@ export function useCompositionDraft(pageId: number, kind: 'story' | 'page'): {
 | P-00 ادغام شاخه‌ها | به تصمیم مالک و حل تعارض احتمالی نیاز دارد | **انجام شد** (۱۳ نوامبر): phase0 در `b15be2e` commit و در شاخهٔ `redesign/v4` ادغام شد؛ ۶۶۰ تست، build و بودجهٔ حجم سبز |
 | A-01 استخراج `useCompositionDraft` | بازآرایی کد حساس به رقابت ذخیره/تعارض، با تست‌های موجود | **انجام شد** در شاخهٔ `feat/page-builder` (commit‌نشده): `src/lib/composition/useCompositionDraft.ts`؛ ۳۷۰ تست سبز |
 | B-03 projection و B-04 قرارداد OpenAPI | چند مخزن و pinهای hash؛ اشتباه کوچک build هر سه را می‌شکند | **انجام شد** در شاخهٔ `feat/page-sections` (commit‌نشده)، همراه B-01 و B-02: ۱۴۰۵ تست سبز، قرارداد و pinهای هر سه مخزن هماهنگ |
-| بقیه (P-01 تا P-11، B-05، A-02 تا A-05) | مکانیکی و با اسکلت کد | مناسب مدل کوچک |
+| **انجام شد** (۱۴ نوامبر): B-05 (`seed_pages` در بک‌اند، commit `596e9dd`) و A-02 تا A-04 (فهرست صفحه‌ها، صفحه‌ساز، ساخت از زبان دیگر) در ادمین؛ A-05 (برداشتن آیتم‌های «Home composition» و «Landings» از ناوبری) عمداً تا بعد از انتقال محتوا (C-01) مانده |
+| **انجام شد** (۱۴ نوامبر): P-01 در شاخهٔ `redesign/v4` (commit `ad38cd4`): `publicFetch` و `content-snapshot/` و `npm run snapshot:refresh`؛ build فقط از snapshot هر ۷۶ صفحه را با محتوای واقعی می‌سازد؛ ۶۶۵ تست سبز |
+| بقیه (P-02 تا P-11) | مکانیکی و با اسکلت کد | مناسب مدل کوچک |
