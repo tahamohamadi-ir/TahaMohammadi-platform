@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Lesson reader — prototype</title>
+<!--
+  REFERENCE PROTOTYPE for LEARNING-PLAN.fa.md, task P-L00 (not production code).
+  One real lesson (Linear Algebra, ch. 4, lesson 3: linear combinations) in the v4
+  "Question to view" design system. The one showpiece is the stage: a live vector
+  plane that every step drives and that every answer is drawn on.
+  Review switches: ?lang=en  ?theme=light  ?mode=full  (or the controls on the page)
+  KaTeX comes from cdnjs here only; the site renders math at build time (P-L01).
+-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" />
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script>
+<style>
+@font-face { font-family: 'Inter Variable'; src: url('../../redesign-2026-11/prototype/fonts/InterVariable-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Vazirmatn Variable'; src: url('../../redesign-2026-11/prototype/fonts/Vazirmatn-Variable-arabic.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* ---------- tokens (copied from the v4 prototype, unchanged) ---------- */
+:root {
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+  --weight-head: 600; --tracking-head: -0.025em; --leading-head: 1.1; --leading-body: 1.65;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-base: 1rem; --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --container: 1240px;
+  --radius: 12px; --radius-sm: 8px;
+  --dur: 220ms; --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --header-h: 64px;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0B0F14; --surface: #11161D; --surface-2: #161C25; --line: #212A36;
+  --text: #E8ECF1; --muted: #8E99A8; --accent: #4FD1B5; --accent-ink: #06231D; --flag: #F2B84B;
+}
+html[data-theme='light'] {
+  color-scheme: light;
+  --bg: #F7F8FA; --surface: #FFFFFF; --surface-2: #F1F3F6; --line: #E1E5EB;
+  --text: #10151B; --muted: #5A6574; --accent: #0C8A75; --accent-ink: #FFFFFF; --flag: #B7791F;
+}
+html[lang='fa'] {
+  --font-body: 'Vazirmatn Variable', Tahoma, sans-serif;
+  --weight-head: 700; --tracking-head: 0; --leading-head: 1.45; --leading-body: 1.95;
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: var(--text-base);
+  line-height: var(--leading-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; font-weight: var(--weight-head); letter-spacing: var(--tracking-head); line-height: var(--leading-head); text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+.container { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.label { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.04em; color: var(--muted); }
+html[lang='fa'] .label { font-family: var(--font-body); font-size: var(--text-sm); letter-spacing: 0; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.katex { direction: ltr; unicode-bidi: isolate; font-size: 1.08em; white-space: nowrap; }
+.katex-display { direction: ltr; margin-block: var(--s4); overflow-x: auto; overflow-y: hidden; padding-block: 2px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- header (v4) ---------- */
+.site-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.site-header__row { display: flex; align-items: center; gap: var(--s6); min-height: var(--header-h); }
+.brand { font-weight: 600; text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
+.nav { display: flex; gap: var(--s5); margin-inline: auto; }
+.nav a { font-size: var(--text-sm); color: var(--muted); text-decoration: none; transition: color var(--dur) var(--ease); }
+.nav a:hover, .nav a[aria-current] { color: var(--text); }
+.nav a[aria-current] { box-shadow: 0 2px 0 var(--accent); }
+.tools { display: flex; gap: var(--s2); }
+.tool { font-size: var(--text-sm); min-height: 36px; padding-inline: var(--s3); border-radius: var(--radius-sm); border: 1px solid var(--line);
+  background: transparent; color: var(--muted); cursor: pointer; transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.tool:hover { color: var(--text); border-color: var(--muted); }
+@media (max-width: 940px) { .nav { display: none; } .tools { margin-inline-start: auto; } }
+
+/* ---------- buttons (v4) ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: 42px; padding-inline: var(--s5); border-radius: var(--radius-sm);
+  font-weight: 600; font-size: var(--text-sm); text-decoration: none; border: 1px solid transparent; cursor: pointer;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.btn--primary { background: var(--accent); color: var(--accent-ink); }
+.btn--primary:hover { background: color-mix(in srgb, var(--accent) 86%, var(--text)); }
+.btn--quiet { background: transparent; border-color: var(--line); color: var(--text); }
+.btn--quiet:hover { border-color: var(--muted); }
+.btn[disabled] { opacity: 0.4; cursor: default; }
+.btn--small { min-height: 34px; padding-inline: var(--s4); font-weight: 500; }
+.arrow { display: inline-block; transition: transform var(--dur) var(--ease); }
+[dir='rtl'] .arrow { transform: scaleX(-1); }
+
+/* ---------- lesson head ---------- */
+.lesson-head { padding-block: var(--s6) var(--s5); border-bottom: 1px solid var(--line); }
+.lesson-head__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); }
+.crumbs { display: flex; flex-wrap: wrap; gap: 6px; font-size: var(--text-sm); color: var(--muted); }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { color: var(--text); }
+.crumbs .sep { opacity: 0.5; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+.seg { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: var(--radius-sm); gap: 2px; }
+.seg button { border: 0; background: transparent; color: var(--muted); font-size: 0.8125rem; padding: 5px 12px; border-radius: 6px; cursor: pointer; transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
+.seg button[aria-pressed='true'] { background: var(--surface-2); color: var(--text); }
+.switch { display: inline-flex; align-items: center; gap: var(--s2); font-size: 0.8125rem; color: var(--muted); cursor: pointer; border: 0; background: none; padding: 4px 0; }
+.switch__track { width: 30px; height: 18px; border-radius: 999px; border: 1px solid var(--line); position: relative; transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.switch__track::after { content: ''; position: absolute; top: 2px; inset-inline-start: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--muted); transition: inset-inline-start var(--dur) var(--ease), background var(--dur) var(--ease); }
+.switch[aria-checked='true'] { color: var(--text); }
+.switch[aria-checked='true'] .switch__track { background: var(--accent); border-color: var(--accent); }
+.switch[aria-checked='true'] .switch__track::after { inset-inline-start: 14px; background: var(--accent-ink); }
+.lesson-title { font-size: var(--text-2xl); margin-block: var(--s4) var(--s2); }
+.lesson-meta { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); color: var(--muted); font-size: var(--text-sm); }
+.lesson-goal { color: var(--muted); max-width: 70ch; margin-block-start: var(--s2); }
+.progress { display: grid; grid-template-columns: repeat(var(--n, 5), 1fr); gap: 4px; margin-block-start: var(--s5); max-width: 420px; }
+.progress span { height: 3px; border-radius: 2px; background: var(--line); transition: background var(--dur) var(--ease); }
+.progress span.is-seen { background: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.progress span.is-current { background: var(--accent); }
+
+/* ---------- lesson body grid ---------- */
+.lesson { display: grid; grid-template-columns: 190px minmax(0, 5fr) minmax(0, 6fr); gap: var(--s6) clamp(1.5rem, 3vw, 3rem); padding-block: var(--s6) var(--s7); align-items: start; }
+.rail { position: sticky; top: calc(var(--header-h) + var(--s5)); }
+.rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.rail button { width: 100%; display: grid; grid-template-columns: 22px 1fr; gap: var(--s2); align-items: baseline; text-align: start; border: 0; background: transparent; color: var(--muted);
+  padding: 7px 10px; border-radius: var(--radius-sm); cursor: pointer; font-size: var(--text-sm); line-height: 1.45; border-inline-start: 2px solid transparent; transition: color var(--dur) var(--ease), background var(--dur) var(--ease); }
+.rail button:hover { color: var(--text); }
+.rail .n { font-variant-numeric: tabular-nums; }
+.rail li.is-seen .n { color: var(--accent); }
+.rail li.is-current button { color: var(--text); background: var(--surface); border-inline-start-color: var(--accent); border-start-start-radius: 0; border-end-start-radius: 0; }
+.rail li.is-empty { display: none; }
+
+/* narrative */
+.steps { min-width: 0; }
+.step { padding-block-end: var(--s7); }
+.step + .step { border-top: 1px solid var(--line); padding-block-start: var(--s6); }
+.step__kicker { margin-block-end: var(--s2); }
+.step__title { font-size: var(--text-xl); margin-block-end: var(--s4); }
+.step p + p, .step p + .box, .step .box + p, .step .box + .box, .step .box + .quiz, .step p + .quiz, .step .depth + p, .step .box + .depth, .step .quiz + .box { margin-block-start: var(--s4); }
+.step .do { color: var(--muted); font-size: var(--text-sm); padding-inline-start: 15px; position: relative; }
+.step .do::before { content: ''; position: absolute; inset-inline-start: 0; top: 0.75em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+html[data-mode='step'] .step { display: none; border-top: 0; padding-block-start: 0; }
+html[data-mode='step'] .step.is-current { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-mode='step'] .step.is-current { animation: rise 320ms var(--ease); }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.stepnav { display: none; align-items: center; justify-content: space-between; gap: var(--s3); padding-block-start: var(--s5); border-top: 1px solid var(--line); }
+html[data-mode='step'] .stepnav { display: flex; }
+
+/* boxes: icon + label + one side line, never a colour per type */
+.box { border-inline-start: 2px solid var(--line); padding: var(--s3) var(--s4); padding-inline-end: 0; }
+.box__label { display: flex; align-items: center; gap: var(--s2); font-size: var(--text-sm); font-weight: 600; color: var(--muted); margin-block-end: var(--s2); }
+.box__label svg { width: 14px; height: 14px; flex: none; }
+.box--definition, .box--rule { border-inline-start-color: var(--text); background: var(--surface); border-start-end-radius: var(--radius-sm); border-end-end-radius: var(--radius-sm); padding-inline-end: var(--s4); }
+.box--definition .box__label, .box--rule .box__label { color: var(--text); }
+.box--pitfall { border-inline-start-color: var(--flag); }
+.box--pitfall .box__label svg { color: var(--flag); }
+.box--summary { border-inline-start-color: var(--accent); }
+.box ul { margin: 0; padding-inline-start: 1.1em; display: grid; gap: var(--s2); }
+html[data-core='1'] [data-core='0'] { display: none !important; }
+
+/* depth tabs */
+.depth { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.depth__tabs { display: flex; gap: 2px; padding: 6px; border-bottom: 1px solid var(--line); }
+.depth__tabs button { border: 0; background: transparent; color: var(--muted); padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8125rem; }
+.depth__tabs button[aria-selected='true'] { background: var(--surface-2); color: var(--text); }
+.depth__panel { padding: var(--s4); }
+.depth__panel[hidden] { display: none; }
+
+/* solution steps */
+.sol { list-style: none; margin: var(--s4) 0 0; padding: 0; display: grid; gap: var(--s3); counter-reset: sol; }
+.sol li { display: grid; grid-template-columns: 24px 1fr; gap: var(--s2); counter-increment: sol; }
+.sol li::before { content: counter(sol); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); padding-block-start: 0.35em; }
+html[lang='fa'] .sol li::before { content: counter(sol, persian); font-family: var(--font-body); font-size: var(--text-sm); padding-block-start: 0.1em; }
+.sol li[hidden] { display: none; }
+.sol-actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-block-start: var(--s4); }
+
+/* quiz */
+.quiz { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4) var(--s5); background: var(--surface); }
+.quiz__q { font-weight: 500; }
+.quiz__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-block-start: var(--s4); }
+.field { display: inline-flex; align-items: center; gap: var(--s2); direction: ltr; }
+.field label { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--muted); }
+.field input { width: 76px; min-height: 40px; padding-inline: var(--s3); border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--bg); color: var(--text);
+  font: 500 var(--text-base) var(--font-mono); text-align: center; }
+.field input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 1px var(--accent); }
+.choices { display: grid; gap: var(--s2); margin-block-start: var(--s4); }
+.choice { display: flex; align-items: center; gap: var(--s3); padding: 9px var(--s3); border: 1px solid var(--line); border-radius: var(--radius-sm); cursor: pointer; transition: border-color var(--dur) var(--ease); }
+.choice:hover { border-color: var(--muted); }
+.choice input { accent-color: var(--accent); margin: 0; }
+.choice:has(input:checked) { border-color: var(--accent); }
+.feedback { margin-block-start: var(--s3); font-size: var(--text-sm); min-height: 1.5em; }
+.feedback.is-ok { color: var(--accent); }
+.feedback.is-no { color: var(--text); }
+.feedback.is-no::before { content: '◆ '; color: var(--flag); }
+.hintline { margin-block-start: var(--s2); font-size: var(--text-sm); color: var(--muted); }
+.hints { display: grid; gap: var(--s2); margin-block-start: var(--s3); }
+.hints p { font-size: var(--text-sm); color: var(--muted); padding-inline-start: var(--s3); border-inline-start: 1px solid var(--line); }
+details.solution { margin-block-start: var(--s3); border-top: 1px solid var(--line); padding-block-start: var(--s3); }
+details.solution summary { cursor: pointer; font-size: var(--text-sm); font-weight: 600; color: var(--muted); }
+details.solution summary:hover { color: var(--text); }
+details.solution[open] summary { margin-block-end: var(--s2); }
+
+/* ---------- stage (the one showpiece) ---------- */
+.stage-wrap { position: sticky; top: calc(var(--header-h) + var(--s5)); }
+.stage { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.stage__head { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); }
+.legend { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); direction: ltr; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); }
+.legend i { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--text); vertical-align: middle; margin-inline-end: 5px; }
+.legend i.dash { border-top-style: dashed; }
+.legend i.acc { border-top-color: var(--accent); border-top-width: 3px; }
+.legend i.flag { width: 9px; height: 9px; border: 2px solid var(--flag); border-radius: 50%; }
+.stage__plane { direction: ltr; padding: var(--s2) var(--s3) 0; }
+.stage__plane svg { display: block; width: 100%; height: auto; max-height: 62vh; touch-action: none; cursor: grab; user-select: none; }
+.stage__plane svg.no-drag { cursor: default; touch-action: pan-y; }
+.stage__plane svg:active { cursor: grabbing; }
+.sliders { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2) var(--s5); padding: var(--s3) var(--s4); direction: ltr; }
+.slider { display: grid; grid-template-columns: auto 1fr 44px; align-items: center; gap: var(--s3); }
+.slider label { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--muted); }
+.slider output { font: 500 var(--text-sm) var(--font-mono); text-align: end; font-variant-numeric: tabular-nums; color: var(--accent); }
+.slider input { width: 100%; accent-color: var(--accent); }
+.stage__foot { padding: var(--s3) var(--s4) var(--s4); border-top: 1px solid var(--line); display: grid; gap: 4px; }
+.readout { font: var(--text-sm) var(--font-mono); direction: ltr; text-align: left; font-variant-numeric: tabular-nums; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+.readout b { font-weight: 500; color: var(--accent); }
+.readout .eq { color: var(--muted); }
+.status { font-size: var(--text-sm); color: var(--muted); min-height: 1.6em; }
+.status.is-ok { color: var(--accent); }
+.status.is-off::before { content: '◆ '; color: var(--flag); }
+/* plane drawing */
+.p-grid { stroke: var(--line); stroke-width: 1; }
+.p-axis { stroke: var(--muted); stroke-width: 1; opacity: 0.7; }
+.p-tick { fill: var(--muted); font: 10px var(--font-mono); }
+.p-lat { fill: var(--accent); opacity: 0.32; }
+.p-span { stroke: var(--accent); stroke-width: 12; opacity: 0.14; stroke-linecap: round; }
+.p-base { stroke: var(--text); stroke-width: 2.25; fill: none; stroke-linecap: round; }
+.p-base.dash { stroke-dasharray: 6 5; }
+.p-base-head { fill: var(--text); }
+.p-part { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 4; fill: none; }
+.p-part-head { fill: var(--muted); }
+.p-sum { stroke: var(--accent); stroke-width: 3.5; fill: none; stroke-linecap: round; }
+.p-sum-head { fill: var(--accent); }
+.p-handle { fill: var(--bg); stroke: var(--accent); stroke-width: 2.5; }
+.p-target { fill: none; stroke: var(--flag); stroke-width: 2; }
+.p-target-dot { fill: var(--flag); }
+.p-lbl { font: 600 13px var(--font-mono); fill: var(--text); }
+.p-lbl.muted { fill: var(--muted); font-weight: 400; }
+.p-lbl.acc { fill: var(--accent); }
+.p-lbl.flag { fill: var(--flag); }
+.is-hit .p-target { stroke: var(--accent); }
+.is-hit .p-target-dot { fill: var(--accent); }
+
+/* ---------- end of lesson ---------- */
+.lesson-end { border-top: 1px solid var(--line); padding-block: var(--s7); }
+html[data-mode='step'] .lesson-end { display: none; }
+html[data-mode='step'].at-end .lesson-end { display: block; }
+.end-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s7); align-items: start; }
+.end-title { font-size: var(--text-xl); margin-block-end: var(--s4); }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
+.card { display: flex; flex-direction: column; gap: var(--s3); min-height: 190px; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.card__kind { margin: 0; }
+.card__q { font-size: var(--text-sm); flex: 1; }
+.card__a { font-size: var(--text-sm); color: var(--accent); border-top: 1px solid var(--line); padding-block-start: var(--s3); }
+.card__a[hidden] { display: none; }
+.card__actions { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.card .btn { min-height: 32px; padding-inline: var(--s3); font-size: 0.8125rem; font-weight: 500; }
+.card .btn[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); }
+.finish { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); margin-block-start: var(--s6); }
+.lessonnav { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin-block-start: var(--s7); }
+.lessonnav a { display: grid; gap: 2px; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; transition: border-color var(--dur) var(--ease); }
+.lessonnav a:hover { border-color: var(--muted); }
+.lessonnav a:last-child { text-align: end; }
+.lessonnav b { font-weight: 600; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .lesson { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .rail { position: static; grid-column: 1 / -1; min-width: 0; }
+  .rail ol { display: flex; gap: var(--s2); overflow-x: auto; scrollbar-width: none; }
+  .rail button { white-space: nowrap; border-inline-start: 0; border-bottom: 2px solid transparent; border-radius: var(--radius-sm); }
+  .rail li.is-current button { border-radius: var(--radius-sm) var(--radius-sm) 0 0; border-bottom-color: var(--accent); }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .end-grid { grid-template-columns: 1fr; gap: var(--s6); }
+}
+@media (max-width: 760px) {
+  .lesson { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+  .lesson > * { min-width: 0; }
+  .stage-wrap { order: -1; top: var(--header-h); z-index: 5; margin-inline: calc(var(--gutter) * -1); }
+  .rail { order: -2; }
+  .stage { border-radius: 0; border-inline: 0; }
+  .stage__plane svg { max-height: 34vh; }
+  .stage__head { display: none; }
+  .sliders { padding-block: var(--s2); gap: var(--s1) var(--s4); }
+  .stage__foot { padding-block: var(--s2) var(--s3); }
+  .cards { grid-template-columns: 1fr; }
+  .lessonnav { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-def" viewBox="0 0 14 14"><rect x="1.5" y="1.5" width="11" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-rule" viewBox="0 0 14 14"><rect x="1.5" y="1.5" width="11" height="11" rx="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-int" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2"/></symbol>
+  <symbol id="i-ex" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-pit" viewBox="0 0 14 14"><path d="M7 1.5 13 12.5H1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sum" viewBox="0 0 14 14"><path d="M2 4h10M2 7h10M2 10h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-task" viewBox="0 0 14 14"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container site-header__row">
+    <a class="brand" href="#" data-t="brand"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#" data-t="nav.about"></a><a href="#" data-t="nav.research"></a><a href="#" data-t="nav.projects"></a>
+      <a href="#" data-t="nav.gallery"></a><a href="#" data-t="nav.blog"></a><a href="#" aria-current="page" data-t="nav.education"></a>
+    </nav>
+    <div class="tools">
+      <button class="tool" id="lang" type="button"></button>
+      <button class="tool" id="theme" type="button"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<!-- ======================= Persian lesson ======================= -->
+<template id="lesson-fa">
+  <section class="step" data-title="دو حرکت، چند مقصد؟" data-core="0">
+    <aside class="box box--intuition"><p class="box__label"><svg><use href="#i-int"/></svg>شهود</p>
+      <p>فرض کن روی صفحه فقط دو حرکت مجاز داری: $\mathbf{u}=(2,1)$ و $\mathbf{v}=(-1,2)$. هر حرکت را می‌توانی چند بار بزنی، کوتاهش کنی یا برعکسش کنی.</p>
+      <p>پرسش این درس همین است: با این دو حرکت به کجاها می‌شود رسید، و برای رسیدن به یک نقطهٔ مشخص هر حرکت را چقدر باید زد؟</p>
+    </aside>
+    <p class="do">دو اسلایدر زیر صفحه را جابه‌جا کن و ببین پیکان حاصل کجا می‌رود.</p>
+  </section>
+
+  <section class="step" data-title="تعریف">
+    <aside class="box box--definition"><p class="box__label"><svg><use href="#i-def"/></svg>تعریف · ترکیب خطی</p>
+      <p>بردار $\mathbf{w}$ در $\mathbb{R}^n$ یک <strong>ترکیب خطی</strong> از بردارهای $\mathbf{v}_1,\dots,\mathbf{v}_k$ است اگر عددهای حقیقی $c_1,\dots,c_k$ وجود داشته باشند که
+      $$\mathbf{w}=c_1\mathbf{v}_1+c_2\mathbf{v}_2+\cdots+c_k\mathbf{v}_k.$$
+      به $c_i$ها <strong>ضریب</strong> می‌گویند.</p>
+    </aside>
+    <div class="depth" data-core="0">
+      <div class="depth__tabs" role="tablist"><button role="tab">شهودی</button><button role="tab">دقیق</button><button role="tab">تشبیه</button></div>
+      <div class="depth__panel" role="tabpanel"><p>ضریب $c_1$ می‌گوید حرکت $\mathbf{u}$ را چند بار بزنی؛ عدد منفی یعنی در جهت مخالف. پیکان حاصل جمع دو حرکت است: اول $c_1\mathbf{u}$، بعد از سرِ آن $c_2\mathbf{v}$.</p></div>
+      <div class="depth__panel" role="tabpanel"><p>ضرب اسکالر و جمع برداری مؤلفه‌به‌مؤلفه‌اند، پس $c_1\mathbf{u}+c_2\mathbf{v}=(2c_1-c_2,\;c_1+2c_2)$. ترکیب خطی همیشه از تعداد متناهی بردار ساخته می‌شود و ضریب‌ها هر عدد حقیقی می‌توانند باشند.</p></div>
+      <div class="depth__panel" role="tabpanel"><p>هر رنگ روی صفحهٔ نمایش ترکیب خطی سه نور قرمز، سبز و آبی است و ضریب‌ها شدت هر نورند. اینجا فقط دو «نور» داریم و صفحه دوبعدی است.</p></div>
+    </div>
+    <p class="do">نقطه‌های کم‌رنگ، ترکیب‌هایی با ضریب صحیح‌اند. سرِ پیکان حاصل را بکش؛ ضریب‌ها خودشان حساب می‌شوند.</p>
+  </section>
+
+  <section class="step" data-title="مثال: رسیدن به w">
+    <p class="do">قبل از باز کردن حل، سعی کن با اسلایدرها خودت به نقطهٔ $\mathbf{w}$ برسی.</p>
+    <aside class="box box--example" data-core="0"><p class="box__label"><svg><use href="#i-ex"/></svg>مثال حل‌شده</p>
+      <p>آیا $\mathbf{w}=(3,4)$ ترکیب خطی $\mathbf{u}$ و $\mathbf{v}$ است؟</p>
+      <ol class="sol" data-sol>
+        <li>معادلهٔ برداری را بنویس: $c_1(2,1)+c_2(-1,2)=(3,4)$.</li>
+        <li>مؤلفه‌به‌مؤلفه یک دستگاه می‌شود: $2c_1-c_2=3$ و $c_1+2c_2=4$.</li>
+        <li>از معادلهٔ اول $c_2=2c_1-3$. با جایگذاری در دومی: $5c_1-6=4$، پس $c_1=2$ و $c_2=1$.</li>
+        <li data-stage-c="2,1">بررسی: $2(2,1)+1(-1,2)=(3,4)$. پس بله، $\mathbf{w}=2\mathbf{u}+\mathbf{v}$.</li>
+      </ol>
+      <div class="sol-actions"><button class="btn btn--quiet btn--small" data-sol-next>گام بعدی حل</button><button class="btn btn--quiet btn--small" data-sol-all>همهٔ گام‌ها</button></div>
+    </aside>
+    <aside class="box box--pitfall"><p class="box__label"><svg><use href="#i-pit"/></svg>دام رایج</p>
+      <p>ضریب‌ها لازم نیست مثبت یا صحیح باشند. $(0,\tfrac52)$ هم ترکیب خطی همین دو بردار است، با $c_1=\tfrac12$ و $c_2=1$.</p>
+    </aside>
+  </section>
+
+  <section class="step" data-title="بررسی: نوبت تو">
+    <div class="quiz" data-quiz="numeric" data-answer="1,2" data-target="0,5">
+      <p class="quiz__q">با همین $\mathbf{u}$ و $\mathbf{v}$، برای رسیدن به $(0,5)$ ضریب‌ها چند هستند؟</p>
+      <div class="quiz__row">
+        <span class="field"><label for="q-c1">c₁ =</label><input id="q-c1" inputmode="decimal" autocomplete="off" /></span>
+        <span class="field"><label for="q-c2">c₂ =</label><input id="q-c2" inputmode="decimal" autocomplete="off" /></span>
+        <button class="btn btn--primary btn--small" data-check>بررسی کن</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <p class="hintline" hidden>معادله‌ها: $2c_1-c_2=0$ و $c_1+2c_2=5$.</p>
+    </div>
+    <p class="do">پاسخ تو روی صفحه رسم می‌شود، چه درست باشد چه نه.</p>
+  </section>
+
+  <section class="step" data-title="وقتی نمی‌شود">
+    <p>حالا دو بردار دیگر بگیر: $\mathbf{u}=(1,2)$ و $\mathbf{v}=(2,4)$. دقت کن که $\mathbf{v}=2\mathbf{u}$؛ هر دو روی یک خط‌اند.</p>
+    <p class="do">اسلایدرها را حرکت بده. هر کاری کنی، پیکان حاصل روی همان خط می‌ماند.</p>
+    <div class="quiz" data-quiz="mcq" data-answer="1">
+      <p class="box__label"><svg><use href="#i-task"/></svg>تمرین</p>
+      <p class="quiz__q">آیا $\mathbf{w}=(1,0)$ ترکیب خطی این دو بردار است؟</p>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="mcq1" value="0" />بله</label>
+        <label class="choice"><input type="radio" name="mcq1" value="1" />نه</label>
+      </div>
+      <div class="quiz__row"><button class="btn btn--primary btn--small" data-check>بررسی کن</button><button class="btn btn--quiet btn--small" data-hint>راهنما</button></div>
+      <p class="feedback" aria-live="polite"></p>
+      <div class="hints">
+        <p hidden>معادلهٔ برداری را مؤلفه‌به‌مؤلفه بنویس.</p>
+        <p hidden>معادلهٔ دوم را با دو برابرِ معادلهٔ اول مقایسه کن.</p>
+      </div>
+      <details class="solution"><summary>حل کامل</summary>
+        <p>$c_1+2c_2=1$ و $2c_1+4c_2=0$. دو برابرِ معادلهٔ اول می‌شود $2c_1+4c_2=2$ که با معادلهٔ دوم تناقض دارد. دستگاه جواب ندارد، پس $\mathbf{w}$ ترکیب خطی نیست. اما $(3,6)$ هست، و به بی‌نهایت روش: هر $c_1,c_2$ که $c_1+2c_2=3$.</p>
+      </details>
+    </div>
+    <aside class="box box--rule"><p class="box__label"><svg><use href="#i-rule"/></svg>قاعده</p>
+      <p>$\mathbf{w}$ ترکیب خطی $\mathbf{v}_1,\dots,\mathbf{v}_k$ است اگر و فقط اگر دستگاهی که ماتریس افزوده‌اش $[\,\mathbf{v}_1\;\cdots\;\mathbf{v}_k\mid\mathbf{w}\,]$ است (بردارها به‌صورت ستون) سازگار باشد.</p>
+    </aside>
+  </section>
+
+  <div class="end" data-end>
+    <aside class="box box--summary"><p class="box__label"><svg><use href="#i-sum"/></svg>جمع‌بندی</p>
+      <ul>
+        <li>ترکیب خطی یعنی جمع مضرب‌های اسکالرِ چند بردار.</li>
+        <li>پرسش «آیا $\mathbf{w}$ ترکیب خطی است؟» همان پرسش «آیا این دستگاه جواب دارد؟» است.</li>
+        <li>دو بردار ناهم‌راستا در $\mathbb{R}^2$ به هر نقطه‌ای می‌رسند و دو بردار هم‌راستا فقط به یک خط. به مجموعهٔ همهٔ نقطه‌های قابل‌رسیدن <strong>Span</strong> می‌گویند (درس ۶).</li>
+      </ul>
+    </aside>
+    <div data-cards>
+      <article class="card" data-card="c1"><p class="card__kind label">چرا</p><p class="card__q">چرا پرسش «آیا $\mathbf{w}$ ترکیب خطی $\mathbf{u}$ و $\mathbf{v}$ است؟» همان حل یک دستگاه خطی است؟</p><p class="card__a" hidden>چون $c_1\mathbf{u}+c_2\mathbf{v}=\mathbf{w}$ برای هر مؤلفه یک معادلهٔ خطی با مجهول‌های $c_1$ و $c_2$ می‌دهد.</p></article>
+      <article class="card" data-card="c2"><p class="card__kind label">جای خالی</p><p class="card__q">اگر دستگاه ____ باشد، $\mathbf{w}$ ترکیب خطی بردارها نیست.</p><p class="card__a" hidden>ناسازگار</p></article>
+      <article class="card" data-card="c3"><p class="card__kind label">کاربرد</p><p class="card__q">با $\mathbf{e}_1=(1,0)$ و $\mathbf{e}_2=(0,1)$، ضریب‌های $(-2,7)$ چیست؟</p><p class="card__a" hidden>$c_1=-2$ و $c_2=7$؛ با این دو بردار، ضریب‌ها خودِ مؤلفه‌ها هستند.</p></article>
+    </div>
+  </div>
+</template>
+
+<!-- ======================= English lesson ======================= -->
+<template id="lesson-en">
+  <section class="step" data-title="Two moves, how many places?" data-core="0">
+    <aside class="box box--intuition"><p class="box__label"><svg><use href="#i-int"/></svg>Intuition</p>
+      <p>Say you can make only two moves on the plane: $\mathbf{u}=(2,1)$ and $\mathbf{v}=(-1,2)$. You can repeat a move, shorten it or reverse it.</p>
+      <p>This lesson asks one thing: where can these two moves take you, and how much of each move gets you to a given point?</p>
+    </aside>
+    <p class="do">Move the two sliders under the plane and watch where the result arrow goes.</p>
+  </section>
+
+  <section class="step" data-title="The definition">
+    <aside class="box box--definition"><p class="box__label"><svg><use href="#i-def"/></svg>Definition · linear combination</p>
+      <p>A vector $\mathbf{w}$ in $\mathbb{R}^n$ is a <strong>linear combination</strong> of $\mathbf{v}_1,\dots,\mathbf{v}_k$ if there are real numbers $c_1,\dots,c_k$ such that
+      $$\mathbf{w}=c_1\mathbf{v}_1+c_2\mathbf{v}_2+\cdots+c_k\mathbf{v}_k.$$
+      The $c_i$ are the <strong>coefficients</strong>.</p>
+    </aside>
+    <div class="depth" data-core="0">
+      <div class="depth__tabs" role="tablist"><button role="tab">Intuitive</button><button role="tab">Precise</button><button role="tab">Analogy</button></div>
+      <div class="depth__panel" role="tabpanel"><p>$c_1$ says how many times to make move $\mathbf{u}$; a negative number means the opposite direction. The result arrow adds the two moves: first $c_1\mathbf{u}$, then $c_2\mathbf{v}$ from its tip.</p></div>
+      <div class="depth__panel" role="tabpanel"><p>Scalar multiplication and addition work component by component, so $c_1\mathbf{u}+c_2\mathbf{v}=(2c_1-c_2,\;c_1+2c_2)$. A linear combination always uses finitely many vectors, and the coefficients can be any real numbers.</p></div>
+      <div class="depth__panel" role="tabpanel"><p>Every colour on a screen is a linear combination of red, green and blue light, and the coefficients are the intensities. Here there are only two "lights" and the plane is two-dimensional.</p></div>
+    </div>
+    <p class="do">The faint dots are combinations with whole-number coefficients. Drag the tip of the result arrow; the coefficients follow.</p>
+  </section>
+
+  <section class="step" data-title="Example: reaching w">
+    <p class="do">Before opening the solution, try to reach the point $\mathbf{w}$ with the sliders.</p>
+    <aside class="box box--example" data-core="0"><p class="box__label"><svg><use href="#i-ex"/></svg>Worked example</p>
+      <p>Is $\mathbf{w}=(3,4)$ a linear combination of $\mathbf{u}$ and $\mathbf{v}$?</p>
+      <ol class="sol" data-sol>
+        <li>Write the vector equation: $c_1(2,1)+c_2(-1,2)=(3,4)$.</li>
+        <li>Component by component it becomes a system: $2c_1-c_2=3$ and $c_1+2c_2=4$.</li>
+        <li>From the first equation $c_2=2c_1-3$. Substituting into the second: $5c_1-6=4$, so $c_1=2$ and $c_2=1$.</li>
+        <li data-stage-c="2,1">Check: $2(2,1)+1(-1,2)=(3,4)$. So yes, $\mathbf{w}=2\mathbf{u}+\mathbf{v}$.</li>
+      </ol>
+      <div class="sol-actions"><button class="btn btn--quiet btn--small" data-sol-next>Next solution step</button><button class="btn btn--quiet btn--small" data-sol-all>All steps</button></div>
+    </aside>
+    <aside class="box box--pitfall"><p class="box__label"><svg><use href="#i-pit"/></svg>Common trap</p>
+      <p>Coefficients don't have to be positive or whole. $(0,\tfrac52)$ is also a linear combination of these two vectors, with $c_1=\tfrac12$ and $c_2=1$.</p>
+    </aside>
+  </section>
+
+  <section class="step" data-title="Check: your turn">
+    <div class="quiz" data-quiz="numeric" data-answer="1,2" data-target="0,5">
+      <p class="quiz__q">With the same $\mathbf{u}$ and $\mathbf{v}$, which coefficients reach $(0,5)$?</p>
+      <div class="quiz__row">
+        <span class="field"><label for="q-c1">c₁ =</label><input id="q-c1" inputmode="decimal" autocomplete="off" /></span>
+        <span class="field"><label for="q-c2">c₂ =</label><input id="q-c2" inputmode="decimal" autocomplete="off" /></span>
+        <button class="btn btn--primary btn--small" data-check>Check</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <p class="hintline" hidden>The equations: $2c_1-c_2=0$ and $c_1+2c_2=5$.</p>
+    </div>
+    <p class="do">Your answer is drawn on the plane, right or wrong.</p>
+  </section>
+
+  <section class="step" data-title="When it can't be done">
+    <p>Now take two other vectors: $\mathbf{u}=(1,2)$ and $\mathbf{v}=(2,4)$. Notice that $\mathbf{v}=2\mathbf{u}$; both lie on one line.</p>
+    <p class="do">Move the sliders. Whatever you do, the result arrow stays on that line.</p>
+    <div class="quiz" data-quiz="mcq" data-answer="1">
+      <p class="box__label"><svg><use href="#i-task"/></svg>Exercise</p>
+      <p class="quiz__q">Is $\mathbf{w}=(1,0)$ a linear combination of these two vectors?</p>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="mcq1" value="0" />Yes</label>
+        <label class="choice"><input type="radio" name="mcq1" value="1" />No</label>
+      </div>
+      <div class="quiz__row"><button class="btn btn--primary btn--small" data-check>Check</button><button class="btn btn--quiet btn--small" data-hint>Hint</button></div>
+      <p class="feedback" aria-live="polite"></p>
+      <div class="hints">
+        <p hidden>Write the vector equation component by component.</p>
+        <p hidden>Compare the second equation with twice the first.</p>
+      </div>
+      <details class="solution"><summary>Full solution</summary>
+        <p>$c_1+2c_2=1$ and $2c_1+4c_2=0$. Twice the first equation is $2c_1+4c_2=2$, which contradicts the second. The system has no solution, so $\mathbf{w}$ is not a linear combination. But $(3,6)$ is, in infinitely many ways: any $c_1,c_2$ with $c_1+2c_2=3$.</p>
+      </details>
+    </div>
+    <aside class="box box--rule"><p class="box__label"><svg><use href="#i-rule"/></svg>Rule</p>
+      <p>$\mathbf{w}$ is a linear combination of $\mathbf{v}_1,\dots,\mathbf{v}_k$ exactly when the system with augmented matrix $[\,\mathbf{v}_1\;\cdots\;\mathbf{v}_k\mid\mathbf{w}\,]$ (vectors as columns) is consistent.</p>
+    </aside>
+  </section>
+
+  <div class="end" data-end>
+    <aside class="box box--summary"><p class="box__label"><svg><use href="#i-sum"/></svg>Summary</p>
+      <ul>
+        <li>A linear combination is a sum of scalar multiples of vectors.</li>
+        <li>"Is $\mathbf{w}$ a linear combination?" is the same question as "does this system have a solution?"</li>
+        <li>Two non-parallel vectors in $\mathbb{R}^2$ reach every point; two parallel vectors reach only a line. The set of all reachable points is the <strong>span</strong> (lesson 6).</li>
+      </ul>
+    </aside>
+    <div data-cards>
+      <article class="card" data-card="c1"><p class="card__kind label">Why</p><p class="card__q">Why is "is $\mathbf{w}$ a linear combination of $\mathbf{u}$ and $\mathbf{v}$?" the same as solving a linear system?</p><p class="card__a" hidden>Because $c_1\mathbf{u}+c_2\mathbf{v}=\mathbf{w}$ gives one linear equation per component, with unknowns $c_1$ and $c_2$.</p></article>
+      <article class="card" data-card="c2"><p class="card__kind label">Fill the gap</p><p class="card__q">If the system is ____, $\mathbf{w}$ is not a linear combination of the vectors.</p><p class="card__a" hidden>inconsistent</p></article>
+      <article class="card" data-card="c3"><p class="card__kind label">Apply</p><p class="card__q">With $\mathbf{e}_1=(1,0)$ and $\mathbf{e}_2=(0,1)$, what are the coefficients of $(-2,7)$?</p><p class="card__a" hidden>$c_1=-2$ and $c_2=7$; with these two vectors the coefficients are the components.</p></article>
+    </div>
+  </div>
+</template>
+
+<script>
+(() => {
+/* ---------------- interface copy (comes from public-copy learning.* on the site) ---------------- */
+const COPY = {
+  fa: {
+    brand: 'طه محمدی', 'nav.about': 'درباره', 'nav.research': 'پژوهش', 'nav.projects': 'پروژه‌ها', 'nav.gallery': 'گالری', 'nav.blog': 'وبلاگ', 'nav.education': 'آموزش',
+    langBtn: 'EN', themeDark: 'تیره', themeLight: 'روشن',
+    crumbs: ['آموزش', 'جبر خطی مقدماتی', 'فصل ۴ · فضاهای برداری'],
+    lessonNo: 'درس ۳', title: 'ترکیب خطی', minutes: '۲۰ دقیقه', source: 'Larson، ویرایش ۸ · §4.1',
+    goal: 'بعد از این درس می‌توانی تشخیص بدهی یک بردار ترکیب خطی بردارهای دیگر هست یا نه، و ضریب‌هایش را پیدا کنی.',
+    modeStep: 'گام‌به‌گام', modeFull: 'کامل', core: 'فقط هسته', steps: 'گام‌های درس',
+    prev: 'قبلی', next: 'بعدی', toEnd: 'جمع‌بندی', stepOf: (i, n) => `گام ${fa(i)} از ${fa(n)}`,
+    stage: 'صفحهٔ بردارها', legendSum: 'حاصل', legendTarget: 'w',
+    reached: (a, b) => `رسیدی: w = ${a}u + ${b}v`, aim: 'هنوز به w نرسیدی.', offLine: 'w روی خطِ ترکیب‌ها نیست؛ با هیچ ضریبی نمی‌رسی.',
+    dragHint: 'سرِ پیکان حاصل را بکش یا اسلایدرها را حرکت بده.', noDrag: 'بردارها هم‌راستا هستند؛ فقط اسلایدرها کار می‌کنند.',
+    planeLabel: (c1, c2, x, y) => `صفحهٔ مختصات. حاصل ${c1}u + ${c2}v برابر (${x}, ${y}) است.`,
+    ok4: 'درست است: u + 2v = (0, 5).', no4: (x, y) => `ترکیب تو به (${x}, ${y}) می‌رسد، نه (0, 5). نقطه‌اش را روی صفحه ببین.`, bad: 'دو عدد وارد کن؛ کسر مثل ۱/۲ هم قبول است.',
+    ok5: 'درست. دستگاه ناسازگار است، پس هیچ ضریبی وجود ندارد.', no5: 'نه دقیقاً. یک راهنما بگیر.', pick: 'یکی از گزینه‌ها را انتخاب کن.',
+    hint: (i, n) => `راهنما (${fa(i)} از ${fa(n)})`, noMoreHints: 'راهنمای دیگری نیست',
+    endTitle: 'آنچه ماند', cardsTitle: 'کارت‌های مرور', show: 'نشان بده', hide: 'پنهان کن', add: 'افزودن به مرور', added: 'در مرور',
+    finish: 'درس را تمام کردم', finished: 'تمام شد. پیشرفت در همین مرورگر ذخیره شد.',
+    prevLesson: 'درس قبلی', nextLesson: 'درس بعدی', prevTitle: 'درس ۲ · بردارها در Rⁿ', nextTitle: 'درس ۴ · فضای برداری'
+  },
+  en: {
+    brand: 'Taha Mohammadi', 'nav.about': 'About', 'nav.research': 'Research', 'nav.projects': 'Projects', 'nav.gallery': 'Gallery', 'nav.blog': 'Blog', 'nav.education': 'Education',
+    langBtn: 'FA', themeDark: 'Dark', themeLight: 'Light',
+    crumbs: ['Education', 'Elementary linear algebra', 'Chapter 4 · Vector spaces'],
+    lessonNo: 'Lesson 3', title: 'Linear combinations', minutes: '20 min', source: 'Larson, 8th ed. · §4.1',
+    goal: 'After this lesson you can tell whether a vector is a linear combination of other vectors, and find its coefficients.',
+    modeStep: 'Step by step', modeFull: 'Full', core: 'Core only', steps: 'Lesson steps',
+    prev: 'Back', next: 'Next', toEnd: 'Summary', stepOf: (i, n) => `Step ${i} of ${n}`,
+    stage: 'Vector plane', legendSum: 'result', legendTarget: 'w',
+    reached: (a, b) => `Reached: w = ${a}u + ${b}v`, aim: 'Not at w yet.', offLine: 'w is off the line of combinations; no coefficients reach it.',
+    dragHint: 'Drag the tip of the result arrow, or move the sliders.', noDrag: 'The vectors are parallel; only the sliders work.',
+    planeLabel: (c1, c2, x, y) => `Coordinate plane. ${c1}u + ${c2}v equals (${x}, ${y}).`,
+    ok4: 'Correct: u + 2v = (0, 5).', no4: (x, y) => `Your combination lands at (${x}, ${y}), not (0, 5). See where it is on the plane.`, bad: 'Enter two numbers; fractions like 1/2 work too.',
+    ok5: 'Correct. The system is inconsistent, so no coefficients exist.', no5: 'Not quite. Take a hint.', pick: 'Choose one option.',
+    hint: (i, n) => `Hint (${i} of ${n})`, noMoreHints: 'No more hints',
+    endTitle: 'What to keep', cardsTitle: 'Review cards', show: 'Show', hide: 'Hide', add: 'Add to review', added: 'In review',
+    finish: 'I finished this lesson', finished: 'Done. Progress is saved in this browser.',
+    prevLesson: 'Previous lesson', nextLesson: 'Next lesson', prevTitle: 'Lesson 2 · Vectors in Rⁿ', nextTitle: 'Lesson 4 · Vector spaces'
+  }
+};
+const fa = (n) => new Intl.NumberFormat('fa-IR').format(n);
+
+/* ---------------- stage model: each step sets the plane ---------------- */
+const VECS = { A: { u: [2, 1], v: [-1, 2] }, B: { u: [1, 2], v: [2, 4] } };
+const STAGES = [
+  { vecs: 'A', c: [1, 1] },
+  { vecs: 'A', c: [1.5, -0.5], lattice: true },
+  { vecs: 'A', c: [0, 0], target: [3, 4] },
+  { vecs: 'A', c: [0, 0], target: [0, 5] },
+  { vecs: 'B', c: [1, 0.5], target: [1, 0], lattice: true, spanLine: true }
+];
+const X0 = -4, X1 = 6, Y0 = -3, Y1 = 7, U = 40, W = (X1 - X0) * U, H = (Y1 - Y0) * U, CMIN = -3, CMAX = 3, STEP = 0.5;
+const sx = (x) => (x - X0) * U, sy = (y) => (Y1 - y) * U;
+const num = (n) => { const r = Math.round(n * 100) / 100; return (r < 0 ? '−' : '') + String(Math.abs(r)); };
+const coef = (n) => (n === 1 ? '' : n === -1 ? '−' : num(n));
+
+/* ---------------- state ---------------- */
+const params = new URLSearchParams(location.search);
+const store = (() => { try { return JSON.parse(localStorage.getItem('lx-proto:v1') || '{}') || {}; } catch { return {}; } })();
+const save = () => { try { localStorage.setItem('lx-proto:v1', JSON.stringify(store)); } catch { /* private mode: keep in memory */ } };
+const state = {
+  lang: params.get('lang') === 'en' ? 'en' : 'fa',
+  theme: params.get('theme') === 'light' ? 'light' : 'dark',
+  mode: params.get('mode') === 'full' ? 'full' : (store.mode || 'step'),
+  core: false, step: 0, c: [1, 1], cfg: STAGES[0], tween: 0
+};
+store.seen = store.seen || []; store.cards = store.cards || [];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T = COPY[state.lang], root, observer;
+
+/* ---------------- plane drawing ---------------- */
+function arrow(x0, y0, x1, y1, cls) {
+  const ax = sx(x0), ay = sy(y0), bx = sx(x1), by = sy(y1), dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy);
+  if (len < 1) return '';
+  const ux = dx / len, uy = dy / len, hl = Math.min(11, len * 0.6), hw = hl * 0.55, tx = bx - ux * hl, ty = by - uy * hl;
+  return `<line class="${cls}" x1="${ax}" y1="${ay}" x2="${tx}" y2="${ty}"/>` +
+    `<polygon class="${cls.split(' ')[0]}-head" points="${bx},${by} ${tx - uy * hw},${ty + ux * hw} ${tx + uy * hw},${ty - ux * hw}"/>`;
+}
+function result() { const { u, v } = VECS[state.cfg.vecs]; const [a, b] = state.c; return [a * u[0] + b * v[0], a * u[1] + b * v[1]]; }
+function drawPlane() {
+  const { u, v } = VECS[state.cfg.vecs], cfg = state.cfg, [a, b] = state.c, [rx, ry] = result();
+  let s = '';
+  for (let x = X0; x <= X1; x++) s += `<line class="p-grid" x1="${sx(x)}" y1="0" x2="${sx(x)}" y2="${H}"/>`;
+  for (let y = Y0; y <= Y1; y++) s += `<line class="p-grid" x1="0" y1="${sy(y)}" x2="${W}" y2="${sy(y)}"/>`;
+  s += `<line class="p-axis" x1="0" y1="${sy(0)}" x2="${W}" y2="${sy(0)}"/><line class="p-axis" x1="${sx(0)}" y1="0" x2="${sx(0)}" y2="${H}"/>`;
+  for (let x = X0 + 1; x < X1; x++) if (x) s += `<text class="p-tick" x="${sx(x)}" y="${sy(0) + 14}" text-anchor="middle">${x}</text>`;
+  for (let y = Y0 + 1; y < Y1; y++) if (y) s += `<text class="p-tick" x="${sx(0) - 6}" y="${sy(y) + 3.5}" text-anchor="end">${y}</text>`;
+  if (cfg.spanLine) { const k = 10; s += `<line class="p-span" x1="${sx(-k * u[0])}" y1="${sy(-k * u[1])}" x2="${sx(k * u[0])}" y2="${sy(k * u[1])}"/>`; }
+  if (cfg.lattice) for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) {
+    const px = i * u[0] + j * v[0], py = i * u[1] + j * v[1];
+    if (px > X0 && px < X1 && py > Y0 && py < Y1) s += `<circle class="p-lat" cx="${sx(px)}" cy="${sy(py)}" r="2.6"/>`;
+  }
+  if (cfg.target) { const [tx, ty] = cfg.target;
+    s += `<g class="${hit() ? 'is-hit' : ''}"><circle class="p-target" cx="${sx(tx)}" cy="${sy(ty)}" r="9"/><circle class="p-target-dot" cx="${sx(tx)}" cy="${sy(ty)}" r="3"/></g>` +
+      `<text class="p-lbl flag" x="${sx(tx) + 13}" y="${sy(ty) - 9}">w (${num(tx)}, ${num(ty)})</text>`; }
+  s += arrow(0, 0, u[0], u[1], 'p-base') + arrow(0, 0, v[0], v[1], 'p-base dash');
+  s += `<text class="p-lbl" x="${sx(u[0]) + 8}" y="${sy(u[1]) + 16}">u</text><text class="p-lbl" x="${sx(v[0]) - 16}" y="${sy(v[1]) - 6}">v</text>`;
+  const mx = a * u[0], my = a * u[1];
+  s += arrow(0, 0, mx, my, 'p-part') + arrow(mx, my, rx, ry, 'p-part') + arrow(0, 0, rx, ry, 'p-sum');
+  s += `<circle class="p-handle" cx="${sx(rx)}" cy="${sy(ry)}" r="6.5"/>`;
+  return `<svg viewBox="-2 -2 ${W + 4} ${H + 4}" role="img" aria-label="${T.planeLabel(num(a), num(b), num(rx), num(ry))}" class="${det() ? '' : 'no-drag'}">${s}</svg>`;
+}
+const det = () => { const { u, v } = VECS[state.cfg.vecs]; return u[0] * v[1] - u[1] * v[0]; };
+const hit = () => { const t = state.cfg.target; if (!t) return false; const [x, y] = result(); return Math.abs(x - t[0]) < 1e-9 && Math.abs(y - t[1]) < 1e-9; };
+function onLine(p) { const { u } = VECS[state.cfg.vecs]; return Math.abs(u[0] * p[1] - u[1] * p[0]) < 1e-9; }
+
+function paintStage() {
+  const plane = root.querySelector('.stage__plane'), [a, b] = state.c, [rx, ry] = result();
+  plane.innerHTML = drawPlane();
+  root.querySelector('#c1').value = a; root.querySelector('#c2').value = b;
+  root.querySelector('#o1').textContent = num(a); root.querySelector('#o2').textContent = num(b);
+  root.querySelector('.readout').innerHTML = `<b>${num(a)}</b>·u + <b>${num(b)}</b>·v <span class="eq">=</span> (${num(rx)}, ${num(ry)})`;
+  const st = root.querySelector('.status'); st.className = 'status';
+  if (state.cfg.target && !det() && !onLine(state.cfg.target)) { st.textContent = T.offLine; st.classList.add('is-off'); }
+  else if (state.cfg.target && hit()) { st.textContent = T.reached(coef(a), coef(b)); st.classList.add('is-ok'); }
+  else if (state.cfg.target) st.textContent = T.aim;
+  else st.textContent = det() ? T.dragHint : T.noDrag;
+}
+function setC(target, animate = true) {
+  cancelAnimationFrame(state.tween);
+  const from = state.c.slice(), t0 = performance.now(), dur = 560;
+  if (!animate || reduced) { state.c = target.slice(); paintStage(); return; }
+  const tick = (now) => {
+    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    state.c = [from[0] + (target[0] - from[0]) * e, from[1] + (target[1] - from[1]) * e];
+    if (k === 1) state.c = target.slice();
+    paintStage(); if (k < 1) state.tween = requestAnimationFrame(tick);
+  };
+  state.tween = requestAnimationFrame(tick);
+}
+function setStage(i, animate = true) {
+  const next = STAGES[i], changedVecs = next.vecs !== state.cfg.vecs;
+  state.cfg = next; setC(next.c, animate && !changedVecs);
+}
+
+/* ---------------- page ---------------- */
+function render() {
+  T = COPY[state.lang];
+  const html = document.documentElement;
+  html.lang = state.lang; html.dir = state.lang === 'fa' ? 'rtl' : 'ltr';
+  html.dataset.theme = state.theme; html.dataset.mode = state.mode; html.dataset.core = state.core ? '1' : '0';
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T[el.dataset.t]; });
+  document.getElementById('lang').textContent = T.langBtn;
+  document.getElementById('theme').textContent = state.theme === 'dark' ? T.themeLight : T.themeDark;
+
+  const tpl = document.getElementById('lesson-' + state.lang).content.cloneNode(true);
+  const steps = [...tpl.querySelectorAll('.step')], end = tpl.querySelector('[data-end]');
+  const main = document.getElementById('main');
+  main.innerHTML = `
+  <div class="lesson-head"><div class="container">
+    <div class="lesson-head__top">
+      <nav class="crumbs" aria-label="breadcrumb">${T.crumbs.map((c) => `<a href="#">${c}</a>`).join('<span class="sep">/</span>')}</nav>
+      <div class="controls">
+        <div class="seg" role="group"><button data-mode="step">${T.modeStep}</button><button data-mode="full">${T.modeFull}</button></div>
+        <button class="switch" role="switch" id="core"><span class="switch__track"></span>${T.core}</button>
+      </div>
+    </div>
+    <h1 class="lesson-title"><span class="label">${T.lessonNo}</span><br>${T.title}</h1>
+    <p class="lesson-meta"><span>${T.minutes}</span><span class="ltr">${T.source}</span></p>
+    <p class="lesson-goal">${T.goal}</p>
+    <div class="progress" style="--n:${steps.length}" aria-hidden="true">${steps.map(() => '<span></span>').join('')}</div>
+  </div></div>
+  <div class="container lesson">
+    <nav class="rail" aria-label="${T.steps}"><ol>${steps.map((s, i) => `<li><button data-go="${i}"><span class="n">${state.lang === 'fa' ? fa(i + 1) : i + 1}</span><span>${s.dataset.title}</span></button></li>`).join('')}</ol></nav>
+    <div class="steps"></div>
+    <div class="stage-wrap"><div class="stage">
+      <div class="stage__head"><span class="label">${T.stage}</span>
+        <span class="legend"><span><i></i>u</span><span><i class="dash"></i>v</span><span><i class="acc"></i>${T.legendSum}</span><span><i class="flag"></i>${T.legendTarget}</span></span></div>
+      <div class="stage__plane"></div>
+      <div class="sliders">
+        <div class="slider"><label for="c1">c₁</label><input id="c1" type="range" min="${CMIN}" max="${CMAX}" step="${STEP}"><output id="o1"></output></div>
+        <div class="slider"><label for="c2">c₂</label><input id="c2" type="range" min="${CMIN}" max="${CMAX}" step="${STEP}"><output id="o2"></output></div>
+      </div>
+      <div class="stage__foot"><div class="readout"></div><p class="status" aria-live="polite"></p></div>
+    </div></div>
+  </div>
+  <section class="lesson-end"><div class="container end-grid">
+    <div><h2 class="end-title">${T.endTitle}</h2></div>
+    <div><h2 class="end-title">${T.cardsTitle}</h2></div>
+  </div></section>`;
+  root = main;
+  const stepsBox = main.querySelector('.steps');
+  steps.forEach((s, i) => {
+    s.id = 'step-' + (i + 1);
+    s.insertAdjacentHTML('afterbegin', `<p class="step__kicker label">${T.stepOf(state.lang === 'fa' ? i + 1 : i + 1, steps.length)}</p><h2 class="step__title">${s.dataset.title}</h2>`);
+    stepsBox.append(s);
+  });
+  stepsBox.insertAdjacentHTML('beforeend', `<div class="stepnav"><button class="btn btn--quiet" data-prev><span class="arrow" aria-hidden="true">←</span>${T.prev}</button><span class="label" data-count></span><button class="btn btn--primary" data-next>${T.next}<span class="arrow" aria-hidden="true">→</span></button></div>`);
+  const endCols = main.querySelectorAll('.end-grid > div');
+  endCols[0].append(end.querySelector('.box--summary'));
+  endCols[0].insertAdjacentHTML('beforeend', `<div class="finish"><button class="btn btn--primary" data-finish>${T.finish}</button><span class="label" data-finished></span></div>`);
+  const cards = end.querySelector('[data-cards]'); cards.className = 'cards'; endCols[1].append(cards);
+  cards.querySelectorAll('.card').forEach((c) => c.insertAdjacentHTML('beforeend', `<div class="card__actions"><button class="btn btn--quiet" data-flip>${T.show}</button><button class="btn btn--quiet" data-add>${T.add}</button></div>`));
+  main.querySelector('.lesson-end .container').insertAdjacentHTML('beforeend', `<nav class="lessonnav" style="grid-column:1/-1"><a href="#"><span class="label">${T.prevLesson}</span><b>${T.prevTitle}</b></a><a href="#"><span class="label">${T.nextLesson}</span><b>${T.nextTitle}</b></a></nav>`);
+
+  if (window.renderMathInElement) renderMathInElement(main, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+  wire();
+  state.cfg = STAGES[state.step]; state.c = state.cfg.c.slice();
+  goStep(state.step, false);
+  paintCards();
+}
+
+/* ---------------- behaviour ---------------- */
+function goStep(i, animate = true) {
+  const steps = [...root.querySelectorAll('.step')];
+  const visible = steps.map((s, k) => k).filter((k) => !(state.core && steps[k].dataset.core === '0'));
+  if (!visible.includes(i)) i = visible.find((k) => k > i) ?? visible[visible.length - 1];
+  state.step = i;
+  steps.forEach((s, k) => s.classList.toggle('is-current', k === i));
+  if (!store.seen.includes(i)) { store.seen.push(i); save(); }
+  root.querySelectorAll('.rail li').forEach((li, k) => { li.classList.toggle('is-current', k === i); li.classList.toggle('is-seen', store.seen.includes(k)); li.classList.toggle('is-empty', !visible.includes(k)); });
+  root.querySelectorAll('.rail button').forEach((b, k) => b.toggleAttribute('aria-current', k === i));
+  root.querySelectorAll('.progress span').forEach((p, k) => { p.className = k === i ? 'is-current' : store.seen.includes(k) ? 'is-seen' : ''; });
+  const pos = visible.indexOf(i);
+  root.querySelector('[data-prev]').disabled = pos === 0;
+  const atLast = pos === visible.length - 1;
+  root.querySelector('[data-next]').innerHTML = (atLast ? T.toEnd : T.next) + '<span class="arrow" aria-hidden="true">→</span>';
+  root.querySelector('[data-count]').textContent = T.stepOf(state.lang === 'fa' ? pos + 1 : pos + 1, visible.length);
+  document.documentElement.classList.remove('at-end');
+  setStage(i, animate);
+}
+function visibleSteps() { const steps = [...root.querySelectorAll('.step')]; return steps.map((s, k) => k).filter((k) => !(state.core && steps[k].dataset.core === '0')); }
+
+function wire() {
+  root.querySelectorAll('.seg button').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode));
+    b.onclick = () => { state.mode = b.dataset.mode; store.mode = state.mode; save(); render(); if (state.mode === 'full') scrollToStep(state.step); };
+  });
+  const core = root.querySelector('#core'); core.setAttribute('aria-checked', String(state.core));
+  core.onclick = () => { state.core = !state.core; document.documentElement.dataset.core = state.core ? '1' : '0'; core.setAttribute('aria-checked', String(state.core)); goStep(state.step, false); };
+  root.querySelectorAll('[data-go]').forEach((b) => b.onclick = () => { const i = +b.dataset.go; if (state.mode === 'full') scrollToStep(i); else { goStep(i); topOfLesson(); } });
+  root.querySelector('[data-prev]').onclick = () => { const v = visibleSteps(), p = v.indexOf(state.step); if (p > 0) { goStep(v[p - 1]); topOfLesson(); } };
+  root.querySelector('[data-next]').onclick = () => {
+    const v = visibleSteps(), p = v.indexOf(state.step);
+    if (p < v.length - 1) { goStep(v[p + 1]); topOfLesson(); }
+    else { document.documentElement.classList.add('at-end'); root.querySelector('.lesson-end').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }
+  };
+  document.onkeydown = (e) => {
+    if (state.mode !== 'step' || e.target.closest('input, textarea, [role=tab]')) return;
+    const fwd = state.lang === 'fa' ? 'ArrowLeft' : 'ArrowRight', back = state.lang === 'fa' ? 'ArrowRight' : 'ArrowLeft';
+    if (e.key === fwd) root.querySelector('[data-next]').click(); if (e.key === back) root.querySelector('[data-prev]').click();
+  };
+
+  // stage: sliders and direct drag
+  ['c1', 'c2'].forEach((id, k) => root.querySelector('#' + id).addEventListener('input', (e) => { cancelAnimationFrame(state.tween); state.c[k] = +e.target.value; paintStage(); }));
+  const plane = root.querySelector('.stage__plane');
+  let dragging = false;
+  const toWorld = (e) => { const svg = plane.querySelector('svg'), r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    return [X0 + ((e.clientX - r.left) / r.width * vb.width + vb.x) / U, Y1 - ((e.clientY - r.top) / r.height * vb.height + vb.y) / U]; };
+  const dragTo = (e) => {
+    const d = det(); if (!d) return;
+    const { u, v } = VECS[state.cfg.vecs], [x, y] = toWorld(e);
+    const snap = (n) => Math.max(CMIN, Math.min(CMAX, Math.round(n / STEP) * STEP));
+    state.c = [snap((x * v[1] - y * v[0]) / d), snap((u[0] * y - u[1] * x) / d)]; paintStage();
+  };
+  plane.onpointerdown = (e) => { if (!det()) return; dragging = true; cancelAnimationFrame(state.tween); plane.setPointerCapture(e.pointerId); dragTo(e); };
+  plane.onpointermove = (e) => { if (dragging) dragTo(e); };
+  plane.onpointerup = plane.onpointercancel = () => { dragging = false; };
+
+  // depth tabs
+  root.querySelectorAll('.depth').forEach((d) => {
+    const tabs = [...d.querySelectorAll('[role=tab]')], panels = [...d.querySelectorAll('[role=tabpanel]')];
+    const pick = (k) => { tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(j === k)); t.tabIndex = j === k ? 0 : -1; }); panels.forEach((p, j) => { p.hidden = j !== k; }); };
+    tabs.forEach((t, k) => { t.onclick = () => pick(k); t.onkeydown = (e) => { const dir = (e.key === 'ArrowRight') !== (state.lang === 'fa') ? 1 : -1;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = (k + dir + tabs.length) % tabs.length; pick(n); tabs[n].focus(); } }; });
+    pick(0);
+  });
+
+  // solution steps
+  root.querySelectorAll('[data-sol]').forEach((ol) => {
+    const items = [...ol.children]; items.forEach((li, k) => { li.hidden = k > 0; });
+    const box = ol.parentElement, next = box.querySelector('[data-sol-next]'), all = box.querySelector('[data-sol-all]');
+    const reveal = (k) => { items[k].hidden = false; if (items[k].dataset.stageC) setC(items[k].dataset.stageC.split(',').map(Number)); if (items.every((li) => !li.hidden)) { next.disabled = all.disabled = true; } };
+    next.onclick = () => { const k = items.findIndex((li) => li.hidden); if (k >= 0) reveal(k); };
+    all.onclick = () => items.forEach((li, k) => { if (li.hidden) reveal(k); });
+  });
+
+  // numeric quiz: the answer is drawn on the plane
+  root.querySelectorAll('[data-quiz=numeric]').forEach((q) => {
+    let tries = 0; const fb = q.querySelector('.feedback'), ins = q.querySelectorAll('input');
+    const parse = (s) => { s = s.trim().replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[−–]/g, '-').replace('٫', '.').replace('/', '/');
+      if (!s) return NaN; if (s.includes('/')) { const [a, b] = s.split('/').map(Number); return b ? a / b : NaN; } return Number(s); };
+    q.querySelector('[data-check]').onclick = () => {
+      const g = [...ins].map((i) => parse(i.value));
+      if (g.some(Number.isNaN)) { fb.className = 'feedback is-no'; fb.textContent = T.bad; return; }
+      const ans = q.dataset.answer.split(',').map(Number);
+      state.cfg = STAGES[state.step];
+      setC(g.map((n) => Math.max(CMIN, Math.min(CMAX, n))));
+      const { u, v } = VECS[state.cfg.vecs], x = g[0] * u[0] + g[1] * v[0], y = g[0] * u[1] + g[1] * v[1];
+      if (g.every((n, k) => Math.abs(n - ans[k]) < 1e-9)) { fb.className = 'feedback is-ok'; fb.textContent = T.ok4; }
+      else { tries++; fb.className = 'feedback is-no'; fb.textContent = T.no4(num(x), num(y)); if (tries >= 2) q.querySelector('.hintline').hidden = false; }
+    };
+    ins.forEach((i) => i.addEventListener('keydown', (e) => { if (e.key === 'Enter') q.querySelector('[data-check]').click(); }));
+  });
+
+  // mcq with a hint ladder
+  root.querySelectorAll('[data-quiz=mcq]').forEach((q) => {
+    const fb = q.querySelector('.feedback'), hints = [...q.querySelectorAll('.hints p')], hb = q.querySelector('[data-hint]');
+    const label = () => { const shown = hints.filter((h) => !h.hidden).length; hb.textContent = shown < hints.length ? T.hint(shown + 1, hints.length) : T.noMoreHints; hb.disabled = shown >= hints.length; };
+    hb.onclick = () => { const h = hints.find((p) => p.hidden); if (h) h.hidden = false; label(); }; label();
+    q.querySelector('[data-check]').onclick = () => {
+      const pick = q.querySelector('input:checked');
+      if (!pick) { fb.className = 'feedback is-no'; fb.textContent = T.pick; return; }
+      const ok = pick.value === q.dataset.answer; fb.className = 'feedback ' + (ok ? 'is-ok' : 'is-no'); fb.textContent = ok ? T.ok5 : T.no5;
+    };
+  });
+
+  // cards and finish
+  root.querySelectorAll('.card').forEach((c) => {
+    const a = c.querySelector('.card__a'), flip = c.querySelector('[data-flip]'), add = c.querySelector('[data-add]');
+    flip.onclick = () => { a.hidden = !a.hidden; flip.textContent = a.hidden ? T.show : T.hide; };
+    add.onclick = () => { const id = c.dataset.card, k = store.cards.indexOf(id); if (k < 0) store.cards.push(id); else store.cards.splice(k, 1); save(); paintCards(); };
+  });
+  root.querySelector('[data-finish]').onclick = () => { store.done = true; store.seen = [0, 1, 2, 3, 4]; save(); root.querySelector('[data-finished]').textContent = T.finished; goStep(state.step, false); };
+  if (store.done) root.querySelector('[data-finished]').textContent = T.finished;
+
+  // full mode: the step in the middle of the screen drives the stage
+  if (observer) observer.disconnect();
+  if (state.mode === 'full') {
+    observer = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { const i = +e.target.id.split('-')[1] - 1; if (i !== state.step) goStep(i); } }); }, { rootMargin: '-45% 0px -50% 0px' });
+    root.querySelectorAll('.step').forEach((s) => observer.observe(s));
+  }
+}
+function paintCards() { root.querySelectorAll('.card').forEach((c) => { const on = store.cards.includes(c.dataset.card), b = c.querySelector('[data-add]'); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? T.added : T.add; }); }
+function scrollToStep(i) { const el = root.querySelector('#step-' + (i + 1)); if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); }
+function topOfLesson() { const el = root.querySelector('.lesson'); const y = el.getBoundingClientRect().top + scrollY - 80; if (scrollY > y) scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' }); }
+
+document.getElementById('lang').onclick = () => { state.lang = state.lang === 'fa' ? 'en' : 'fa'; render(); };
+document.getElementById('theme').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = state.theme; document.getElementById('theme').textContent = state.theme === 'dark' ? T.themeLight : T.themeDark; };
+document.addEventListener('DOMContentLoaded', render);
+})();
+</script>
+</body>
+</html>

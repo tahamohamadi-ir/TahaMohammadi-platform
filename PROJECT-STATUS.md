@@ -121,6 +121,13 @@ The old public image/tag and staging discrepancies remain in dated changelog ent
 
 ## 6. Changelog
 
+### 2026-11-28
+
+| Time (−08:00) | Event |
+| ------------- | ----- |
+| 12:30 | **LEARNING PHASE 1 IMPLEMENTED ON `feat/learning` IN ALL THREE REPOS; NOT MERGED OR DEPLOYED.** Owner asked to research, build, push and merge without waiting. BACKEND `fffe622`+`3a47364`: `Chapter`, `GlossaryTerm`, course kind/source fields, lesson chapter/kind/minutes/source/objectives (migration `0034`), `lesson_text` block with a fail-closed LMD validator (`apps/composition/lmd.py`, PyYAML added), public chapters/glossary, admin `/learning` routes, `seed_learning` (pilot lesson as drafts), OpenAPI re-pinned (addendum in `Docs/03-contracts/OPENAPI-ACCEPTANCE.md`); 1440 tests pass, the pre-existing Windows-only atlas inventory test still fails. PUBLIC `fdd5bd9` (on `redesign/v4`): build-time LMD compiler with KaTeX, lesson reader (step/full modes, core-only, rail, sticky stage), quiz/vectors/cards/depth widgets, course home, course links to `/education/`; 620 tests, build and budget pass. ADMIN `606af07` (on `feat/page-builder`): course kind/source fields, chapter manager, lesson fields, two-pane LMD editor with preview; 385 tests and build pass. Plan §15/§16 and `LMD-PROMPT.fa.md` added. Production backend/admin have no deploy workflow and SSH to `taha-nl` timed out from this machine. |
+| — | **LEARNING PLAN WRITTEN; NO CODE CHANGED.** Added `Docs/01-product/learning-2026-11/LEARNING-PLAN.fa.md`: courses → chapters → lessons → steps, a Markdown + LaTeX + directive lesson format ("LMD") stored in a new `lesson_text` story block, build-time KaTeX, small custom-element widgets with static fallbacks, local progress, chapter exam, review cards and print handouts, with B-L/P-L/A-L/C-L/Q-L tasks for executor models. Evidence: live `/fa/education/` and `/en/education/` are empty (`/api/courses/*` and `/api/talks/*` return 0 items); the owner's Larson ch.3/ch.4 Word packages; Techartist Evolution, Varagh and CLI_to_API as idea sources. Owner decisions open in §13 of the plan (book-based content public or private, default reading mode, next course). |
+
 ### 2026-11-13
 
 | Time (−08:00) | Event |
