@@ -121,6 +121,12 @@ The old public image/tag and staging discrepancies remain in dated changelog ent
 
 ## 6. Changelog
 
+### 2026-11-29
+
+| Time (−08:00) | Event |
+| ------------- | ----- |
+| 00:40 | **BACKEND, ADMIN AND CONTENT DEPLOYED; SITE REBUILT.** Owner asked to deploy everything, put the data on the site and restore admin access. SSH works to the real production host **`deploy@45.195.250.145:22`** (the `taha-nl` alias, 85.192.29.196:2222, is a retired server and times out). New `deploy/deploy-platform.sh` (public-site repo) ran on the server: one-time split of the compose image variables (`cms` → `CMS_RELEASE_ID`, `admin` → `ADMIN_RELEASE_ID`, `web` keeps `RELEASE_ID`; compose and env backups beside the originals), DB backup `/home/deploy/backups/taha_prod-20261129T080414Z.sql.gz`, migrations `composition.0003` and `content.0034_learning_chapters`, `seed_learning`, cms `taha-cms-prod:prod-be-2e7f5785` (was `prod-c127860e-bddcebe`), admin `taha-admin-prod:prod-ad-5f2335cc` (was `prod-c127860e-bddcebe`). `seed_pages` created the six v4 pages; they and the pilot course/lesson were published with publication snapshots. Public-site PR #24 adds the manual **Deploy backend and admin** workflow (same `PROD_SSH_*` secrets, backup + rollback). Web redeployed by run 46241323337 (`prod-1ee6bae5`): `/fa/education/`, the course and the lesson are live; the reader, stage and sliders work in the browser, but its two small scripts took ~20 s to arrive on this connection. Owner account `taha` (superuser, TOTP confirmed, last login 2026-08-16): password reset left to the owner via `manage.py changepassword` over SSH. |
+
 ### 2026-11-28
 
 | Time (−08:00) | Event |
@@ -343,7 +349,7 @@ docker exec taha-cms-caddy-1 caddy reload --config /etc/caddy/Caddyfile --adapte
 | Thing | Location |
 | ----- | -------- |
 | Agent CMS bridge | `Back-End/scripts/cms_bridge.py`; existing account/MFA entered locally or injected into explicit process environment; cookies in memory only, no saved credentials |
-| Server SSH | `~/.ssh/config` host `taha-nl` (85.192.29.196:2222, user `deploy`) |
+| Server SSH | Production: `deploy@45.195.250.145` port 22 (key on the owner's machine; GitHub secrets `PROD_SSH_*` in the public-site repo). `~/.ssh/config` host `taha-nl` (85.192.29.196:2222) is retired |
 | Staging env | `/home/deploy/taha-cms-stage/.env.stage` (600) |
 | Production env | `/home/deploy/taha-cms-stage/.env.prod` (600) |
 | GitHub deploy secrets | `STAGING_SSH_*`, `STAGING_APP_DIR` in the PUBLIC repo |
