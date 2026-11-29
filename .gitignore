@@ -16,7 +16,10 @@
 .serena/
 /.adal/
 /.agents/
-/.claude/
+/.claude/*
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/lesson/
 /.gemini/
 /.grok/
 /.kiro/
@@ -55,3 +58,7 @@ __pycache__/
 
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/
+
+# Lesson sources and generated bundles (Learning v2 C1-02); only the README is tracked.
+/Content-Inbox/*
+!/Content-Inbox/README.md

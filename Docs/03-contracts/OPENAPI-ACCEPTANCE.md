@@ -360,3 +360,23 @@ Admin: `/learning/courses/{id}/chapters` (GET, POST), `/chapters/reorder` (POST)
 `tests/test_openapi_hash_drift.py`, `tests/test_public_openapi.py` and
 `tests/test_admin_openapi.py` pass (20 passed). Backend branch `feat/learning`; the
 public-site consumer re-pins in its own `feat/learning` branch.
+
+## Addendum 2026-11-29 — Learning v2 phase 1 (owner-directed, additive only)
+
+Public: `LessonDetailOut` gains `concepts` and `requires` (string lists). Admin:
+`/learning/courses/{id}/import/preview` (POST), `/learning/courses/{id}/import/commit`
+(POST), `/learning/lessons/{id}/review-checks` (PATCH),
+`/learning/lessons/{id}/publish-pair` (POST), `/learning/lessons/{id}/learning`
+(GET, PUT), `/learning/build-status` (GET) — 6 paths, 7 operations. Zero removals. An
+earlier same-day addendum (in `ACCEPTANCE.json`) added `ChapterRefOut.position`.
+
+| Artifact | SHA-256 (CRLF) | Paths / operations |
+| --- | --- | --- |
+| public-openapi.json | `b64803d2e9c35c0aa47912fbfcad069a86ebba48b9577592716f992f65f80f49` | 53 paths, 0.4.0 |
+| admin-openapi.json | `059b26e937b9af80d688988b2b03ce9d0330a1a2436ffd3178000e7e397e3e0a` | 90 paths, 0.1.0 |
+| endpoint-inventory.md | `ab8953ecf1e70c15c3b5230d78a915c7f136d632d4a8e11260fe43e43cbf2042` | 179 operations |
+
+`tests/test_openapi_hash_drift.py`, `tests/test_public_openapi.py` and
+`tests/test_admin_openapi.py` pass (20 passed). Backend PR
+tahamohamadi-ir/TahaMohammadi-platform-backEnd#14; the public-site consumer re-pins in
+tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite#29.

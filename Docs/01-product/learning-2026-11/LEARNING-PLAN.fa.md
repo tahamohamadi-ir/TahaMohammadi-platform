@@ -603,6 +603,8 @@ P-L00 یک کار طراحی است و بهتر است با مدل قوی‌تر
 
 ## ۱۱. محتوا و ابزار نوشتن
 
+> **قاعده از ۲۹ نوامبر ۲۰۲۶ (Learning v2 C1-04):** درس تازه = **بستهٔ LMD v2 + ورود** (ادمین «Import chapter»، پل CMS، یا `manage.py lmd_bundle_import` روی سرور)، نه فایل seed. فایل‌های `.lmd` قدیمی در `Back-End/tests/fixtures/learning/` فقط دادهٔ تست‌اند. قرارداد: [`LMD-BUNDLE-V2.md`](../../03-contracts/LMD-BUNDLE-V2.md)؛ پرامپت: [`LMD-PROMPT-V2.fa.md`](LMD-PROMPT-V2.fa.md)؛ Claude Code: `/lesson`.
+
 ### C-L01 — راهنمای نوشتن و پرامپت
 
 - `Docs/01-product/learning-2026-11/LMD-AUTHORING-GUIDE.fa.md`: §۴ به زبان ساده با یک درس نمونهٔ کامل، به‌علاوهٔ قالب ثابت درس (§۲.۲)، قاعدهٔ حق نشر (§۳.۸) و چک‌لیست قبل از انتشار.
