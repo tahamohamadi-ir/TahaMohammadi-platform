@@ -339,3 +339,24 @@ because the active version is immutable and new versions start empty. Public sch
 `tests/test_admin_openapi.py` and `tests/test_public_openapi.py` pass. Backend branch
 `feat/graph-duplicate-draft` (PR #7). The admin consumer (`duplicateGraphVersion`) already
 ships in admin-panel PR #4.
+
+## Addendum 2026-11-28 — Learning (owner-directed, additive only)
+
+Public: `CourseListOut` gains `course_kind`, `source_title`, `source_authors`,
+`source_edition`, `institution`, `term`, `lesson_count`, `chapter_count`;
+`CourseDetailOut` gains `chapters` (`ChapterOut` with published `LessonCardOut`s) and
+`glossary`; `LessonCardOut` gains `lessonKind`, `minutes`, `chapterSlug`;
+`LessonDetailOut` gains `lessonKind`, `minutes`, `sourceRef`, `objectives`, `chapter`.
+Admin: `/learning/courses/{id}/chapters` (GET, POST), `/chapters/reorder` (POST),
+`/learning/chapters/{id}` (PATCH, DELETE), `/learning/courses/{id}/glossary` (GET, POST),
+`/learning/glossary/{id}` (PATCH, DELETE) — 5 paths, 9 operations. Zero removals.
+
+| Artifact | SHA-256 (CRLF) | Paths / operations |
+| --- | --- | --- |
+| public-openapi.json | `d5ab05c2b586577de0766086f75dba5fd2f4969c79d24454e13c4ce3b1a079ed` | 53 paths, 0.4.0 |
+| admin-openapi.json | `e8bf8696a544f82a6d8fdc258e385bddbeeff3cc37648872d245e6925c3ea222` | 84 paths, 0.1.0 |
+| endpoint-inventory.md | `da99476693acabd63080e0a1870622f7c71a21110f9e4a07bdd1723b2a7e8535` | 172 operations |
+
+`tests/test_openapi_hash_drift.py`, `tests/test_public_openapi.py` and
+`tests/test_admin_openapi.py` pass (20 passed). Backend branch `feat/learning`; the
+public-site consumer re-pins in its own `feat/learning` branch.

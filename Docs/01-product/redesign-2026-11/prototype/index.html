@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Taha Mohammadi — UI/UX v4 reference prototype</title>
+<!--
+  REFERENCE PROTOTYPE for UIUX-V4-IMPLEMENTATION-PLAN.fa.md (not production code).
+  Direction "Question to view": calm, ordered, one accent. The only showpiece is the
+  hero panel that turns a question into a checked query and a chart, which is the
+  thread through the owner's work (Persian Text-to-SQL, dashboards, anomaly detection).
+  Review switches: ?lang=fa  ?theme=light   (or the two buttons in the header)
+-->
+<style>
+@font-face { font-family: 'Inter Variable'; src: url('fonts/InterVariable-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Vazirmatn Variable'; src: url('fonts/Vazirmatn-Variable-arabic.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* ---------- tokens ---------- */
+:root {
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+  --weight-head: 600; --tracking-head: -0.025em; --leading-head: 1.1; --leading-body: 1.65;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-base: 1rem; --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+  --text-display: clamp(2.25rem, 1.2rem + 3.4vw, 3.75rem);
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px;
+  --section-y: clamp(4rem, 3rem + 4.5vw, 7.5rem);
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --container: 1160px;
+  --radius: 12px; --radius-sm: 8px;
+  --dur: 220ms; --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0B0F14; --surface: #11161D; --surface-2: #161C25; --line: #212A36;
+  --text: #E8ECF1; --muted: #8E99A8; --accent: #4FD1B5; --accent-ink: #06231D; --flag: #F2B84B;
+}
+html[data-theme='light'] {
+  color-scheme: light;
+  --bg: #F7F8FA; --surface: #FFFFFF; --surface-2: #F1F3F6; --line: #E1E5EB;
+  --text: #10151B; --muted: #5A6574; --accent: #0C8A75; --accent-ink: #FFFFFF; --flag: #B7791F;
+}
+html[lang='fa'] {
+  --font-body: 'Vazirmatn Variable', Tahoma, sans-serif;
+  --weight-head: 700; --tracking-head: 0; --leading-head: 1.45; --leading-body: 1.95;
+  --text-display: clamp(2rem, 1.1rem + 2.8vw, 3.25rem);
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: var(--text-base);
+  line-height: var(--leading-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; font-weight: var(--weight-head); letter-spacing: var(--tracking-head); line-height: var(--leading-head); text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+.container { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.label { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.04em; color: var(--muted); }
+html[lang='fa'] .label { font-family: var(--font-body); font-size: var(--text-sm); letter-spacing: 0; }
+
+/* ---------- header ---------- */
+.site-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.site-header__row { display: flex; align-items: center; gap: var(--s6); min-height: 64px; }
+.brand { font-weight: 600; text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
+.nav { display: flex; gap: var(--s5); margin-inline: auto; }
+.nav a { font-size: var(--text-sm); color: var(--muted); text-decoration: none; transition: color var(--dur) var(--ease); }
+.nav a:hover { color: var(--text); }
+.tools { display: flex; gap: var(--s2); }
+.tool { font: inherit; font-size: var(--text-sm); min-height: 36px; padding-inline: var(--s3); border-radius: var(--radius-sm); border: 1px solid var(--line);
+  background: transparent; color: var(--muted); cursor: pointer; transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.tool:hover { color: var(--text); border-color: var(--muted); }
+@media (max-width: 940px) { .nav { display: none; } .tools { margin-inline-start: auto; } }
+
+/* ---------- buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: 46px; padding-inline: var(--s5); border-radius: var(--radius-sm);
+  font-weight: 600; font-size: var(--text-sm); text-decoration: none; border: 1px solid transparent; transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.btn--primary { background: var(--accent); color: var(--accent-ink); }
+.btn--primary:hover { background: color-mix(in srgb, var(--accent) 86%, var(--text)); }
+.btn--quiet { border-color: var(--line); color: var(--text); }
+.btn--quiet:hover { border-color: var(--muted); }
+.arrow { display: inline-block; transition: transform var(--dur) var(--ease); }
+[dir='rtl'] .arrow { transform: scaleX(-1); }
+.btn:hover .arrow, .row:hover .arrow { transform: translateX(3px); }
+[dir='rtl'] .btn:hover .arrow, [dir='rtl'] .row:hover .arrow { transform: scaleX(-1) translateX(3px); }
+
+/* ---------- hero ---------- */
+.hero { padding-block: clamp(3rem, 2rem + 5vw, 6.5rem); position: relative; isolation: isolate; }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(var(--line) 1px, transparent 1.5px); background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 70% 80% at 72% 45%, #000 0%, transparent 72%); -webkit-mask-image: radial-gradient(ellipse 70% 80% at 72% 45%, #000 0%, transparent 72%); }
+[dir='rtl'] .hero::before { transform: scaleX(-1); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.hero__grid > * { min-width: 0; }
+.status { display: inline-flex; align-items: center; gap: var(--s2); padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: var(--text-sm); color: var(--muted); }
+.status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.hero__title { font-size: var(--text-display); margin-block: var(--s5) var(--s5); }
+.hero__title em { font-style: normal; color: var(--accent); }
+.hero__lead { font-size: var(--text-lg); color: var(--muted); max-width: 46ch; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-block-start: var(--s6); }
+@media (max-width: 940px) { .hero__grid { grid-template-columns: 1fr; } .hero__actions .btn { flex: 1 1 auto; } }
+
+/* ---------- question-to-view panel (signature) ---------- */
+.q2v { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.q2v__tabs { display: flex; gap: 2px; padding: var(--s2); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.q2v__tabs::-webkit-scrollbar { display: none; }
+.q2v__tab { font: inherit; font-size: 0.8125rem; white-space: nowrap; padding: 7px 10px; border-radius: var(--radius-sm); border: 0; flex: 1 0 auto; background: transparent; color: var(--muted); cursor: pointer;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
+.q2v__tab:hover { color: var(--text); }
+.q2v__tab[aria-selected='true'] { background: var(--surface-2); color: var(--text); }
+.q2v__ask { padding: var(--s4) var(--s5) var(--s3); display: grid; gap: var(--s2); }
+.q2v__question { font-size: var(--text-lg); font-weight: 500; min-height: 1.7em; }
+.q2v__caret { display: inline-block; width: 2px; height: 1.1em; background: var(--accent); vertical-align: text-bottom; margin-inline-start: 2px; }
+.q2v__sql { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); direction: ltr; text-align: left; min-height: 1.6em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.q2v__sql b { font-weight: 400; color: var(--accent); }
+.q2v__chart { padding-inline: var(--s3); direction: ltr; }
+.q2v__chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.q2v__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s4); padding: var(--s3) var(--s5) var(--s4); border-top: 1px solid var(--line); }
+.q2v__check { color: var(--accent); }
+.q2v__readout { font-variant-numeric: tabular-nums; direction: ltr; font-family: var(--font-mono); }
+.c-grid { stroke: var(--line); stroke-width: 1; }
+.c-tick { fill: var(--muted); font: 11px var(--font-mono); }
+.c-band { fill: var(--accent); opacity: 0.12; }
+.c-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.c-bar { fill: var(--accent); opacity: 0.85; }
+.c-flag { fill: var(--flag); }
+.c-gap { fill: var(--flag); opacity: 0.14; }
+.c-eeg { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linejoin: round; }
+.c-eeg:nth-of-type(even) { opacity: 0.6; }
+.r-floor { stroke: var(--line); stroke-width: 1; }
+.r-reach { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 6; }
+.r-link { fill: none; stroke: var(--text); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--dur) var(--ease); }
+.r-joint { fill: var(--bg); stroke: var(--text); stroke-width: 2.5; }
+.r-base { fill: var(--surface-2); stroke: var(--line); }
+.r-obst { fill: var(--flag); fill-opacity: 0.16; stroke: var(--flag); stroke-width: 1.5; }
+.r-target { fill: none; stroke: var(--accent); stroke-width: 2; }
+.r-target-dot { fill: var(--accent); }
+.is-blocked .r-link { stroke: var(--flag); }
+.is-blocked .r-target { stroke: var(--flag); }
+.is-blocked .r-target-dot { fill: var(--flag); }
+.q2v__chart svg.is-arm { cursor: crosshair; touch-action: none; }
+.c-cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; }
+.c-dot { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
+@media (prefers-reduced-motion: no-preference) {
+  .q2v__caret { animation: blink 1s steps(2) infinite; }
+  .is-live .c-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 900ms var(--ease) forwards; }
+  .is-live .c-band, .is-live .c-gap, .is-live circle.c-flag { opacity: 0; animation: fade 500ms var(--ease) 600ms forwards; }
+  .is-live .c-band { animation-name: fade-band; }
+  .is-live .c-gap { animation-name: fade-gap; }
+  .is-live .c-bar { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); animation: grow 600ms var(--ease) forwards; animation-delay: calc(var(--i) * 45ms); }
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 28%; }
+  }
+}
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fade { to { opacity: 1; } }
+@keyframes fade-band { to { opacity: 0.12; } }
+@keyframes fade-gap { to { opacity: 0.14; } }
+@keyframes grow { to { transform: scaleY(1); } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* ---------- sections ---------- */
+.section { padding-block: var(--section-y); border-top: 1px solid var(--line); }
+.section__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s4); margin-block-end: var(--s7); }
+.section__title { font-size: var(--text-2xl); }
+.section__more { font-size: var(--text-sm); color: var(--muted); text-decoration: none; }
+.section__more:hover { color: var(--accent); }
+
+/* area filter */
+.filters { display: flex; flex-wrap: wrap; gap: var(--s2); margin-block-end: var(--s5); }
+.chip { font: inherit; font-size: var(--text-sm); padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), background var(--dur) var(--ease); }
+.chip:hover { color: var(--text); border-color: var(--muted); }
+.chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.row[hidden] { display: none; }
+.rows__count { margin-block-start: var(--s4); }
+
+/* work: quiet rows */
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.row { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; gap: var(--s6); align-items: baseline;
+  padding: var(--s5) var(--s3); margin-inline: calc(var(--s3) * -1); border-bottom: 1px solid var(--line); transition: background var(--dur) var(--ease); }
+.row:hover { background: var(--surface); }
+.row__title { font-size: var(--text-xl); }
+.row__title a { text-decoration: none; }
+.row__title a::after { content: ''; position: absolute; inset: 0; }
+.row__meta { margin-block-start: var(--s2); }
+.row__summary { color: var(--muted); }
+.row__go { color: var(--muted); }
+.row:hover .row__go { color: var(--accent); }
+@media (max-width: 760px) { .row { grid-template-columns: 1fr; gap: var(--s2); } .row__go { display: none; } }
+
+/* domains: four equal columns */
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s7) var(--s6); }
+.col { transition: border-color var(--dur) var(--ease); }
+.col:hover { border-top-color: var(--accent); }
+.col { border-top: 1px solid var(--line); padding-block-start: var(--s4); }
+.col__title { font-size: var(--text-lg); margin-block-end: var(--s3); }
+.col ul { margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: var(--text-sm); display: grid; gap: 6px; }
+@media (max-width: 940px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .cols { grid-template-columns: 1fr; } }
+
+/* journey */
+.journey { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.journey li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--s5); padding-block: var(--s4); border-bottom: 1px solid var(--line); align-items: baseline; }
+.journey b { font-weight: 600; display: block; }
+.journey span { color: var(--muted); font-size: var(--text-sm); }
+.journey .when { font-variant-numeric: tabular-nums; }
+@media (max-width: 620px) { .journey li { grid-template-columns: 1fr; gap: 2px; } }
+
+/* contact */
+.contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s5);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 3rem); }
+.contact__title { font-size: var(--text-2xl); max-width: 20ch; }
+.contact .hero__actions { margin: 0; }
+.site-footer { border-top: 1px solid var(--line); padding-block: var(--s6); color: var(--muted); font-size: var(--text-sm); }
+.site-footer__row { display: flex; flex-wrap: wrap; gap: var(--s4); justify-content: space-between; }
+.site-footer a { text-decoration: none; }
+.site-footer a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container site-header__row">
+    <a class="brand" href="#" data-t="brand"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#journey" data-t="nav.about"></a>
+      <a href="#domains" data-t="nav.research"></a>
+      <a href="#work" data-t="nav.projects"></a>
+      <a href="#" data-t="nav.gallery"></a>
+      <a href="#" data-t="nav.blog"></a>
+      <a href="#" data-t="nav.education"></a>
+    </nav>
+    <div class="tools">
+      <button class="tool" id="lang" type="button"></button>
+      <button class="tool" id="theme" type="button"></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- page_hero -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <p class="status" data-t="hero.status"></p>
+        <h1 class="hero__title" data-h="hero.title"></h1>
+        <p class="hero__lead" data-t="hero.lead"></p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#work"><span data-t="hero.primary"></span><span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--quiet" href="#" data-t="hero.secondary"></a>
+        </div>
+      </div>
+      <div id="q2v-slot"></div>
+    </div>
+  </section>
+
+  <!-- featured_work -->
+  <section class="section" id="work">
+    <div class="container">
+      <div class="section__head reveal">
+        <h2 class="section__title" data-t="work.title"></h2>
+        <a class="section__more" href="#"><span data-t="work.more"></span> <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="filters" id="filters" role="group"></div>
+      <ul class="rows" id="work-list"></ul>
+      <p class="rows__count label" id="work-count" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- domains -->
+  <section class="section" id="domains">
+    <div class="container">
+      <div class="section__head reveal"><h2 class="section__title" data-t="domains.title"></h2></div>
+      <div class="cols reveal" id="domain-list"></div>
+    </div>
+  </section>
+
+  <!-- journey -->
+  <section class="section" id="journey">
+    <div class="container">
+      <div class="section__head reveal">
+        <h2 class="section__title" data-t="journey.title"></h2>
+        <a class="section__more" href="#"><span data-t="journey.more"></span> <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <ol class="journey" id="journey-list"></ol>
+    </div>
+  </section>
+
+  <!-- cta_band -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact reveal">
+        <h2 class="contact__title" data-t="cta.title"></h2>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#"><span data-t="cta.primary"></span><span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--quiet" href="#" data-t="cta.secondary"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__row">
+    <span data-t="footer.left"></span>
+    <span><a href="https://github.com/tahamohamadi-ir">GitHub</a> · <a href="https://www.linkedin.com/in/taha-mohammadi">LinkedIn</a> · <a href="https://orcid.org/0009-0006-7736-7638">ORCID</a></span>
+  </div>
+</footer>
+
+<script>
+/* Sample copy for layout review, drawn from the live site and the owner's CVs.
+   FA lines are from the Persian CV or DRAFT translations. Final text is written in the CMS.
+   The three panel questions and their numbers are ILLUSTRATIVE, not results. */
+const COPY = {
+  en: {
+    brand: 'Taha Mohammadi',
+    'nav.about': 'About', 'nav.research': 'Research', 'nav.projects': 'Projects', 'nav.gallery': 'Gallery', 'nav.blog': 'Blog', 'nav.education': 'Education',
+    'hero.status': 'Open to funded PhD positions, 2027',
+    'hero.title': 'From a question to an answer you can <em>check</em>.',
+    'hero.lead': 'Software engineer and applied AI researcher. I work where people meet data and machines: language interfaces, health and sensor signals, robotics, and the dashboards people use to decide.',
+    'hero.primary': 'See the projects', 'hero.secondary': 'Download CV',
+    checked: 'validated, read-only', note: 'illustrative data', nodata: 'no data', flagged: 'flagged',
+    views: [
+      { tab: 'Ask in Persian', q: 'میانگین خواب من در هفتهٔ گذشته؟', rtl: true, sql: "SELECT day, AVG(hours) FROM sleep_log WHERE day >= date('now','-7 day') GROUP BY day", kind: 'bars', unit: ' h' },
+      { tab: 'Find the anomaly', q: 'Which days did traffic fall outside the expected range?', sql: 'SELECT day, traffic, expected_low, expected_high FROM site_daily WHERE site_id = :site', kind: 'band', unit: '' },
+      { tab: 'Brain signal', q: 'Show the last four seconds of four EEG channels.', sql: 'SELECT ts, fp1, fp2, c3, c4 FROM eeg_stream WHERE ts >= :now - 4', kind: 'eeg', unit: '' },
+      { tab: 'Robot arm', q: 'Can the arm reach this point without touching the obstacle?', sql: 'plan(target = pointer, avoid = obstacle)  -- move the pointer over the scene', kind: 'arm', unit: '' },
+      { tab: 'Wearable sensor', q: 'Where are the gaps in the heart-rate stream?', sql: 'SELECT ts, ppg FROM watch_stream WHERE session_id = :session ORDER BY ts', kind: 'gaps', unit: '' },
+    ],
+    reach: 'reachable', blocked: 'blocked by obstacle', far: 'out of reach', live: 'live · 4 channels',
+    all: 'All', shown: (n, t) => `${n} of ${t} projects`,
+    areas: ['Language and data', 'Human-computer interaction', 'AI in healthcare', 'Robotics', 'Machine learning'],
+    'work.title': 'Selected projects', 'work.more': 'All projects',
+    work: [
+      ['PARS-SQL / VTD-Edge', 'Persian Text-to-SQL with local language models, schema grounding, query validation, and read-only execution.', 'Research prototype', [0, 2]],
+      ['Information dashboards and decision support', 'Nine organizational dashboard suites and a twelve-chapter Persian book on dashboard design and visual analytics.', 'Design research · Book', [1]],
+      ['WearLab', 'Galaxy Watch8 data capture and quality analysis: motion and physiological streams, timestamps, and data gaps.', 'Sensing · Public code', [2, 3]],
+      ['ROS 2 lab', 'Sensor message capture and replay, differential-drive simulation in Gazebo, and Panda motion planning with MoveIt 2.', 'Practice lab', [3]],
+      ['Visual defect detection', 'Reverse Distillation on metal-nut images, compared with an autoencoder baseline, with a live inspector demo.', 'Experiment', [4, 3]],
+      ['Telecom traffic anomaly detection', 'GRU forecasting on 28-day windows compared with statistical baselines in retrospective and injected-fault experiments.', 'Enterprise · Experiment', [4]],
+    ],
+    'domains.title': 'Research interests',
+    domains: [
+      ['Human-computer interaction', ['Dashboard and decision-support design', 'Question-to-dashboard interfaces', 'Explainable personalization']],
+      ['AI in healthcare', ['Wearable physiological signals', 'Privacy-preserving analytics on health data', 'Stanford Medicine AI in Healthcare series']],
+      ['Robotics and sensing', ['ROS 2, Gazebo and MoveIt 2', 'ESP32 and smartwatch acquisition', 'Sensor data quality']],
+      ['Brain and cognitive signals', ['Graduate study at a cognitive science institute', 'Neurotechnology and EEG (current interest)', 'Research methods in cognitive science']],
+      ['Language and data', ['Persian Text-to-SQL', 'Schema grounding and validation', 'Retrieval and local models']],
+      ['Machine learning', ['Time-series forecasting', 'Anomaly and defect detection', 'Robustness to missing sensors']],
+    ],
+    'journey.title': 'Experience and education', 'journey.more': 'Full CV',
+    journey: [
+      ['2024 – now', 'Software Engineer', 'Hamrahe Aval (MCI)'],
+      ['2023 – 2025', 'Researcher and Dashboard Product Designer', 'National Administrative and Employment Organization of Iran'],
+      ['2023 – 2024', 'Full-Stack Developer', 'Shaparak Electronic Card Payment Network'],
+      ['2021 – 2023', 'Java Software Engineer and Full-Stack Developer', 'Sajayanegar'],
+      ['In progress', "Master's program, Computer Engineering (Artificial Intelligence)", 'Institute for Cognitive Science Studies'],
+      ['2018 – 2022', 'Master of Arts, Visual Communication', 'Shahed University'],
+      ['2014 – 2018', 'Bachelor of Arts, Interior Architecture', 'Sooreh University'],
+    ],
+    'cta.title': 'Open to funded PhD and research opportunities for 2027.', 'cta.primary': 'Get in touch', 'cta.secondary': 'Download CV',
+    'footer.left': '© 2026 Taha Mohammadi · Tehran',
+    lang: 'فارسی', toLight: 'Light', toDark: 'Dark',
+  },
+  fa: {
+    brand: 'طه محمدی',
+    'nav.about': 'درباره', 'nav.research': 'پژوهش', 'nav.projects': 'پروژه‌ها', 'nav.gallery': 'گالری', 'nav.blog': 'وبلاگ', 'nav.education': 'آموزش',
+    'hero.status': 'آمادهٔ فرصت دکتری با تأمین مالی، ۲۰۲۷',
+    'hero.title': 'از پرسش تا پاسخی که بشود <em>بررسی‌اش کرد</em>.',
+    'hero.lead': 'مهندس نرم‌افزار و پژوهشگر هوش مصنوعی کاربردی. جایی کار می‌کنم که انسان با داده و ماشین روبه‌رو می‌شود: رابط‌های زبانی، سیگنال‌های سلامت و حسگر، رباتیک، و داشبوردهایی که مردم با آن‌ها تصمیم می‌گیرند.',
+    'hero.primary': 'دیدن پروژه‌ها', 'hero.secondary': 'دریافت رزومه',
+    checked: 'اعتبارسنجی‌شده، فقط‌خواندنی', note: 'دادهٔ نمایشی', nodata: 'no data', flagged: 'flagged',
+    views: [
+      { tab: 'پرسش فارسی', q: 'میانگین خواب من در هفتهٔ گذشته؟', rtl: true, sql: "SELECT day, AVG(hours) FROM sleep_log WHERE day >= date('now','-7 day') GROUP BY day", kind: 'bars', unit: ' h' },
+      { tab: 'یافتن ناهنجاری', q: 'ترافیک در کدام روزها از بازهٔ مورد انتظار بیرون زد؟', rtl: true, sql: 'SELECT day, traffic, expected_low, expected_high FROM site_daily WHERE site_id = :site', kind: 'band', unit: '' },
+      { tab: 'سیگنال مغز', q: 'چهار ثانیهٔ آخر چهار کانال EEG را نشان بده.', rtl: true, sql: 'SELECT ts, fp1, fp2, c3, c4 FROM eeg_stream WHERE ts >= :now - 4', kind: 'eeg', unit: '' },
+      { tab: 'بازوی ربات', q: 'بازو بدون برخورد با مانع به این نقطه می‌رسد؟', rtl: true, sql: 'plan(target = pointer, avoid = obstacle)  -- move the pointer over the scene', kind: 'arm', unit: '' },
+      { tab: 'حسگر پوشیدنی', q: 'شکاف‌های جریان ضربان قلب کجاست؟', rtl: true, sql: 'SELECT ts, ppg FROM watch_stream WHERE session_id = :session ORDER BY ts', kind: 'gaps', unit: '' },
+    ],
+    reach: 'reachable', blocked: 'blocked by obstacle', far: 'out of reach', live: 'live · 4 channels',
+    all: 'همه', shown: (n, t) => `${n} از ${t} پروژه`,
+    areas: ['زبان و داده', 'تعامل انسان و رایانه', 'هوش مصنوعی در سلامت', 'رباتیک', 'یادگیری ماشین'],
+    'work.title': 'پروژه‌های منتخب', 'work.more': 'همهٔ پروژه‌ها',
+    work: [
+      ['PARS-SQL / VTD-Edge', 'تبدیل متن فارسی به SQL با مدل‌های زبانی محلی، پیوند با schema، اعتبارسنجی پرس‌وجو و اجرای فقط‌خواندنی.', 'نمونهٔ پژوهشی', [0, 2]],
+      ['داشبوردهای اطلاعاتی و تصمیم‌یار', '۹ مجموعه داشبورد سازمانی و یک کتاب فارسی ۱۲ فصلی دربارهٔ طراحی داشبورد و تحلیل بصری.', 'پژوهش طراحی · کتاب', [1]],
+      ['WearLab', 'ثبت و تحلیل کیفیت دادهٔ Galaxy Watch8: جریان‌های حرکتی و فیزیولوژیک، زمان‌نگاری و شکاف داده.', 'حسگر · کد عمومی', [2, 3]],
+      ['آزمایشگاه ROS 2', 'ثبت و بازپخش پیام حسگر، شبیه‌سازی ربات دیفرانسیلی در Gazebo و برنامه‌ریزی حرکت بازوی Panda با MoveIt 2.', 'آزمایشگاه تمرینی', [3]],
+      ['تشخیص عیب بصری', 'Reverse Distillation روی تصاویر مهرهٔ فلزی، در مقایسه با خط پایهٔ autoencoder، همراه با دموی بازرسی زنده.', 'آزمایش', [4, 3]],
+      ['تشخیص ناهنجاری ترافیک مخابراتی', 'پیش‌بینی GRU روی پنجره‌های ۲۸روزه در مقایسه با خط پایهٔ آماری، در آزمایش‌های گذشته‌نگر و خطای تزریقی.', 'سازمانی · آزمایش', [4]],
+    ],
+    'domains.title': 'علاقه‌های پژوهشی',
+    domains: [
+      ['تعامل انسان و رایانه', ['طراحی داشبورد و تصمیم‌یار', 'رابط‌های پرسش‌به‌داشبورد', 'شخصی‌سازی توضیح‌پذیر']],
+      ['هوش مصنوعی در سلامت', ['سیگنال‌های فیزیولوژیک پوشیدنی', 'تحلیل حریم‌خصوصی‌محور دادهٔ سلامت', 'دورهٔ AI in Healthcare دانشگاه استنفورد']],
+      ['رباتیک و حسگر', ['ROS 2، Gazebo و MoveIt 2', 'دریافت داده با ESP32 و ساعت هوشمند', 'کیفیت دادهٔ حسگر']],
+      ['سیگنال‌های مغزی و شناختی', ['تحصیل در مؤسسهٔ علوم شناختی', 'نوروتکنولوژی و EEG (علاقهٔ فعلی)', 'روش پژوهش در علوم شناختی']],
+      ['زبان و داده', ['تبدیل متن فارسی به SQL', 'پیوند با schema و اعتبارسنجی', 'بازیابی و مدل‌های محلی']],
+      ['یادگیری ماشین', ['پیش‌بینی سری زمانی', 'تشخیص ناهنجاری و عیب', 'تاب‌آوری در نبود حسگر']],
+    ],
+    'journey.title': 'تجربه و تحصیلات', 'journey.more': 'رزومهٔ کامل',
+    journey: [
+      ['۲۰۲۴ – اکنون', 'مهندس نرم‌افزار', 'همراه اول'],
+      ['۲۰۲۳ – ۲۰۲۵', 'پژوهشگر و طراح محصول داشبورد', 'سازمان اداری و استخدامی کشور'],
+      ['۲۰۲۳ – ۲۰۲۴', 'توسعه‌دهندهٔ فول‌استک', 'شبکهٔ الکترونیکی پرداخت کارت (شاپرک)'],
+      ['۲۰۲۱ – ۲۰۲۳', 'مهندس نرم‌افزار Java و توسعه‌دهندهٔ فول‌استک', 'سجایانگار'],
+      ['در حال تحصیل', 'کارشناسی ارشد مهندسی کامپیوتر، گرایش هوش مصنوعی', 'مؤسسهٔ آموزش عالی علوم شناختی'],
+      ['۲۰۱۸ – ۲۰۲۲', 'کارشناسی ارشد ارتباط تصویری', 'دانشگاه شاهد'],
+      ['۲۰۱۴ – ۲۰۱۸', 'کارشناسی معماری داخلی', 'دانشگاه سوره'],
+    ],
+    'cta.title': 'آمادهٔ فرصت‌های دکتری و پژوهشی با تأمین مالی برای ۲۰۲۷.', 'cta.primary': 'تماس', 'cta.secondary': 'دریافت رزومه',
+    'footer.left': '© ۲۰۲۶ طه محمدی · تهران',
+    lang: 'English', toLight: 'روشن', toDark: 'تیره',
+  },
+}
+
+/* ---- QUESTION-TO-VIEW (port to src/lib/visual/q2v.ts + src/scripts/q2v.ts) ----
+   Astro renders the first view as finished markup; the script adds tabs, typing and the hover readout. */
+function mulberry32(seed) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296 } }
+const W = 560, H = 250, PAD = { l: 34, r: 14, t: 16, b: 26 }
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+
+/** Deterministic illustrative series for each view kind. */
+function seriesFor(kind) {
+  if (kind === 'bars') return { labels: DAYS, points: [6.8, 5.9, 7.2, 6.1, 4.6, 7.4, 6.9].map((v, i) => ({ v, flag: i === 4 })), min: 0, max: 8 }
+  const rnd = mulberry32(kind === 'band' ? 11 : 29), points = []
+  for (let i = 0; i < 28; i++) {
+    const base = 58 + Math.sin(i / 3.2) * 14 + (rnd() - 0.5) * 8
+    if (kind === 'band') { const drop = i === 17 || i === 18; points.push({ v: drop ? base - 34 : base, lo: base - 13, hi: base + 13, flag: drop }) }
+    else { const gap = (i >= 9 && i <= 11) || i === 21; points.push({ v: gap ? null : base, flag: gap }) }
+  }
+  return { labels: null, points, min: 0, max: 100 }
+}
+const sx = (i, n) => PAD.l + (i * (W - PAD.l - PAD.r)) / (n - 1)
+const sy = (v, s) => H - PAD.b - ((v - s.min) / (s.max - s.min)) * (H - PAD.t - PAD.b)
+
+/** Axes only (grid + ticks), then the marks. Kept separate so the script can show axes while it types. */
+const EEG = ['Fp1', 'Fp2', 'C3', 'C4'], EEG_N = 150
+const eegY = (c) => PAD.t + 26 + c * 50
+/** One EEG channel as an SVG path at time t (seconds). Illustrative waveform, not a recording. */
+function eegPath(c, t) {
+  let d = ''
+  for (let i = 0; i < EEG_N; i++) {
+    const x = PAD.l + 10 + (i * (W - PAD.l - PAD.r - 10)) / (EEG_N - 1), u = i / 9 + t * 7
+    const burst = 0.55 + 0.45 * Math.sin(u * 0.11 + c * 1.7)
+    const y = eegY(c) + (Math.sin(u * 1.9 + c) * 9 * burst + Math.sin(u * 0.53 + c * 2.3) * 5 + Math.sin(u * 4.7 + c * 0.9) * 2.5 + Math.sin(i * 12.9898 + c * 78.233 + Math.floor(t * 30)) * 2.2)
+    d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1)
+  }
+  return d
+}
+const ARM = { bx: 200, by: 218, l1: 118, l2: 104, ox: 318, oy: 150, or: 26 }
+const segHitsObstacle = (x1, y1, x2, y2) => {
+  const dx = x2 - x1, dy = y2 - y1, t = Math.max(0, Math.min(1, ((ARM.ox - x1) * dx + (ARM.oy - y1) * dy) / (dx * dx + dy * dy)))
+  return Math.hypot(x1 + t * dx - ARM.ox, y1 + t * dy - ARM.oy) < ARM.or + 5
+}
+/** Two-link inverse kinematics with a simple obstacle check: tries elbow-up, then elbow-down. */
+function solveArm(tx, ty) {
+  const dx = tx - ARM.bx, dy = ty - ARM.by, dist = Math.hypot(dx, dy), far = dist > ARM.l1 + ARM.l2 - 1
+  const r = Math.max(Math.abs(ARM.l1 - ARM.l2) + 4, Math.min(ARM.l1 + ARM.l2 - 1, dist)), a = Math.atan2(dy, dx)
+  const px = ARM.bx + Math.cos(a) * r, py = ARM.by + Math.sin(a) * r
+  const inner = Math.acos((ARM.l1 * ARM.l1 + r * r - ARM.l2 * ARM.l2) / (2 * ARM.l1 * r))
+  let best = null
+  for (const sign of [-1, 1]) {
+    const s1 = a + sign * inner, ex = ARM.bx + Math.cos(s1) * ARM.l1, ey = ARM.by + Math.sin(s1) * ARM.l1
+    const hit = segHitsObstacle(ARM.bx, ARM.by, ex, ey) || segHitsObstacle(ex, ey, px, py)
+    const sol = { ex, ey, px, py, hit, t1: Math.round((-s1 * 180) / Math.PI), t2: Math.round(((Math.atan2(py - ey, px - ex) - s1) * -180) / Math.PI) }
+    if (!hit) { best = sol; break }
+    best = best || sol
+  }
+  return { ...best, far, blocked: best.hit }
+}
+
+function axesMarkup(kind) {
+  if (kind === 'eeg') return EEG.map((name, c) => `<line class="c-grid" x1="${PAD.l + 10}" x2="${W - PAD.r}" y1="${eegY(c)}" y2="${eegY(c)}"/><text class="c-tick" x="${PAD.l + 2}" y="${eegY(c) + 4}" text-anchor="end">${name}</text>`).join('')
+  if (kind === 'arm') return `<line class="r-floor" x1="20" x2="${W - 20}" y1="${ARM.by + 14}" y2="${ARM.by + 14}"/><circle class="r-reach" cx="${ARM.bx}" cy="${ARM.by}" r="${ARM.l1 + ARM.l2}"/>`
+  const s = seriesFor(kind), n = s.points.length; let out = ''
+  for (let g = 0; g <= 4; g++) { const v = s.min + ((s.max - s.min) * g) / 4, y = sy(v, s).toFixed(1); out += `<line class="c-grid" x1="${PAD.l}" x2="${W - PAD.r}" y1="${y}" y2="${y}"/><text class="c-tick" x="${PAD.l - 8}" y="${+y + 4}" text-anchor="end">${Math.round(v)}</text>` }
+  if (kind === 'bars') { const bw = (W - PAD.l - PAD.r) / n; s.labels.forEach((l, i) => { out += `<text class="c-tick" x="${(PAD.l + i * bw + bw / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle">${l}</text>` }) }
+  else for (let i = 0; i < n; i += 7) out += `<text class="c-tick" x="${sx(i, n).toFixed(1)}" y="${H - 8}" text-anchor="middle">d${i + 1}</text>`
+  return out
+}
+function marksMarkup(kind) {
+  if (kind === 'eeg') return EEG.map((_, c) => `<path class="c-eeg" d="${eegPath(c, 0)}"/>`).join('')
+  if (kind === 'arm') {
+    const k = solveArm(390, 80)
+    return `<circle class="r-obst" cx="${ARM.ox}" cy="${ARM.oy}" r="${ARM.or}"/><rect class="r-base" x="${ARM.bx - 20}" y="${ARM.by}" width="40" height="14" rx="3"/>
+      <polyline class="r-link" points="${ARM.bx},${ARM.by} ${k.ex.toFixed(1)},${k.ey.toFixed(1)} ${k.px.toFixed(1)},${k.py.toFixed(1)}"/>
+      <circle class="r-joint" cx="${ARM.bx}" cy="${ARM.by}" r="6"/><circle class="r-joint r-elbow" cx="${k.ex.toFixed(1)}" cy="${k.ey.toFixed(1)}" r="5"/>
+      <circle class="r-target" cx="390" cy="80" r="11"/><circle class="r-target-dot" cx="390" cy="80" r="3"/>`
+  }
+  const s = seriesFor(kind), n = s.points.length; let out = ''
+  if (kind === 'bars') {
+    const bw = (W - PAD.l - PAD.r) / n
+    s.points.forEach((p, i) => { const y = sy(p.v, s); out += `<rect class="c-bar${p.flag ? ' c-flag' : ''}" style="--i:${i}" x="${(PAD.l + i * bw + bw * 0.22).toFixed(1)}" y="${y.toFixed(1)}" width="${(bw * 0.56).toFixed(1)}" height="${(H - PAD.b - y).toFixed(1)}" rx="3"/>` })
+    return out
+  }
+  if (kind === 'band') {
+    const top = s.points.map((p, i) => `${sx(i, n).toFixed(1)},${sy(p.hi, s).toFixed(1)}`), bot = s.points.map((p, i) => `${sx(i, n).toFixed(1)},${sy(p.lo, s).toFixed(1)}`).reverse()
+    out += `<polygon class="c-band" points="${top.concat(bot).join(' ')}"/>`
+  }
+  s.points.forEach((p, i) => { if (p.flag && p.v === null) out += `<rect class="c-gap" x="${(sx(i, n) - 9.5).toFixed(1)}" y="${PAD.t}" width="19" height="${H - PAD.t - PAD.b}"/>` })
+  let d = '', pen = false
+  s.points.forEach((p, i) => { if (p.v === null) { pen = false; return } d += `${pen ? 'L' : 'M'}${sx(i, n).toFixed(1)} ${sy(p.v, s).toFixed(1)} `; pen = true })
+  out += `<path class="c-line" pathLength="1" d="${d.trim()}"/>`
+  s.points.forEach((p, i) => { if (p.flag && p.v !== null) out += `<circle class="c-flag" cx="${sx(i, n).toFixed(1)}" cy="${sy(p.v, s).toFixed(1)}" r="4.5"/>` })
+  return out + `<line class="c-cross" y1="${PAD.t}" y2="${H - PAD.b}" visibility="hidden"/><circle class="c-dot" r="4" visibility="hidden"/>`
+}
+const paintSql = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\b(SELECT|FROM|WHERE|GROUP BY|ORDER BY|AVG|plan)\b/g, '<b>$1</b>')
+
+/** Finished panel markup for one view: what Astro prints at build time. */
+function panelMarkup(c, index) {
+  const v = c.views[index]
+  return `<div class="q2v">
+    <div class="q2v__tabs" role="tablist">${c.views.map((x, i) => `<button class="q2v__tab" role="tab" type="button" aria-selected="${i === index}">${x.tab}</button>`).join('')}</div>
+    <div class="q2v__ask"><p class="q2v__question" dir="${v.rtl ? 'rtl' : 'ltr'}">${v.q}</p><p class="q2v__sql">${paintSql(v.sql)}</p></div>
+    <div class="q2v__chart"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${v.q}">${axesMarkup(v.kind)}${marksMarkup(v.kind)}</svg></div>
+    <div class="q2v__foot label"><span><span class="q2v__check">✓</span> ${c.checked}</span><span class="q2v__readout"></span><span>${c.note}</span></div>
+  </div>`
+}
+
+function initQ2V(root, c) {
+  const views = c.views, tabs = root.querySelector('.q2v__tabs'), qEl = root.querySelector('.q2v__question'), sqlEl = root.querySelector('.q2v__sql')
+  const svg = root.querySelector('svg'), readout = root.querySelector('.q2v__readout')
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  let timer = 0, current = 0, raf = 0, auto = 0, touched = false, target = null
+  function live(time) {
+    const kind = views[current].kind, t = time / 1000
+    if (kind === 'eeg') svg.querySelectorAll('.c-eeg').forEach((path, ch) => path.setAttribute('d', eegPath(ch, t)))
+    if (kind === 'arm') {
+      const tx = target ? target.x : 318 + Math.cos(t * 0.6) * 86, ty = target ? target.y : 128 + Math.sin(t * 0.6) * 70
+      const k = solveArm(tx, ty), link = svg.querySelector('.r-link')
+      if (link) {
+        link.setAttribute('points', `${ARM.bx},${ARM.by} ${k.ex.toFixed(1)},${k.ey.toFixed(1)} ${k.px.toFixed(1)},${k.py.toFixed(1)}`)
+        const elbow = svg.querySelector('.r-elbow'); elbow.setAttribute('cx', k.ex); elbow.setAttribute('cy', k.ey)
+        svg.querySelectorAll('.r-target, .r-target-dot').forEach((el) => { el.setAttribute('cx', tx); el.setAttribute('cy', ty) })
+        svg.classList.toggle('is-blocked', k.blocked || k.far)
+        readout.textContent = `θ1 ${k.t1}° · θ2 ${k.t2}° · ${k.far ? c.far : k.blocked ? c.blocked : c.reach}`
+      }
+    }
+    if (kind === 'eeg' || kind === 'arm') raf = requestAnimationFrame(live)
+  }
+  function show(index) {
+    current = index; clearTimeout(timer); cancelAnimationFrame(raf); target = null; readout.textContent = ''
+    svg.classList.remove('is-blocked'); svg.classList.toggle('is-arm', views[index].kind === 'arm')
+    const v = views[index]
+    ;[...tabs.children].forEach((b, i) => b.setAttribute('aria-selected', String(i === index)))
+    qEl.dir = v.rtl ? 'rtl' : 'ltr'; svg.setAttribute('aria-label', v.q)
+    const finish = () => {
+      qEl.textContent = v.q; sqlEl.innerHTML = paintSql(v.sql); svg.classList.toggle('is-live', !reduced); svg.innerHTML = axesMarkup(v.kind) + marksMarkup(v.kind)
+      if (v.kind === 'eeg') readout.textContent = c.live
+      if (!reduced && (v.kind === 'eeg' || v.kind === 'arm')) raf = requestAnimationFrame(live)
+    }
+    if (reduced) { finish(); return }
+    sqlEl.textContent = ''; svg.classList.remove('is-live'); svg.innerHTML = axesMarkup(v.kind)
+    let i = 0
+    const type = () => { i += 2; qEl.innerHTML = v.q.slice(0, i).replace(/</g, '&lt;') + '<span class="q2v__caret"></span>'; timer = setTimeout(i < v.q.length ? type : finish, i < v.q.length ? 28 : 320) }
+    type()
+  }
+  tabs.addEventListener('click', (event) => { const b = event.target.closest('.q2v__tab'); if (b) { touched = true; show([...tabs.children].indexOf(b)) } })
+  root.addEventListener('pointerenter', () => { touched = true })
+  if (!reduced) auto = setInterval(() => { if (touched || !root.isConnected) { clearInterval(auto); return } show((current + 1) % views.length) }, 7000)
+  svg.addEventListener('pointermove', (event) => {
+    const kind = views[current].kind
+    if (kind === 'arm') { const b = svg.getBoundingClientRect(); target = { x: ((event.clientX - b.left) / b.width) * W, y: ((event.clientY - b.top) / b.height) * H }; if (reduced) live(0); return }
+    if (kind === 'eeg') return
+    const cross = svg.querySelector('.c-cross'), dot = svg.querySelector('.c-dot')
+    const v = views[current], s = seriesFor(v.kind), n = s.points.length, box = svg.getBoundingClientRect()
+    const u = (((event.clientX - box.left) / box.width) * W - PAD.l) / (W - PAD.l - PAD.r)
+    const i = Math.min(n - 1, Math.max(0, v.kind === 'bars' ? Math.floor(u * n) : Math.round(u * (n - 1))))
+    const p = s.points[i], name = s.labels ? s.labels[i] : 'd' + (i + 1)
+    readout.textContent = p.v === null ? `${name} · ${c.nodata}` : `${name} · ${p.v.toFixed(1)}${v.unit}${p.flag ? ' · ' + c.flagged : ''}`
+    if (!cross) return
+    cross.setAttribute('x1', sx(i, n)); cross.setAttribute('x2', sx(i, n)); cross.setAttribute('visibility', 'visible')
+    if (p.v === null) dot.setAttribute('visibility', 'hidden'); else { dot.setAttribute('cx', sx(i, n)); dot.setAttribute('cy', sy(p.v, s)); dot.setAttribute('visibility', 'visible') }
+  })
+  svg.addEventListener('pointerleave', () => { const kind = views[current].kind; if (kind === 'arm') { target = null; return } if (kind === 'eeg') return; readout.textContent = ''; svg.querySelector('.c-cross')?.setAttribute('visibility', 'hidden'); svg.querySelector('.c-dot')?.setAttribute('visibility', 'hidden') })
+  show(0)
+}
+
+/* ---- review-only rendering (the real site renders markup at build time) ---- */
+const params = new URLSearchParams(location.search)
+let lang = params.get('lang') === 'fa' ? 'fa' : 'en'
+let theme = params.get('theme') === 'light' ? 'light' : 'dark'
+function render() {
+  const c = COPY[lang], root = document.documentElement
+  root.lang = lang; root.dir = lang === 'fa' ? 'rtl' : 'ltr'; root.dataset.theme = theme
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = c[el.dataset.t] })
+  document.querySelectorAll('[data-h]').forEach((el) => { el.innerHTML = c[el.dataset.h] })
+  document.getElementById('lang').textContent = c.lang
+  document.getElementById('theme').textContent = theme === 'dark' ? c.toLight : c.toDark
+  const list = document.getElementById('work-list'), filters = document.getElementById('filters'), count = document.getElementById('work-count')
+  list.innerHTML = c.work.map(([title, summary, meta, areas]) =>
+    `<li class="row" data-areas="${areas.join(' ')}"><div><h3 class="row__title"><a href="#">${title}</a></h3><p class="row__meta label">${meta} · ${areas.map((a) => c.areas[a]).join(' · ')}</p></div>
+      <p class="row__summary">${summary}</p><span class="row__go arrow" aria-hidden="true">→</span></li>`).join('')
+  filters.innerHTML = [c.all, ...c.areas].map((name, i) => `<button class="chip" type="button" aria-pressed="${i === 0}" data-area="${i - 1}">${name}</button>`).join('')
+  const applyFilter = (area) => {
+    let n = 0
+    ;[...list.children].forEach((row) => { const on = area < 0 || row.dataset.areas.split(' ').includes(String(area)); row.hidden = !on; if (on) n++ })
+    ;[...filters.children].forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.area === area)))
+    count.textContent = c.shown(n, list.children.length)
+  }
+  filters.onclick = (event) => { const b = event.target.closest('.chip'); if (b) applyFilter(+b.dataset.area) }
+  applyFilter(-1)
+  document.getElementById('domain-list').innerHTML = c.domains.map(([title, items]) =>
+    `<div class="col"><h3 class="col__title">${title}</h3><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('')
+  document.getElementById('journey-list').innerHTML = c.journey.map(([when, title, org]) =>
+    `<li class="reveal"><span class="label when">${when}</span><div><b>${title}</b><span>${org}</span></div></li>`).join('')
+  const slot = document.getElementById('q2v-slot'); slot.innerHTML = panelMarkup(c, 0); initQ2V(slot, c)
+}
+document.getElementById('lang').onclick = () => { lang = lang === 'en' ? 'fa' : 'en'; render() }
+document.getElementById('theme').onclick = () => { theme = theme === 'dark' ? 'light' : 'dark'; render() }
+render()
+</script>
+</body>
+</html>

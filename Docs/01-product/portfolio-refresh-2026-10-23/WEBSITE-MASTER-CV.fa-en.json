@@ -1,0 +1,390 @@
+{
+  "updated": "2026-10-23",
+  "source_policy": "Based on owner-supplied current CVs, public repository evidence and owner statements. No private source-bank identifiers or employer internals are included.",
+  "contact": {
+    "name_en": "Taha Mohammadi",
+    "name_fa": "طه محمدی",
+    "email": "taha95mohammadi@gmail.com",
+    "phone": "+98 936 182 8377",
+    "location_en": "Tehran, Iran",
+    "location_fa": "تهران، ایران",
+    "website": "https://tahamohamadi.ir/",
+    "github": "https://github.com/tahamohamadi-ir",
+    "linkedin": "https://www.linkedin.com/in/taha-mohammadi",
+    "orcid": "https://orcid.org/0009-0006-7736-7638"
+  },
+  "locales": {
+    "en": {
+      "title": "Website Master CV",
+      "role": "Software Engineer | Applied AI | Sensor Data Systems",
+      "pages": [
+        {
+          "heading": "Profile and professional experience",
+          "intro": "Software engineer working across enterprise backend systems, applied AI and data workflows. Independent research and engineering projects focus on wearable acquisition, sensor-data quality, reliable natural-language access to data, and interpretable analytical interfaces. Current sensor benchmarks distinguish implemented software from experiments whose original-dataset evaluation is still pending.",
+          "skills_heading": "Technical practice",
+          "skills": [
+            "Python, Java, Kotlin, SQL, JavaScript/TypeScript; Spring Boot, FastAPI, Django/Ninja; React and Vue.js.",
+            "Oracle, PostgreSQL, SQLite and MongoDB; retrieval with ChromaDB and pgvector in relevant projects; Redis, Celery and asynchronous workflows.",
+            "Time-series preprocessing, feature engineering, missingness and signal-quality checks; local LLM pipelines; Docker/Compose, Linux, Git and GitHub Actions. Kafka and graph technologies appear in architecture work; deployment is not implied."
+          ],
+          "experience_heading": "Professional experience",
+          "entries": [
+            {
+              "title": "MCI / Hamrahe Aval - Software Engineer",
+              "status": "Backend Engineering and Applied AI | Sep 2024 - Present",
+              "bullets": [
+                "Team engineering on Java/Spring Boot services, enterprise APIs and database integrations, alongside technical responsibility for AI/ML, reporting assistants, traffic analysis and behavior-data work. Operational acceptance differs by project."
+              ]
+            },
+            {
+              "title": "Shaparak Electronic Card Payment Network - Full-stack Developer",
+              "status": "Dec 2023 - Sep 2024",
+              "bullets": [
+                "Maintained and extended enterprise applications using Java, Spring Boot, Oracle, Vue.js and JSP, including data integration and operational debugging."
+              ]
+            },
+            {
+              "title": "Sajayanegar - Java / Full-stack Engineering",
+              "status": "Sep 2021 - Dec 2023 | overlapping roles",
+              "bullets": [
+                "Full-stack role Sep 2021 - Jul 2023; Java role Dec 2022 - Dec 2023. Built enterprise services, database integrations and React interfaces, with requirements research and Figma prototyping."
+              ]
+            },
+            {
+              "title": "National Administrative and Employment Organization of Iran",
+              "status": "Researcher / Dashboard Product Designer | Aug 2023 - Aug 2025 | concurrent R&D",
+              "bullets": [
+                "Conducted stakeholder research and designed and iterated nine analytical dashboard suites. Developed the methodology into a twelve-chapter Persian manuscript, which remains unpublished and under revision."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Multimodal sensing and robust machine learning",
+          "entries": [
+            {
+              "title": "WearLab-Watch8",
+              "status": "Independent project | short device-tested acquisition and analysis | 2026",
+              "bullets": [
+                "Built a Kotlin/Wear OS logger, phone-transfer workflow and Python quality-analysis tools for physiological, motion and context streams, with UTC/monotonic timestamps, checksums and explicit validity flags.",
+                "Short single-wearer Galaxy Watch8 sessions document screen-state-dependent missingness and near-nominal screen-on capture. Evidence supports acquisition checks, not clinical validity, predictive attention/stress models or population generalization."
+              ],
+              "url": "https://github.com/tahamohamadi-ir/wearlab-watch8"
+            },
+            {
+              "title": "Hydraulic Multisensor Fusion",
+              "status": "Independent research software | original-dataset results pending | 2026",
+              "bullets": [
+                "Implemented feature-level valve-condition classification for UCI hydraulic test-rig cycles using pressure, flow, temperature and vibration, fixed Random Forest baselines, block-disjoint evaluation and leave-one-sensor-out comparisons.",
+                "Public CI passes artificial-fixture unit tests. Macro-F1 and balanced-accuracy evaluation on the original UCI dataset has not been published; no field-ready predictive-maintenance result is claimed."
+              ],
+              "url": "https://github.com/tahamohamadi-ir/hydraulic-multisensor-fusion"
+            },
+            {
+              "title": "Sensor Dropout Robustness",
+              "status": "Independent benchmark software | synthetic AI4I source data; results pending | 2026",
+              "bullets": [
+                "Implemented matched clean and dropout-augmented training, grouped thermal/mechanical outages and validation-selected decision thresholds; Average Precision and false-alarm evaluation are specified.",
+                "Fixture tests pass in public CI. AI4I is synthetic process data, not physical multisensor streams; no real-world fault-detection performance or augmentation superiority is established."
+              ],
+              "url": "https://github.com/tahamohamadi-ir/sensor-dropout-robustness"
+            },
+            {
+              "title": "EdgeSense - ESP32-S3 multisensor acquisition",
+              "status": "Independent software prototype | hardware validation pending | 2026",
+              "bullets": [
+                "Prepared Arduino/C++ firmware and Python acquisition/quality tools for motion, temperature and raw PPG sensor modules. Defined serial JSONL records, host timestamps and freshness checks.",
+                "Software testing uses simulated streams. Hardware calibration, physical sensor performance and a public repository release remain unverified."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Applied AI and enterprise data systems",
+          "entries": [
+            {
+              "title": "PARS-SQL / VTD-Edge",
+              "status": "Independent research prototype | evaluation and scientific remediation ongoing",
+              "bullets": [
+                "Developed Persian/Finglish normalization, schema/value grounding, retrieval, local model inference, deterministic SQL validation, controlled read-only execution, clarification and repair with experiment tracing.",
+                "Prepared a 25,000-record synthetic candidate corpus across 50 SQLite databases and conducted a bounded exploratory LoRA pilot. These artifacts are not a semantically accepted benchmark or final-test accuracy; no combined score from differing evaluation settings is claimed."
+              ],
+              "url": "https://github.com/tahamohamadi-ir/ADHD-VTD"
+            },
+            {
+              "title": "Enterprise Persian reporting assistant",
+              "status": "MCI | team engineering | implementation and validation work",
+              "bullets": [
+                "Contributed to a FastAPI/Oracle reporting workflow with hybrid retrieval, controlled read-only queries and result-grounded tables, charts and explanations.",
+                "Scope includes service integration and safeguards. This public account excludes internal schemas, endpoints, data and employer screenshots; production performance and a new scientific method are not claimed."
+              ]
+            },
+            {
+              "title": "Telecom traffic monitoring and anomaly-analysis prototype",
+              "status": "MCI | team technical responsibility | operational validation pending",
+              "bullets": [
+                "Worked on data profiling, coverage and missing-site checks, monitoring metrics, traceable review cases and an anomaly-monitoring prototype.",
+                "Feed-quality failures are separated from candidate site anomalies. A production detector, quantified field performance and completed operational acceptance are not asserted."
+              ]
+            },
+            {
+              "title": "User behavior and event-data architecture",
+              "status": "MCI | team engineering and architecture | maturity varies by component",
+              "bullets": [
+                "Designed event meaning and correlation contracts distinguishing user intent, backend outcomes and automated events; prepared behavioral features and source-coverage definitions.",
+                "Kafka and analytical-store components belong to the documented architecture direction. This CV does not treat the full proposed streaming stack as deployed."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Software engineering and data-intensive platforms",
+          "entries": [
+            {
+              "title": "ApplyOS application workspace",
+              "status": "Independent software product | active development / MVP | private source",
+              "bullets": [
+                "FastAPI, SQLAlchemy and Celery backend with a Next.js interface and PostgreSQL/pgvector, Redis and MinIO services; work includes typed APIs, schema migrations, provenance and approval boundaries.",
+                "Not all planned features are accepted or live. The separate public repository named ApplyOS is a fork and is not evidence of authorship of this private application."
+              ]
+            },
+            {
+              "title": "PhD Radar",
+              "status": "Independent data-workflow system | private source",
+              "bullets": [
+                "Source discovery, normalization/deduplication, scheduled workers and notification workflows using FastAPI, PostgreSQL, Redis and Celery.",
+                "Current production reliability and every planned feature were not independently revalidated for this website update."
+              ]
+            },
+            {
+              "title": "Bilingual research and professional platform",
+              "status": "Independent full-stack platform | ongoing implementation and release work",
+              "bullets": [
+                "Coordination repository with a Django/Ninja backend, Astro/TypeScript public site and React/Vite administration, PostgreSQL, publication boundaries and CI workflows.",
+                "Public and admin development, scientific-content approval and actual production deployment are separate gates. Repository versions are one evolving platform, not separate achievements."
+              ],
+              "url": "https://github.com/tahamohamadi-ir/TahaMohammadi-platform"
+            },
+            {
+              "title": "Image Processor API",
+              "status": "Public engineering project | composition of existing methods",
+              "bullets": [
+                "FastAPI pipeline combining optional denoising, OpenCV shadow correction, background removal and enhancement components.",
+                "Uses existing third-party methods and models. No original image-model authorship, benchmark superiority or universal restoration quality is claimed."
+              ],
+              "url": "https://github.com/tahamohamadi-ir/image-processor"
+            }
+          ]
+        },
+        {
+          "heading": "Education, manuscripts and research preparation",
+          "education_heading": "Education",
+          "education": [
+            "AI master's programme - ICSS / Institute for Cognitive Science Studies: admitted; registration pending, as of 23 Oct 2026. This is not completed enrollment or an awarded degree.",
+            "M.A. in Visual Communication - Shahed University, Tehran | 2018 - 2022 | GPA 17.52/20; thesis grade 18.19/20. Thesis on visual elements in Iranian presidential-election advertisements, 1997 - 2017.",
+            "B.A. in Interior Architecture - Sooreh University, Tehran | 2014 - 2018 | GPA 16.48/20."
+          ],
+          "manuscripts_heading": "Unpublished manuscripts",
+          "manuscripts": [
+            "Design and Engineering of Analytical Dashboards: From Meaning and Visualization to Narrative and Decision. Twelve-chapter Persian book manuscript; unpublished, under scientific/editorial revision. Earlier guideline files are versions of the same work; the original AI-assistance disclosure remains with the work.",
+            "A Comparative Analysis of Reformist and Principlist Visual Discourses in Presidential Elections (1997 - 2017). Mohammadi, T., and Emamifar, S. N. Manuscript under revision; unpublished.",
+            "VTD-Edge: Reliable, Privacy-Preserving Persian NLP-to-SQL on Resource-Constrained Devices. Technical manuscript in preparation; unpublished. No submission or peer-review status is inferred."
+          ],
+          "training_heading": "Training and methods",
+          "training": [
+            "Stanford Medicine continuing-education participation: AI/ML in healthcare, 54.5 hours (2025 - 2026); participation is not a Stanford degree or medical qualification.",
+            "DataCamp training in ML, LLMs, explainable/responsible AI and pandas (2025). IDS virtual school: Research in Neuroscience and Cognitive Sciences, 40 hours (2025).",
+            "Research practice: literature review, stakeholder interviews, requirements analysis, qualitative coding, visual analysis and structured error analysis.",
+            "Persian: native. English: professional working proficiency (self-reported)."
+          ]
+        }
+      ]
+    },
+    "fa": {
+      "title": "رزومهٔ مستر وب‌سایت",
+      "role": "مهندس نرم‌افزار | هوش مصنوعی کاربردی | سامانه‌های دادهٔ حسگر",
+      "pages": [
+        {
+          "heading": "معرفی و تجربهٔ حرفه‌ای",
+          "intro": "مهندس نرم‌افزار با تجربه در بک‌اند سازمانی، هوش مصنوعی کاربردی و جریان‌های پردازش داده. پروژه‌های مستقل من بر ثبت دادهٔ پوشیدنی، کیفیت دادهٔ حسگر، دسترسی قابل‌اعتماد به داده از طریق زبان طبیعی و رابط‌های تحلیلی قابل‌تفسیر متمرکزند. در بنچمارک‌های حسگر، پیاده‌سازی نرم‌افزار از آزمایش‌هایی که ارزیابی دادهٔ اصلی آن‌ها هنوز انجام نشده جداست.",
+          "skills_heading": "مهارت‌ها و تجربهٔ فنی",
+          "skills": [
+            "Python، Java، Kotlin، SQL و JavaScript/TypeScript؛ Spring Boot، FastAPI و Django/Ninja؛ رابط‌های React و Vue.js.",
+            "Oracle، PostgreSQL، SQLite و MongoDB؛ بازیابی با ChromaDB و pgvector در پروژه‌های مرتبط؛ Redis، Celery و جریان‌های پردازش غیرهم‌زمان.",
+            "پیش‌پردازش سری زمانی، مهندسی ویژگی، تحلیل فقدان و کیفیت سیگنال، مدل‌های زبانی محلی؛ Docker/Compose، Linux، Git و GitHub Actions. اشاره به Kafka و فناوری گراف در کار معماری، به معنای استقرار آن‌ها نیست."
+          ],
+          "experience_heading": "سوابق حرفه‌ای",
+          "entries": [
+            {
+              "title": "همراه اول - مهندس نرم‌افزار",
+              "status": "بک‌اند و هوش مصنوعی کاربردی | سپتامبر ۲۰۲۴ تا اکنون",
+              "bullets": [
+                "مشارکت تیمی در توسعهٔ سرویس‌های Java/Spring Boot، APIهای سازمانی و یکپارچه‌سازی پایگاه داده؛ همراه با مسئولیت فنی در کارهای AI/ML، دستیار گزارش‌گیری، تحلیل ترافیک و دادهٔ رفتار کاربر. وضعیت پذیرش عملیاتی هر پروژه مستقل است."
+              ]
+            },
+            {
+              "title": "شبکهٔ الکترونیکی پرداخت کارت شاپرک - توسعه‌دهندهٔ فول‌استک",
+              "status": "دسامبر ۲۰۲۳ تا سپتامبر ۲۰۲۴",
+              "bullets": [
+                "نگهداری و توسعهٔ سامانه‌های سازمانی با Java، Spring Boot، Oracle، Vue.js و JSP؛ شامل یکپارچه‌سازی داده و رفع خطاهای عملیاتی."
+              ]
+            },
+            {
+              "title": "سجایانگار - مهندسی Java و توسعهٔ فول‌استک",
+              "status": "سپتامبر ۲۰۲۱ تا دسامبر ۲۰۲۳؛ نقش‌های هم‌پوشان",
+              "bullets": [
+                "نقش فول‌استک از سپتامبر ۲۰۲۱ تا ژوئیهٔ ۲۰۲۳ و نقش Java از دسامبر ۲۰۲۲ تا دسامبر ۲۰۲۳. توسعهٔ سرویس‌های سازمانی، اتصال پایگاه داده و رابط React، همراه با بررسی نیازها و نمونه‌سازی در Figma."
+              ]
+            },
+            {
+              "title": "سازمان اداری و استخدامی کشور",
+              "status": "پژوهشگر و طراح محصول داشبورد | اوت ۲۰۲۳ تا اوت ۲۰۲۵؛ پژوهش‌وتوسعهٔ هم‌زمان",
+              "bullets": [
+                "پژوهش ذی‌نفعان و طراحی و بازنگری نه مجموعه داشبورد تحلیلی. روش کار در دست‌نوشته‌ای فارسی و دوازده‌فصلی تدوین شده که هنوز منتشر نشده و در حال بازنگری است."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "حسگری چندوجهی و یادگیری ماشین تاب‌آور",
+          "entries": [
+            {
+              "title": "WearLab-Watch8",
+              "status": "پروژهٔ مستقل | ثبت و تحلیل داده با آزمون کوتاه روی دستگاه | ۲۰۲۶",
+              "bullets": [
+                "توسعهٔ ثبت‌کنندهٔ Kotlin/Wear OS، جریان انتقال به تلفن و ابزارهای پایتونی تحلیل کیفیت برای داده‌های فیزیولوژیک، حرکت و زمینه؛ با زمان‌مهرهای UTC و یکنواخت، checksum و پرچم صریح اعتبار.",
+                "نشست‌های کوتاه یک فرد روی Galaxy Watch8، فقدان دادهٔ وابسته به وضعیت صفحه و ثبت نزدیک به نرخ اسمی در حالت صفحهٔ روشن را مستند می‌کنند. این شواهد، آزمون ثبت داده‌اند و اعتبار بالینی، مدل پیش‌بینی توجه/استرس یا تعمیم جمعیتی را اثبات نمی‌کنند."
+              ],
+              "url": "https://github.com/tahamohamadi-ir/wearlab-watch8"
+            },
+            {
+              "title": "همجوشی چندحسگری سامانهٔ هیدرولیکی",
+              "status": "نرم‌افزار پژوهشی مستقل | نتایج دادهٔ اصلی در انتظار اجرا | ۲۰۲۶",
+              "bullets": [
+                "پیاده‌سازی طبقه‌بندی وضعیت شیر در چرخه‌های آزمایشگاهی UCI با همجوشی ویژگی فشار، جریان، دما و ارتعاش؛ مبنای ثابت Random Forest، ارزیابی با تفکیک بلوکی و مقایسهٔ حذف هر حسگر.",
+                "CI عمومی آزمون‌های واحد ساختگی را گذرانده است. ارزیابی Macro-F1 و دقت متوازن روی دادهٔ اصلی منتشر نشده؛ نتیجهٔ آمادهٔ بهره‌برداری برای نگهداری پیش‌بینانه ادعا نمی‌شود."
+              ],
+              "url": "https://github.com/tahamohamadi-ir/hydraulic-multisensor-fusion"
+            },
+            {
+              "title": "تاب‌آوری در برابر فقدان گروه‌های حسگر",
+              "status": "نرم‌افزار بنچمارک مستقل | دادهٔ مصنوعی AI4I؛ نتایج در انتظار اجرا | ۲۰۲۶",
+              "bullets": [
+                "پیاده‌سازی آموزش عادی و آموزش با حذف گروهی با اندازهٔ برابر، سناریوهای فقدان حرارتی/مکانیکی و آستانهٔ تصمیم انتخاب‌شده با اعتبارسنجی؛ معیارهای Average Precision و هشدار کاذب تعریف شده‌اند.",
+                "آزمون‌های ساختگی در CI عمومی موفق‌اند. AI4I رکورد مصنوعی فرایند است و جریان حسگر فیزیکی نیست؛ کارایی در جهان واقعی یا برتری افزایش داده اثبات نشده است."
+              ],
+              "url": "https://github.com/tahamohamadi-ir/sensor-dropout-robustness"
+            },
+            {
+              "title": "EdgeSense - ثبت چندحسگری با ESP32-S3",
+              "status": "نمونهٔ نرم‌افزاری مستقل | اعتبارسنجی سخت‌افزار انجام نشده | ۲۰۲۶",
+              "bullets": [
+                "آماده‌سازی firmware با Arduino/C++ و ابزار پایتونی ثبت و تحلیل کیفیت دادهٔ حرکت، دما و PPG خام؛ با رکورد JSONL سریال، زمان میزبان و بررسی تازگی داده.",
+                "آزمون نرم‌افزار از جریان شبیه‌سازی‌شده استفاده می‌کند. کالیبراسیون سخت‌افزار، عملکرد حسگرهای واقعی و انتشار مخزن عمومی هنوز تأیید نشده‌اند."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "هوش مصنوعی کاربردی و سامانه‌های دادهٔ سازمانی",
+          "entries": [
+            {
+              "title": "PARS-SQL / VTD-Edge",
+              "status": "نمونهٔ پژوهشی مستقل | ارزیابی و اصلاح علمی در جریان",
+              "bullets": [
+                "توسعهٔ نرمال‌سازی فارسی و فینگلیش، اتصال به طرح و مقدار، بازیابی، استنتاج مدل محلی، اعتبارسنجی قطعی SQL، اجرای کنترل‌شدهٔ فقط‌خواندنی، شفاف‌سازی و اصلاح پاسخ همراه با ردیابی آزمایش.",
+                "آماده‌سازی پیکرهٔ نامزد مصنوعی ۲۵ هزار رکورد در ۵۰ پایگاه SQLite و اجرای پایلوت اکتشافی محدود LoRA. این خروجی‌ها بنچمارک پذیرفته‌شدهٔ معنایی یا دقت آزمون نهایی نیستند؛ امتیاز ارزیابی‌های متفاوت با هم ادغام نشده است."
+              ],
+              "url": "https://github.com/tahamohamadi-ir/ADHD-VTD"
+            },
+            {
+              "title": "دستیار سازمانی گزارش‌گیری فارسی",
+              "status": "همراه اول | مهندسی تیمی | پیاده‌سازی و کار اعتبارسنجی",
+              "bullets": [
+                "مشارکت در جریان گزارش‌گیری FastAPI/Oracle با بازیابی ترکیبی، پرس‌وجوی کنترل‌شدهٔ فقط‌خواندنی و تولید جدول، نمودار و توضیح مبتنی بر نتیجه.",
+                "حوزهٔ کار شامل یکپارچه‌سازی سرویس و کنترل‌های محافظ است. طرح داخلی داده، endpoint، اطلاعات سازمانی و نماگرفت کارفرما در این شرح عمومی نیامده‌اند؛ عملکرد عملیاتی یا روش علمی تازه ادعا نمی‌شود."
+              ]
+            },
+            {
+              "title": "نمونهٔ پایش ترافیک و تحلیل ناهنجاری",
+              "status": "همراه اول | مسئولیت فنی تیمی | اعتبارسنجی عملیاتی باقی است",
+              "bullets": [
+                "کار روی profiling داده، کنترل پوشش و سایت‌های مفقود، معیارهای پایش، نمونه‌های بازبینی قابل‌ردیابی و نمونهٔ پایش ناهنجاری.",
+                "خطاهای کیفیت ورودی از ناهنجاری‌های نامزد سایت جدا می‌شوند. استقرار آشکارساز در تولید، عملکرد کمی در میدان و پذیرش عملیاتی کامل ادعا نمی‌شوند."
+              ]
+            },
+            {
+              "title": "معماری دادهٔ رفتار کاربر و رویداد",
+              "status": "همراه اول | مهندسی و معماری تیمی | بلوغ اجزا متفاوت است",
+              "bullets": [
+                "طراحی معنا و قرارداد هم‌بستگی رویداد با تفکیک قصد کاربر، نتیجهٔ بک‌اند و رویداد خودکار؛ آماده‌سازی ویژگی‌های رفتاری و تعریف پوشش منبع.",
+                "Kafka و مخازن تحلیلی بخشی از جهت معماری مستند هستند. کل پشتهٔ پیشنهادی جریان داده در این رزومه به‌عنوان سامانهٔ مستقر معرفی نمی‌شود."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "مهندسی نرم‌افزار و پلتفرم‌های داده‌محور",
+          "entries": [
+            {
+              "title": "فضای کاری درخواست‌های ApplyOS",
+              "status": "محصول نرم‌افزاری مستقل | توسعه و MVP | منبع خصوصی",
+              "bullets": [
+                "بک‌اند FastAPI، SQLAlchemy و Celery با رابط Next.js و سرویس‌های PostgreSQL/pgvector، Redis و MinIO؛ شامل کار روی API نوع‌دار، migration، منشأ داده و مرزهای تأیید.",
+                "همهٔ قابلیت‌های برنامه‌ریزی‌شده پذیرفته یا عملیاتی نیستند. مخزن عمومی جداگانهٔ ApplyOS یک fork است و شاهد تألیف این برنامهٔ خصوصی نیست."
+              ]
+            },
+            {
+              "title": "PhD Radar",
+              "status": "سامانهٔ مستقل جریان کار داده | منبع خصوصی",
+              "bullets": [
+                "کشف منبع، نرمال‌سازی و حذف تکرار، worker زمان‌بندی‌شده و جریان اعلان با FastAPI، PostgreSQL، Redis و Celery.",
+                "قابلیت اتکای نسخهٔ عملیاتی و همهٔ امکانات برنامه‌ریزی‌شده برای این به‌روزرسانی سایت مستقلاً بازآزمایی نشده‌اند."
+              ]
+            },
+            {
+              "title": "پلتفرم دوزبانهٔ پژوهشی و حرفه‌ای",
+              "status": "پلتفرم فول‌استک مستقل | پیاده‌سازی و انتشار در جریان",
+              "bullets": [
+                "مخزن هماهنگی با بک‌اند Django/Ninja، سایت عمومی Astro/TypeScript و مدیریت React/Vite؛ همراه با PostgreSQL، مرزهای انتشار و جریان CI.",
+                "توسعهٔ فرانت عمومی و مدیریت، تأیید محتوای علمی و انتشار واقعی تولید، مرحله‌های مستقل‌اند. نسخه‌های مخزن یک خانوادهٔ پلتفرم در حال تکامل‌اند، نه دستاوردهای جداگانه."
+              ],
+              "url": "https://github.com/tahamohamadi-ir/TahaMohammadi-platform"
+            },
+            {
+              "title": "Image Processor API",
+              "status": "پروژهٔ مهندسی عمومی | ترکیب روش‌های موجود",
+              "bullets": [
+                "خط پردازش FastAPI شامل حذف نویز اختیاری، اصلاح سایه با OpenCV، حذف پس‌زمینه و مؤلفه‌های بهبود تصویر.",
+                "روش‌ها و مدل‌های موجود دیگران به کار رفته‌اند. تألیف مدل تصویری جدید، برتری بنچمارکی یا کیفیت همگانی بازیابی تصویر ادعا نمی‌شود."
+              ],
+              "url": "https://github.com/tahamohamadi-ir/image-processor"
+            }
+          ]
+        },
+        {
+          "heading": "تحصیلات، دست‌نوشته‌ها و آمادگی پژوهشی",
+          "education_heading": "تحصیلات",
+          "education": [
+            "کارشناسی ارشد هوش مصنوعی - مؤسسهٔ علوم شناختی: پذیرفته‌شده؛ ثبت‌نام در انتظار انجام، به تاریخ ۲۳ اکتبر ۲۰۲۶. این مورد به معنای ثبت‌نام تکمیل‌شده یا مدرک اعطاشده نیست.",
+            "کارشناسی ارشد ارتباط تصویری - دانشگاه شاهد، تهران | ۲۰۱۸ تا ۲۰۲۲ | معدل ۱۷٫۵۲ از ۲۰؛ نمرهٔ پایان‌نامه ۱۸٫۱۹ از ۲۰. موضوع: عناصر تصویری تبلیغات انتخابات ریاست‌جمهوری ایران، ۱۹۹۷ تا ۲۰۱۷.",
+            "کارشناسی معماری داخلی - دانشگاه سوره، تهران | ۲۰۱۴ تا ۲۰۱۸ | معدل ۱۶٫۴۸ از ۲۰."
+          ],
+          "manuscripts_heading": "دست‌نوشته‌های منتشرنشده",
+          "manuscripts": [
+            "طراحی و مهندسی داشبوردهای تحلیلی: از معنا و مصورسازی تا روایت و تصمیم. کتاب فارسی دوازده‌فصلی؛ منتشرنشده و در حال بازنگری علمی و ویراستاری. فایل‌های راهنمای قبلی نسخه‌های همین اثرند؛ توضیح اصلی استفاده از کمک هوش مصنوعی در خود اثر حفظ می‌شود.",
+            "تحلیل تطبیقی گفتمان‌های بصری اصلاح‌طلبان و اصول‌گرایان در انتخابات ریاست‌جمهوری ۱۹۹۷ تا ۲۰۱۷؛ طه محمدی و نظام‌الدین امامی‌فر. دست‌نوشته در حال بازنگری؛ منتشرنشده.",
+            "VTD-Edge: دسترسی قابل‌اعتماد و حریم‌خصوصی‌محور از زبان فارسی به SQL روی دستگاه محدود. دست‌نوشتهٔ فنی در حال آماده‌سازی؛ منتشرنشده. ارسال به مجله یا داوری از آن استنتاج نمی‌شود."
+          ],
+          "training_heading": "آموزش و روش‌های پژوهش",
+          "training": [
+            "شرکت در آموزش‌های تکمیلی Stanford Medicine دربارهٔ AI/ML در سلامت، ۵۴٫۵ ساعت در ۲۰۲۵ تا ۲۰۲۶؛ این دوره‌ها مدرک دانشگاه استنفورد یا صلاحیت پزشکی نیستند.",
+            "آموزش‌های DataCamp در یادگیری ماشین، LLM، هوش مصنوعی توضیح‌پذیر/مسئولانه و pandas در ۲۰۲۵. مدرسهٔ مجازی IDS در پژوهش علوم اعصاب و علوم شناختی، ۴۰ ساعت در ۲۰۲۵.",
+            "روش‌های استفاده‌شده: مرور ادبیات، مصاحبهٔ ذی‌نفعان، تحلیل نیاز، کدگذاری کیفی، تحلیل بصری و تحلیل ساختاریافتهٔ خطا.",
+            "فارسی: زبان مادری. انگلیسی: توانایی کاری حرفه‌ای، بر پایهٔ خوداظهاری."
+          ]
+        }
+      ]
+    }
+  }
+}
