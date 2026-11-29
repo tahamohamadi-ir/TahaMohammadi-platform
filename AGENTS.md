@@ -48,6 +48,8 @@ Current public visual recovery: read `Docs/09-decisions/ADR-0008-HOME-GRAPH-HERO
 7. Update owned documents and the task register.
 8. Commit only the exact repository scope.
 
+Learning content: a new or changed lesson is an LMD Bundle v2 (`Docs/03-contracts/LMD-BUNDLE-V2.md`) imported through the admin, `scripts/cms_bridge.py` or `manage.py lmd_bundle_import` — never a seed file. Use `/lesson` in Claude Code. Imports are drafts; only the owner publishes.
+
 ## Authority and conflict handling
 
 When documents conflict, follow `Docs/00-governance/AUTHORITY-ORDER.md`.

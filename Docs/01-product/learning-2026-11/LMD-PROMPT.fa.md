@@ -53,4 +53,4 @@
 
 ---
 
-نمونهٔ کامل یک درس: `Back-End/apps/content/seeds/learning/linear-combinations.fa.lmd`.
+نمونهٔ کامل یک درس: `Back-End/tests/fixtures/learning/linear-combinations.fa.lmd`. برای درس دوزبانه از [`LMD-PROMPT-V2.fa.md`](LMD-PROMPT-V2.fa.md) استفاده کن.
