@@ -1,5 +1,7 @@
 # پرامپت v2 ساخت درس دوزبانه (بستهٔ LMD v2)
 
+> **جایگزین شد (۱۴۰۵/۰۹/۱۲، 2026-12-03):** نسخهٔ به‌روز این پرامپت، با همهٔ نحو فاز ۳ و ۵ (predict، derive، diagram، chart، انواع تازهٔ quiz، واژه‌نامه)، در مخزن عمومی `tahamohamadi-ir/tahamohamadi-website-courses` است: `PROMPT.md` و `AUTHORING.md`. متن زیر فقط برای سابقه مانده است.
+
 این متن را اول گفت‌وگو به ChatGPT بده و فایل کتاب یا جزوه را پیوست کن. بعد بنویس «فصل ۴ را بساز» یا «فقط درس ۴.۱ را بساز». خروجی یک **بسته** است. آن را در ادمین، در ویرایشگر دوره، بخش «Import chapter» paste کن و «Check» بزن. خطاها با شمارهٔ خط می‌آیند و با کلیک روی شماره به همان خط می‌روی.
 
 مسیر اصلی نوشتن Claude Code با `/lesson` است (`.claude/skills/lesson/SKILL.md`). این پرامپت مسیر دوم است. قرارداد کامل بسته: [`Docs/03-contracts/LMD-BUNDLE-V2.md`](../../03-contracts/LMD-BUNDLE-V2.md). نسخهٔ قبلی (یک درس، یک زبان): [`LMD-PROMPT.fa.md`](LMD-PROMPT.fa.md).

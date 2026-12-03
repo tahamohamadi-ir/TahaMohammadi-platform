@@ -122,6 +122,12 @@ The old public image/tag and staging discrepancies remain in dated changelog ent
 
 ## 6. Changelog
 
+### 2026-12-03
+
+| Time (−08:00) | Event |
+| ------------- | ----- |
+| 03:40 | **COURSE CONTENT REPO AND GLOSSARY LIVE.** Owner asked to keep course content, structured, in the public repo `tahamohamadi-ir/tahamohamadi-website-courses` with instructions so ChatGPT can add lessons later. Backend PR #18: `@@@ glossary` bundle block (parse, check `DUP_SLUG`/`MISSING_LOCALE`/`MISSING_FIELD`, import into `GlossaryTerm` for both locales, full-course export), admin import preview lists glossary slugs, OpenAPI admin hash re-pinned. Deployed cms. Repo (commit `5e8fab1`, CI green): `courses/elementary-linear-algebra/` with `course.json`, 13 chapter bundles exported from production (67 lessons) and `glossary.lmd` (88 bilingual terms, newly written); `AUTHORING.md` (full current syntax incl. phase 3/5 fences and quiz types), `PROMPT.md` for ChatGPT, `scripts/lmdkit.py` (check/build/outline), check workflow. Private slide crosswalk and ChatGPT links are not in the public repo. Server `lmd_bundle_check` on the built course: 0 errors. Imported the glossary in production (88 terms) and rebuilt the web. CMS stays the live source; the repo is the authoring source. |
+
 ### 2026-11-29
 
 | Time (−08:00) | Event |
