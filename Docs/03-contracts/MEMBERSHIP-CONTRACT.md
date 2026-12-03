@@ -49,6 +49,10 @@ Same-origin session cookie. Every unsafe method requires the `X-CSRFToken` heade
 | GET | `/api/account/export` | member | `200` full own-data JSON |
 | POST | `/api/account/close` | member | `204`, anonymizes and signs out |
 
+Consumer: the admin panel's `/admin/members` screens (`Front-End/admin-panel`,
+`src/lib/api/members.ts`). Their types are hand-written against this document until
+the OpenAPI artifact is re-exported and re-pinned.
+
 `register` body: `{email, password, displayName, locale, consent: true}`. It never reveals
 whether the address exists: the response body and status are identical either way, and an
 existing address receives a "you already have an account" mail instead of a second account.
@@ -90,6 +94,7 @@ Staff session + verified OTP + CSRF, and every mutation writes an `AuditLog` row
 | POST | `/api/v1/admin/members/{id}/memberships` | grant or change an area role |
 | DELETE | `/api/v1/admin/members/{id}/memberships/{area}` | revoke an area role |
 | POST | `/api/v1/admin/members/{id}/verification/resend` | re-send the verification mail |
+| POST | `/api/v1/admin/members/{id}/enrollments` | enroll a member in a course by hand |
 | POST | `/api/v1/admin/members/{id}/anonymize` | close + anonymize, irreversible |
 | GET | `/api/v1/admin/members/{id}/progress` | the stored document, read-only |
 | GET | `/api/v1/admin/courses/{course_id}/enrollments` | per-course enrolment and completion |
