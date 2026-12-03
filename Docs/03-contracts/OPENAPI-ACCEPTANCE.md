@@ -373,7 +373,7 @@ earlier same-day addendum (in `ACCEPTANCE.json`) added `ChapterRefOut.position`.
 | Artifact | SHA-256 (CRLF) | Paths / operations |
 | --- | --- | --- |
 | public-openapi.json | `b64803d2e9c35c0aa47912fbfcad069a86ebba48b9577592716f992f65f80f49` | 53 paths, 0.4.0 |
-| admin-openapi.json | `059b26e937b9af80d688988b2b03ce9d0330a1a2436ffd3178000e7e397e3e0a` | 90 paths, 0.1.0 |
+| admin-openapi.json | `9a168ab908b70ced70138eef57945e07547a7e6518f47f313321d8cac4ec0d85` | 90 paths, 0.1.0 |
 | endpoint-inventory.md | `ab8953ecf1e70c15c3b5230d78a915c7f136d632d4a8e11260fe43e43cbf2042` | 179 operations |
 
 `tests/test_openapi_hash_drift.py`, `tests/test_public_openapi.py` and

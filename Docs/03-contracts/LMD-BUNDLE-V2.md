@@ -7,6 +7,11 @@ Implemented by `Back-End/apps/composition/lmd_bundle.py` (parser, parity, merge)
 Fixtures: [`fixtures/lmd-bundle-v2/`](fixtures/lmd-bundle-v2/); a copy lives in
 `Back-End/tests/fixtures/lmd-bundle-v2/` and must stay byte-identical.
 
+Authoring source (2026-12-03): course content is written and reviewed in the public
+repository `tahamohamadi-ir/tahamohamadi-website-courses` (one bundle file per chapter,
+`glossary.lmd`, `AUTHORING.md`, `scripts/lmdkit.py`) and imported into the CMS, which
+stays the live source. Keep `AUTHORING.md` there in step with this contract.
+
 A bundle is one plain-text file holding one or more chapters and their lessons in
 Persian and English. Lesson bodies are LMD v1 (see `Docs/01-product/learning-2026-11/LEARNING-PLAN.fa.md` §4).
 
@@ -59,8 +64,8 @@ objectives:
 
 - A line `@@@ <type>` opens a YAML header; a line that is exactly `@@@` closes it.
   Inside a code fence (```` ``` ```` or `~~~`), `@@@` lines are body text, not delimiters.
-- Types: `bundle` (exactly once, first), `chapter`, `lesson`, and `fa` / `en`, which
-  follow a `chapter` or `lesson` (each at most once per parent).
+- Types: `bundle` (exactly once, first), `chapter`, `lesson`, `glossary`, and `fa` / `en`,
+  which follow a `chapter` or `lesson` (each at most once per parent).
 - After a lesson's `fa` or `en` header comes that locale's LMD body, up to the next
   `@@@ <type>` line. Chapters and the `bundle`, `chapter` and `lesson` headers have no body.
 - Every chapter and lesson has both `fa` and `en`, unless the bundle header says
@@ -73,6 +78,10 @@ objectives:
   - `lesson`: `slug`, `chapter`, optional `kind` (`lesson` default, `review`, `exam`,
     `lab`), `minutes`, `source_ref`, `concepts` (list of slugs), `requires` (lesson slugs).
   - `fa` / `en`: `title` (required), optional `summary`, `objectives` (list).
+  - `glossary` (2026-12-03): `terms`, a list of `{slug, fa, en, def_fa, def_en}`. No
+    body, no `fa`/`en` headers. Import upserts `GlossaryTerm` rows for both locale
+    courses (by slug); a full-course export (no `--chapter`) ends with this block.
+    Errors: `MISSING_FIELD` (no `terms`, bad slug), `DUP_SLUG`, `MISSING_LOCALE`.
 
 ## B. Language-neutral data
 
@@ -83,9 +92,12 @@ objectives:
 
 | fence | translatable | neutral (from fa) |
 |---|---|---|
-| `quiz` | `prompt`, `choices`, `explain`, `hint`, `feedback`, `model_answer`, `rubric`, `labels` | everything else (`id`, `type`, `answer`, `tol`, `points`, `tags`, `review`, `draw_on`, …) |
+| `quiz` | `prompt`, `choices`, `explain`, `hint`, `feedback`, `model_answer`, `rubric`, `labels`, `items`, `left`, `right`, `bins`, `lines` | everything else (`id`, `type`, `answer`, `tol`, `points`, `tags`, `review`, `draw_on`, …) |
 | `cards` (each card, matched by `id`) | `q`, `a` | `id`, `kind` |
-| `widget <name>` | `caption`, `alt`, `labels`, `steps[].note` | everything else |
+| `widget <name>` | `caption`, `alt`, `labels`, `presets`, `steps[].note` | everything else |
+| `diagram` | `caption`, `alt`, `items[].label` / `items[].text` (by order) | geometry |
+| `chart` | `caption`, `alt`, `x`, `series[].name` | `series[].values` (must match) |
+| `derive` | `steps` (whole list, written in both) | `id` |
 | `conceptmap` (matched by order) | `nodes[].label` | `nodes[].id`, `edges` |
 
 - An English fence may repeat a neutral field; if its value differs from Persian the
