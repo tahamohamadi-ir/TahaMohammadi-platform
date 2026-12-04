@@ -718,6 +718,7 @@ exams: Record<string, { at: number; score: number; max: number; byTag: Record<st
 
 - یک سناریوی Playwright: خواندن یک درس کامل، پاسخ آزمونک‌ها، بررسی XP، نشان «اولین درس»، رشته = ۱، کارنامه، خروجی و ورود دوباره در مرورگر تمیز.
 - `npm run check:budget` برای درس، دوره و کارنامه.
+- وضعیت (۳ دسامبر، سایت PR #40): سناریو در `tests/e2e/learning-q4.e2e.ts` نوشته شد و دو بار روی سایت تولید گذشت (`LX_SITE_URL=https://tahamohamadi.ir npm run test:learning`). بخش `check:budget` دوباره اجرا نشد. Q2-01 سمت ادمین هم در ادمین PR #13 اضافه شد.
 
 ---
 
