@@ -380,3 +380,31 @@ earlier same-day addendum (in `ACCEPTANCE.json`) added `ChapterRefOut.position`.
 `tests/test_admin_openapi.py` pass (20 passed). Backend PR
 tahamohamadi-ir/TahaMohammadi-platform-backEnd#14; the public-site consumer re-pins in
 tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite#29.
+
+## Addendum 2026-12-04 — ADR-0012 member accounts (owner-directed, additive only)
+
+Public: `/api/account/` gains `csrf`, `register`, `verify-email`,
+`verification/resend`, `login`, `logout`, `me` (GET, PATCH), `password`,
+`password/reset`, `password/reset/confirm`, `email`, `email/confirm`, `export`,
+`close`, `progress` (GET, PUT), `learning/enrollments`, `learning/enroll`,
+`learning/unenroll` and `learning/claim-sync` — 19 paths. Admin:
+`/api/v1/admin/members` (GET), `/members/stats`, `/members/{id}` (GET, PATCH),
+`/members/{id}/membership` (POST, DELETE), `/members/{id}/verification/resend`,
+`/members/{id}/anonymize`, `/members/{id}/enroll` and
+`/courses/{id}/enrollments` — 10 paths. Zero removals; no existing schema or
+stable error code changed. The member surface is specified in
+`MEMBERSHIP-CONTRACT.md` and decided in
+`../09-decisions/ADR-0012-MEMBER-ACCOUNTS-AND-LEARNING-MEMBERSHIP.md`.
+
+| Artifact | SHA-256 (CRLF) | Paths / operations |
+| --- | --- | --- |
+| public-openapi.json | `5fca98bf684bf35285462e9286bfd75b5f13a744f8b3048551620611e024f9ee` | 75 paths, 0.4.0 |
+| admin-openapi.json | `225ea270001704766480606f085ed81a25793e851e40d35a5054c85f065a0f79` | 110 paths, 0.1.0 |
+| endpoint-inventory.md | `fb84a243e55f832242df56ebd4cc6fae8ff8802c903d0ed4527fd8cffb08f825` | 229 operations |
+
+`scripts/verify_openapi_export.py` reports 3/3 MATCH. The OpenAPI, contract
+fixture and drift tests pass (32 passed), ruff is clean and the backend suite
+passes 1643 tests. Backend PR
+tahamohamadi-ir/TahaMohammadi-platform-backEnd#23. The admin panel's member
+client types stay hand-written against `MEMBERSHIP-CONTRACT.md` until a
+consumer re-pin generates them from these artifacts.

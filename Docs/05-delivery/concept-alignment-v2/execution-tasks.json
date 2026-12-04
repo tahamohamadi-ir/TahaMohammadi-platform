@@ -2952,6 +2952,8 @@
         "src/pages/en/education/[courseSlug]/lessons/[lessonSlug].astro",
         "src/components/teaching/product-lessons.test.ts",
         "docs/quality/product-v2/PU-15-lessons-HANDOFF.md",
+          "src/lib/learning/strings.ts",
+          "contracts/learning-copy.json",
         "src/lib/lessons-content.test.ts"
       ],
       "proposed_new_files": [
