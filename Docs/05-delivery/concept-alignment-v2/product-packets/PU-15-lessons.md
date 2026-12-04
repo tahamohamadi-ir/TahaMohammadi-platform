@@ -48,3 +48,7 @@ Stop: **PU-15-lessons_HANDOFF_READY**. Do not begin another packet, edit another
 Authorized by owner implementation plan; preserve previous source and tests.
 
 - `src/lib/lessons-content.test.ts`
+
+## Public learning amendment — 2026-12-03
+
+Implement syllabus references and published prerequisite links inside the shared lesson reader. Show both lesson scope and objectives from the published payload. Keep bilingual labels editable through the learning copy contract. Additional PUBLIC paths are `src/lib/learning/strings.ts` and `contracts/learning-copy.json`. Check the static HTML in both locales, including missing and out-of-locale prerequisites. See the [public learning architecture](../../../02-architecture/PUBLIC-LEARNING.fa.md).

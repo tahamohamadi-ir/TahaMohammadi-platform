@@ -105,6 +105,7 @@ server, gates, and a dated changelog of everything done.
 | R9 production   | ⚠️ partial | Live content audit on 2026-10-23 confirms 3 projects per locale, unresolved CV/Contact copy and manuscript-card date defect. Local repair/content preparation is not publication. SMTP, current backup/rollback topology and production acceptance remain unverified. |
 | Knowledge Atlas | ⚠️ partial | Plans A (20/20) and B (19/19) closed. Plan C tasks 1–24 done (19 correctly skipped by its benchmark). Plan D tasks 1–6 evidenced, 8–10 committed but unmerged, 11–12 in progress, 13–15 not started. |
 | Home hero production plan | **Shipped** | 2026-09-15: Hero v2 (four authored stills, static-first Home) is live. Note: About no longer keeps an interactive graph — it now shows the 2D Atlas preview, 0 canvases. Witnesses: [`Design-Assets/hero-v2/validation/production-2026-09-15/`](Design-Assets/hero-v2/validation/production-2026-09-15/README.md) |
+| Public learning remit | Architecture documented (2026-12-03) | Independent study, mentoring assignments and syllabus references share the localized lesson URL. Study and project-tutorial reader checks are pending. [Architecture and acceptance criteria](Docs/02-architecture/PUBLIC-LEARNING.fa.md). |
 | Learning v2 | Phases 0, 1, 3 and 5 live (2026-11-29) | Course `elementary-linear-algebra`: **67 lessons in 13 chapters, published in Persian and English** (39 main + 27 supplement lessons and one exam), with predict boxes, derivations, diagrams, row-operation and 2×2 scenes. Content source is the CMS (bundle import). Teaching follows Dr. Pedram's course outline and Larson 8e; text and examples are independent; the slide crosswalk stays local in `Docs/01-product/learning-2026-11/linear-algebra-complete/` (untracked). Phase 5 live: exam panel, card review page, printable chapter handouts, per-chapter mastery, `chart` fence, glossary page (no terms yet); P5-04 chapter x-ray not built. Not started: phase 2 (admin parity), 4 (gamification), 6. Automatic rebuild needs `SITE_BUILD_DISPATCH_TOKEN`. |
 
 ## 5. Source heads and last-recorded releases
@@ -337,6 +338,35 @@ See git history; highlights: staging ingress isolation (`bead720`, `818f8f5`,
 | 13 | **Autosave is on admin `origin/main` `2eae1b9` (2026-10-11), not deployed.** `StoryEditor` waits 800ms after a valid edit, then calls `onSave`. `ContentEditPage` passes `saving` while the mutation is pending and `saved` after it succeeds. Queue status is `IMPLEMENTED_UNREVIEWED`. | Coordinator (re-review) + Owner (deploy) |
 | 14 | **Portfolio refresh 2026-10-23: prepared, not published.** Review six bilingual project drafts and targeted CMS corrections; use the owner-selected desktop CV and prepared website masters, authenticate through the new HTTPS bridge (SSH is unnecessary for CMS writes), and verify runner/topology/SMTP before publication/rebuild. New ROOT leaf `PU-27-portfolio-content` remains `IMPLEMENTED_UNREVIEWED`. [Review package](Docs/01-product/portfolio-refresh-2026-10-23/AUDIT-AND-ROADMAP.fa.md). | Owner + Coordinator |
 | 15 | **UPDATED 2026-11-01 — Admin Phase 6 + hierarchical Home graph editor merged to admin `main` `3727c10` ([PR #4](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-adminPanel/pull/4), CI green); not deployed (no admin deploy workflow; production SSH blocked).** The graph editor adds `includes` edges, typed nodes (type / colour role / summary), one-step "Add child", and "Duplicate as draft", which needs Back-End `feat/graph-duplicate-draft`. The PR also bumps vite to 7.3.7 for a new high-severity audit advisory and makes the e2e Publish locators exact. Original 2026-10-30 entry follows: `Front-End/admin-panel` now runs on Tailwind v4 + shadcn/ui (Radix), lucide, sonner and TanStack Table. Tokens follow design-dna (teal `#087c73`/`#16b8a6`, Inter + Vazirmatn). The theme is class-based light/dark/system. One `AppShell` layout route adds a grouped, collapsible sidebar and a topbar with breadcrumb, theme switch and fa/en + `dir` switch, replacing 13 per-page `<AdminNav>` and the 48rem cap. `primitives.tsx` keeps its API on DataTable/Dialog/Alert, with skeleton and empty states. `index.css` and the inline styles are removed. `ContentEditPage` and `SettingsPage` are split into sections. The Atlas editor uses a rail / canvas / node-settings drawer layout. Gates: lint 0 errors, **356 vitest passed / 62 files**, build OK (JS chunk 656 kB), hermetic **7 passed**. The hermetic Publish locator is now exact because the "Publishing" sidebar group matched first. Screenshots are in the session notes folder `admin-phase6-screenshots/`. Not committed, not deployed. | Owner (visual review) → Agent (commit) |
+
+### Changelog — 2026-12-03 — member accounts and user management
+
+Added the platform's first non-staff identity (ADR-0012,
+`Docs/03-contracts/MEMBERSHIP-CONTRACT.md`). A member is a non-staff `users.User`
+plus a `membership.Account`; `apps.membership` owns the profile, area membership
+and learning enrollment. The member login marks its session so the staff guards
+refuse it, and the reader's own progress document stays canonical with
+`Enrollment` / `LessonCompletion` projected from it.
+
+| Repository | Commit | What landed |
+|---|---|---|
+| BACKEND | `35de869` | `apps.membership`, `/api/account/*`, `/api/v1/admin/members/*`, 95 tests |
+| PUBLIC | `9a516d5` | `/{locale}/account/` pages, account-backed progress sync |
+| ADMIN | `286b155` | `/admin/members` list and member page, "People" sidebar group |
+
+Checked in a browser against a local backend across all three: sign in, profile
+save, progress write, a stale revision answering 409 with the stored copy, the
+projected enrollment appearing in both frontends, and suspending a member from
+the admin ending that member's live session on the public site.
+
+Not done: no deployment, no production SMTP, no owner visual acceptance. The
+admin panel's member types are hand-written until the OpenAPI artifact is
+re-exported and re-pinned, and `MEMBER_ACCOUNT_BASE_URL` plus mail settings must
+be set in production before registration works there.
+
+### Documentation changelog — 2026-12-03
+
+Defined the public learning remit for current study, prior reading and project tutorials, including direct lesson referral, editorial corrections and reader acceptance. Coordination documentation only.
 
 ### Documentation changelog — 2026-09-14
 
