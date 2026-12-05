@@ -34,27 +34,31 @@ jobs:
         with:
           path: coordination
 
-      # `validate-plan.py` runs `git -C <repo> rev-parse HEAD` for all four
-      # repositories and compares SHA-256 of accepted files, so the three
-      # product repositories must be present next to it. Without these the
-      # validator cannot run at all - it is not a soft dependency.
+      # `validate-plan.py` resolves the three product repositories as
+      # `<coordination>/Back-End`, `<coordination>/Front-End/public-site` and
+      # `<coordination>/Front-End/admin-panel`, runs `git -C <repo> rev-parse
+      # HEAD` in each and compares SHA-256 of accepted files. They must sit
+      # INSIDE the coordination checkout, which is why every path below starts
+      # with `coordination/`: checked out at the workspace root instead, the
+      # validator looked for repositories one level above them and aborted on
+      # the first allowlisted product path it could not stat.
       - name: Checkout Back-End
         uses: actions/checkout@v5
         with:
           repository: tahamohamadi-ir/TahaMohammadi-platform-backEnd
-          path: Back-End
+          path: coordination/Back-End
 
       - name: Checkout public-site
         uses: actions/checkout@v5
         with:
           repository: tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite
-          path: Front-End/public-site
+          path: coordination/Front-End/public-site
 
       - name: Checkout admin-panel
         uses: actions/checkout@v5
         with:
           repository: tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-adminPanel
-          path: Front-End/admin-panel
+          path: coordination/Front-End/admin-panel
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -89,8 +93,15 @@ jobs:
       - name: Secret scan (baseline gate)
         working-directory: coordination
         run: |
+          set -euo pipefail
           python -m pip install --quiet detect-secrets
-          detect-secrets scan --all-files --baseline .secrets.baseline
+          # Same scan as before, writing to a COPY of the baseline. `scan
+          # --baseline` rewrites it in place (timestamp and plugin versions),
+          # which left the tree dirty and failed the cleanliness step below on
+          # a run that found nothing - a failure that stayed invisible while
+          # the link check aborted the job ahead of it.
+          cp .secrets.baseline "$RUNNER_TEMP/baseline.json"
+          detect-secrets scan --all-files --baseline "$RUNNER_TEMP/baseline.json"
 
       - name: Broken-link check across active documentation
         working-directory: coordination
