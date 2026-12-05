@@ -123,6 +123,12 @@ The old public image/tag and staging discrepancies remain in dated changelog ent
 
 ## 6. Changelog
 
+### 2026-12-05
+
+| Time (−08:00) | Event |
+| ------------- | ----- |
+| 00:30 | **COGNITIVE NEUROSCIENCE PUBLISHED (owner request).** The owner asked for everything to be live. Site PR #49 merged and deployed: the `signal` widget's bands now match the lessons (alpha 8-12, beta 12-30 Hz). On production, `lmd_bundle_import --course cognitive-neuroscience --publish` (dry run first: every lesson unchanged) published all 40 lessons (20 fa + 20 en, glossary 62 terms), and both `Course` rows went from draft to published through `transition_item` with a fresh publication snapshot (owner approved SSH for this). Web rebuilt (run 47496200287, success). Live check: `/fa/` and `/en/education/cognitive-neuroscience/` answer 200 and link 20 lessons each; the sitemap lists 20 per language; the Persian EEG-bands lesson serves the `signal` widget. The animated/3D upgrade of the neuro widgets is in progress and not released. |
+
 ### 2026-12-04
 
 | Time (−08:00) | Event |
