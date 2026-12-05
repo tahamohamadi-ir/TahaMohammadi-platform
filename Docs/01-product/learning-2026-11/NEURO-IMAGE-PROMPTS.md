@@ -19,6 +19,15 @@
    WebP شفاف تبدیل می‌کنم و جای شکل‌های فعلی می‌گذارم. حجم هر لایه زیر
    سقف ۴۵ کیلوبایتی صفحه می‌ماند.
 
+دو زبان: یک تصویر برای هر دو زبان کافی است. تصویرها نوشته ندارند و نام‌ها را
+سایت به فارسی یا انگلیسی رویشان می‌گذارد؛ جهت آناتومی هم در صفحهٔ فارسی برعکس
+نمی‌شود. در حالت تیره هم زمینهٔ سفید حذف می‌شود، چون هر بخش جدا و با زمینهٔ
+شفاف بریده می‌شود.
+
+این تصویرها جای نمودارها و شکل‌های دقیق را نمی‌گیرند: سیگنال EEG، باندها،
+ERP، نورون LIF، نمودارهای آستانه و وبر، خطای دید مولر-لایر و نقشهٔ روش‌ها با
+کد کشیده می‌شوند، چون باید با عدد درس بخوانند یا هندسه‌شان دقیق باشد.
+
 نکته‌ها:
 
 - اگر رنگ یک بخش خیلی به همسایه‌اش نزدیک شد، بخواه دقیقاً همان کد رنگ
@@ -53,7 +62,12 @@ occipital lobe #4DB86A, cerebellum #E0705E, midbrain #2FB3A0,
 pons #3FA3E0, medulla #8C7BE0, corpus callosum #EBD3A0,
 thalamus #5A6CE0, hypothalamus #F28C38, pituitary #E8C140,
 amygdala #E04B62, hippocampus #B060D0, cingulate cortex #6FC3D9,
-spinal cord #B9A6E8.
+spinal cord #B9A6E8, reticular formation #F06FA8,
+primary visual cortex V1 #1F9E5A, inferior temporal cortex #6B3FB8,
+posterior parietal cortex #C98A10, primary motor cortex #2456B0,
+somatosensory cortex #E8A020, prefrontal cortex #7FB0F0,
+Broca's area #2E9CE0, Wernicke's area #C07CF0,
+primary auditory cortex #8A5AE0.
 
 Reply "ready" and wait for the first picture.
 ```
@@ -111,6 +125,32 @@ object (not exploded). Same style and colours as picture 1.
 No text of any kind.
 ```
 
+## ۲ب. مغز کامل با نواحی کارکردی — `lateral-areas.png`
+
+جای درس: «مسیر چه و کجا» و هر درسی که نواحی را نشان می‌دهد (V1، IT، PPC،
+حرکتی، حسی، بروکا، ورنیکه، شنوایی، پیش‌پیشانی). این تصویر **همان تصویر ۲**
+است، فقط با نواحی رنگی؛ برای همین در همان گفت‌وگو و پشت سر تصویر ۲ بخواه.
+
+```text
+Picture 2b — file lateral-areas.png, 2000 × 1400 px.
+
+EXACTLY the same brain as picture 2 (same pose, size, position, lighting and
+folds), but now the functional areas are painted on the cortex in their own
+palette colours, each a clear patch following the gyri:
+
+prefrontal cortex (front of the frontal lobe), primary motor cortex (the
+strip just in front of the central sulcus), somatosensory cortex (the strip
+just behind it), Broca's area (lower back part of the frontal lobe, above the
+lateral fissure), primary auditory cortex (upper edge of the temporal lobe,
+inside the lateral fissure, visible as a small patch), Wernicke's area (back
+of the upper temporal lobe), posterior parietal cortex (upper back of the
+parietal lobe), inferior temporal cortex (lower part of the temporal lobe),
+V1 (the occipital pole at the very back).
+
+The rest of each lobe keeps its lobe colour, a little paler so the areas
+stand out. No text of any kind.
+```
+
 ## ۳. برش میانی مغز — `medial.png`
 
 جای درس: «نقشهٔ مغز…» (نمای `medial`).
@@ -131,6 +171,8 @@ front of the brain facing LEFT. Same style and colours.
 - Brainstem: midbrain, pons, medulla, continuing into the top of the spinal
   cord. Cerebellum behind the brainstem, its cut surface showing the
   tree-like white matter (arbor vitae).
+- The reticular formation as a narrow pink core running up the middle of the
+  brainstem, from the medulla through the pons into the midbrain.
 
 No text of any kind.
 ```
@@ -190,17 +232,19 @@ The visual pathway seen from BELOW the brain, eyes at the TOP of the
 picture, back of the head at the BOTTOM. The brain is a faint pale-grey
 silhouette; only the pathway is coloured. Same clay style.
 
-- Two eyeballs at the top (retina coloured inside).
-- Optic nerves going back from each eye, meeting at the optic chiasm (an X).
-- At the chiasm the fibres from the nasal half of each retina cross; the
-  temporal fibres stay on their side. Show fibres from the LEFT eye in blue
-  and from the RIGHT eye in orange, so the crossing is visible.
-- Optic tracts from the chiasm to the lateral geniculate nucleus (LGN, a
-  small knee-shaped body) on each side; a thin branch to the superior
-  colliculus near the midline.
-- Optic radiations fanning back from each LGN to the primary visual cortex
-  (V1) at the occipital pole, which is a highlighted green patch on each
-  side.
+Each structure is ONE solid colour (the website draws the moving signals
+and the crossing fibres on top, so do not colour fibres by eye):
+
+- Two eyeballs at the top; the retina inside them orange-red.
+- Optic nerves (yellow) going back from each eye, meeting at the optic
+  chiasm (an X shape, coral).
+- Optic tracts (light blue) from the chiasm to the lateral geniculate nucleus
+  on each side (LGN, a small knee-shaped body, purple).
+- A thin branch to the superior colliculus (two small bumps near the
+  midline, teal).
+- Optic radiations (pale violet, fanning) from each LGN back to the primary
+  visual cortex at the occipital pole (V1, green #1F9E5A, one patch each
+  side).
 
 Symmetric, centred. No text.
 ```
