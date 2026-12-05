@@ -11,8 +11,6 @@ Current product-extension decision: [ADR-0009](ADR-0009-RESEARCH-FIRST-CONTENT-C
 
 Current Home hero decision: [ADR-0011](ADR-0011-HOME-HERO-V3.md) — copy column plus a live constellation drawn from the published graph; supersedes the Home part of ADR-0008 and the Hero v2 scroll sequence.
 
-Current admin authentication decision: [ADR-0013](ADR-0013-ADMIN-SECOND-FACTOR-DISABLED.md) — the TOTP second factor is no longer enforced on any surface; enrollment, the device tables and the wire fields are kept so it can be restored. CSRF, the staff check, the ADR-0012 member-session boundary, rate limiting and audit are unchanged.
-
 Current visual-recovery decision: [ADR-0008](ADR-0008-HOME-GRAPH-HERO-AND-PROCEDURAL-MOTION.md) — Home graph inside the hero, gateway-only portal, bounded GSAP/Three.js. This partially supersedes ADR-0007 and the older public motion/recovery constraints without implying runtime or visual acceptance.
 
 Initial decisions:
