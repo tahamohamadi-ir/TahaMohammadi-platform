@@ -2952,6 +2952,8 @@
         "src/pages/en/education/[courseSlug]/lessons/[lessonSlug].astro",
         "src/components/teaching/product-lessons.test.ts",
         "docs/quality/product-v2/PU-15-lessons-HANDOFF.md",
+          "src/lib/learning/strings.ts",
+          "contracts/learning-copy.json",
         "src/lib/lessons-content.test.ts"
       ],
       "proposed_new_files": [
@@ -3728,6 +3730,104 @@
       "file_serialization_dependencies": [],
       "handoff": "Docs/10-tracking/product-v2/PU-25-review-HANDOFF.md",
       "review_note": "reviews/IMPLEMENTATION-2026-09-07.md"
+    },
+    {
+      "id": "PU-27-portfolio-content",
+      "parent": "PU-27",
+      "repository": "ROOT",
+      "status": "IMPLEMENTED_UNREVIEWED",
+      "active": true,
+      "depends_on": [
+        "PU-02"
+      ],
+      "goal": "Verify portfolio claims and prepare source-backed bilingual CMS drafts without granting publication or implementation acceptance.",
+      "contract_section": "I01/I03",
+      "family": "F05",
+      "allowlist": [
+        "Docs/01-product/portfolio-refresh-2026-10-23/AUDIT-AND-ROADMAP.fa.md",
+        "Docs/01-product/portfolio-refresh-2026-10-23/PROJECT-PAGES.fa-en.md",
+        "Docs/01-product/portfolio-refresh-2026-10-23/content-records.json",
+        "Docs/01-product/portfolio-refresh-2026-10-23/CMS-CORRECTIONS.json",
+        "Docs/01-product/portfolio-refresh-2026-10-23/SOURCES.json",
+        "Docs/01-product/portfolio-refresh-2026-10-23/verify-package.py",
+        "Docs/01-product/portfolio-refresh-2026-10-23/VALIDATION.json",
+        "Docs/01-product/portfolio-refresh-2026-10-23/HANDOFF.md",
+        "PROJECT-STATUS.md",
+        "Docs/01-product/portfolio-refresh-2026-10-23/WEBSITE-MASTER-CV.fa-en.json",
+        "Docs/01-product/portfolio-refresh-2026-10-23/CV-RELEASE.json",
+        "Docs/01-product/portfolio-refresh-2026-10-23/CMS-CREATE-DRAFTS.plan.json",
+        "Docs/01-product/portfolio-refresh-2026-10-23/CMS-UPLOAD-CVS.plan.json",
+        "Docs/01-product/portfolio-refresh-2026-10-23/DEPLOYMENT-ACCESS.md"
+      ],
+      "proposed_new_files": [
+        "Docs/01-product/portfolio-refresh-2026-10-23/AUDIT-AND-ROADMAP.fa.md",
+        "Docs/01-product/portfolio-refresh-2026-10-23/PROJECT-PAGES.fa-en.md",
+        "Docs/01-product/portfolio-refresh-2026-10-23/content-records.json",
+        "Docs/01-product/portfolio-refresh-2026-10-23/CMS-CORRECTIONS.json",
+        "Docs/01-product/portfolio-refresh-2026-10-23/SOURCES.json",
+        "Docs/01-product/portfolio-refresh-2026-10-23/verify-package.py",
+        "Docs/01-product/portfolio-refresh-2026-10-23/VALIDATION.json",
+        "Docs/01-product/portfolio-refresh-2026-10-23/HANDOFF.md",
+        "Docs/01-product/portfolio-refresh-2026-10-23/WEBSITE-MASTER-CV.fa-en.json",
+        "Docs/01-product/portfolio-refresh-2026-10-23/CV-RELEASE.json",
+        "Docs/01-product/portfolio-refresh-2026-10-23/CMS-CREATE-DRAFTS.plan.json",
+        "Docs/01-product/portfolio-refresh-2026-10-23/CMS-UPLOAD-CVS.plan.json",
+        "Docs/01-product/portfolio-refresh-2026-10-23/DEPLOYMENT-ACCESS.md"
+      ],
+      "read_paths": [],
+      "acceptance": [
+        "Schema-valid six project drafts; disposable import excludes drafts and preserves owner edits.",
+        "Audit separates source facts, live observations, implementation, publication and visual acceptance."
+      ],
+      "packet": "product-packets/PU-27-portfolio-content.md",
+      "stop_marker": "PU-27-portfolio-content_HANDOFF_READY",
+      "file_serialization_dependencies": [],
+      "handoff": "Docs/01-product/portfolio-refresh-2026-10-23/HANDOFF.md",
+      "review_note": "../../01-product/portfolio-refresh-2026-10-23/HANDOFF.md",
+      "handoff_state": "draft-content-prepared-not-published"
+    },
+    {
+      "id": "PU-28-agent-cms-bridge",
+      "parent": "PU-28",
+      "repository": "BACKEND",
+      "status": "IMPLEMENTED_UNREVIEWED",
+      "active": true,
+      "depends_on": [
+        "PU-02"
+      ],
+      "goal": "Provide a local HTTPS CMS bridge using existing session, OTP, CSRF and revision contracts; no SSH or remote service.",
+      "contract_section": "I08",
+      "family": "shared",
+      "allowlist": [
+        "scripts/cms_bridge.py",
+        "tests/test_cms_bridge.py",
+        "docs/operations/AGENT-CMS-BRIDGE.md",
+        "docs/quality/product-v2/PU-28-agent-cms-bridge-HANDOFF.md"
+      ],
+      "proposed_new_files": [
+        "scripts/cms_bridge.py",
+        "tests/test_cms_bridge.py",
+        "docs/operations/AGENT-CMS-BRIDGE.md",
+        "docs/quality/product-v2/PU-28-agent-cms-bridge-HANDOFF.md"
+      ],
+      "read_paths": [
+        "apps/api/admin_api.py",
+        "apps/api/admin_content.py",
+        "apps/api/admin_media.py",
+        "apps/api/admin_siteconfig.py",
+        "apps/api/admin_publication_jobs.py"
+      ],
+      "acceptance": [
+        "Authenticated content reads and explicit writes preserve MFA/CSRF and If-Match.",
+        "Plans validate offline; hashes pin PDF uploads; first failure stops without mutation retry.",
+        "Live access/publication and local verification remain distinct."
+      ],
+      "packet": "product-packets/PU-28-agent-cms-bridge.md",
+      "stop_marker": "PU-28-agent-cms-bridge_HANDOFF_READY",
+      "file_serialization_dependencies": [],
+      "handoff": "docs/quality/product-v2/PU-28-agent-cms-bridge-HANDOFF.md",
+      "review_note": "../../../Back-End/docs/quality/product-v2/PU-28-agent-cms-bridge-HANDOFF.md",
+      "handoff_state": "local-cli-tested-production-authentication-unavailable"
     }
   ],
   "superseded_aliases": {

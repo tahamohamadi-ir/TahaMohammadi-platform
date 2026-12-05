@@ -1,3 +1,5 @@
+> 2026-10-23: بستهٔ ROOT محتوای مستند `PU-27-portfolio-content` اضافه شد؛ شش پیش‌نویس دوزبانه و ارزیابی تازه آماده‌اند. انتشار انجام نشده و وضعیت پذیرش بسته‌های قبلی تغییر نکرده است. [تحویل](../../01-product/portfolio-refresh-2026-10-23/HANDOFF.md).
+
 > Current content-completion execution: 2026-09-07. See the central reviews/IMPLEMENTATION-2026-09-07.md and execution-tasks.json; earlier narrative counts are historical.
 
 > Latest review: CA-02 and PU-04-catalog are REVISE. See [catalog/graph evidence](reviews/CATALOG-GRAPH-REVIEW-2026-09-06.md); live counts and ready_for_revision are in RECONCILIATION-CHECK.json. Older counts below are historical.
@@ -6,7 +8,7 @@
 
 # صف یکپارچهٔ اجرا — نسخهٔ ۲٫۱
 
-این تنها ورودی انتخاب بسته است. [فایل ماشینی](execution-tasks.json) مالکیت، وابستگی و allowlist را نگه می‌دارد. 83 بستهٔ فعال/ثبت‌شده؛ ۳ بستهٔ بررسی و قرارداد DOC_COMPLETE، ۱۰ بسته ACCEPTED_LOCAL، ۷۰ بسته IMPLEMENTED_UNREVIEWED، ۰ بسته REVISE، ۰ بسته BLOCKED و ۰ بسته NOT_STARTED هستند.
+این تنها ورودی انتخاب بسته است. [فایل ماشینی](execution-tasks.json) مالکیت، وابستگی و allowlist را نگه می‌دارد. 85 بستهٔ فعال/ثبت‌شده؛ ۳ بستهٔ بررسی و قرارداد DOC_COMPLETE، ۱۰ بسته ACCEPTED_LOCAL، ۷۲ بسته IMPLEMENTED_UNREVIEWED، ۰ بسته REVISE، ۰ بسته BLOCKED و ۰ بسته NOT_STARTED هستند.
 
 ## معنای وضعیت‌ها
 
@@ -46,6 +48,8 @@ worker فقط handoff داخل allowlist را به‌روز می‌کند. پس 
 
 | بسته | مالک | وضعیت | وابستگی | خروجی |
 |---|---|---|---|---|
+| [PU-28-agent-cms-bridge](product-packets/PU-28-agent-cms-bridge.md) | BACKEND | IMPLEMENTED_UNREVIEWED | PU-02 | Local HTTPS content bridge; no SSH/server installation; real login/publication still required. |
+| [PU-27-portfolio-content](product-packets/PU-27-portfolio-content.md) | ROOT | IMPLEMENTED_UNREVIEWED | PU-02 | Verify claims and prepare six source-backed CMS drafts; no publication or acceptance inferred. |
 | [PU-01](product-packets/PU-01.md) | ROOT | DOC_COMPLETE | — | Record actual 15-family API/model/editor/route coverage and evidence hashes. |
 | [PU-02](product-packets/PU-02.md) | ROOT | DOC_COMPLETE | PU-01 | Finalize target routes, schema deltas, publication and compatibility contracts. |
 | [PU-19](product-packets/PU-19.md) | ROOT | DOC_COMPLETE | PU-01 | Select first-party aggregate analytics and event definitions. |

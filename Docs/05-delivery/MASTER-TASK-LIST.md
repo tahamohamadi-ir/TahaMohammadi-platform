@@ -4,6 +4,17 @@
 
 Status markers: `[x]` verified complete, `[ ]` not complete.
 
+## Public learning scope — 2026-12-03
+
+- [x] Document the audience, authoring, referral and correction workflows in the [public learning architecture](../02-architecture/PUBLIC-LEARNING.fa.md).
+- [ ] Collect reader and reproduction evidence on a study lesson and a project tutorial with owner-approved material.
+
+## Portfolio content refresh — 2026-10-23
+
+- [ ] **PU-28-agent-cms-bridge** — `IMPLEMENTED_UNREVIEWED`: local SSH-free HTTPS CLI and reviewed operations prepared. [Access evidence](../01-product/portfolio-refresh-2026-10-23/DEPLOYMENT-ACCESS.md). Existing CMS MFA login and actual publication remain open.
+
+- [ ] **PU-27-portfolio-content** — `IMPLEMENTED_UNREVIEWED`: three bilingual project drafts, live/source audit and CMS corrections prepared; isolated import checks passed. [Handoff](../01-product/portfolio-refresh-2026-10-23/HANDOFF.md). Owner content review, persistent CMS updates and production publication remain open.
+
 ## Research-first product extension — 2026-09-05
 
 - [x] Define [15 page families](concept-alignment-v2/PRODUCT-SPEC.md), [CMS coverage](concept-alignment-v2/CMS-SPEC.md) and [PU-01–PU-25](concept-alignment-v2/PRODUCT-TASKS.md) under ADR-0009. Planning artifacts only.

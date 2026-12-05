@@ -35,6 +35,10 @@ Admin browser  -> admin-panel -> admin API     -> backend -> PostgreSQL/media
 - PostgreSQL is the production data authority.
 - Anonymous projections expose published content only.
 
+## Public learning
+
+The course authoring repository supplies reviewed LMD bundles. Django owns publication, the admin supports editorial review, and Astro builds independently addressable lessons from published content. The [public learning architecture](PUBLIC-LEARNING.fa.md) specifies how learners, mentors and instructors use the same lesson, how references survive corrections and how to verify the result.
+
 ## Release boundary
 
 Each repository builds and releases independently.

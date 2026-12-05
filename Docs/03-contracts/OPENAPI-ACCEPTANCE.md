@@ -321,3 +321,113 @@ Backend source: worktree `D:/Project/.atlas-worktrees/backend-plan-a`, branch
 - Atlas 200 responses stay runtime-validated at the serving gate; generated TS
   remains generic for bare-dict shapes (non-blocking, carried to Plan C).
 
+
+## Addendum 2026-11-01 — graph version duplicate (owner-directed)
+
+Status: **accepted addendum** (owner request 2026-11-01: the Home graph — identity, fields, and
+their projects/experiences — must be editable from the admin). One additive admin path,
+`POST /api/v1/admin/graph/versions/{id}/duplicate`, copies any graph version into a new draft
+because the active version is immutable and new versions start empty. Public schema unchanged.
+
+| Artifact | sha256 (CRLF) | Count |
+|---|---|---|
+| `public-openapi.json` | `bead273e13a6296030e3255b4a527e956cac8c09ccfff6b2c056df61bbf42139` (unchanged) | 51 paths |
+| `admin-openapi.json` | `e1c580ce7f36113ae04d263e464c427f6bee1dde639dfa31e3cff6a04b6663bd` | 80 paths |
+| `endpoint-inventory.md` | `faf3ea5ce492539eaf00bb5e7ce919464a4cfbe22b58cddc27c797ae1787b913` | 162 operations |
+
+`scripts/verify_openapi_export.py` reports 3/3 MATCH; `tests/test_openapi_hash_drift.py`,
+`tests/test_admin_openapi.py` and `tests/test_public_openapi.py` pass. Backend branch
+`feat/graph-duplicate-draft` (PR #7). The admin consumer (`duplicateGraphVersion`) already
+ships in admin-panel PR #4.
+
+## Addendum 2026-11-28 — Learning (owner-directed, additive only)
+
+Public: `CourseListOut` gains `course_kind`, `source_title`, `source_authors`,
+`source_edition`, `institution`, `term`, `lesson_count`, `chapter_count`;
+`CourseDetailOut` gains `chapters` (`ChapterOut` with published `LessonCardOut`s) and
+`glossary`; `LessonCardOut` gains `lessonKind`, `minutes`, `chapterSlug`;
+`LessonDetailOut` gains `lessonKind`, `minutes`, `sourceRef`, `objectives`, `chapter`.
+Admin: `/learning/courses/{id}/chapters` (GET, POST), `/chapters/reorder` (POST),
+`/learning/chapters/{id}` (PATCH, DELETE), `/learning/courses/{id}/glossary` (GET, POST),
+`/learning/glossary/{id}` (PATCH, DELETE) — 5 paths, 9 operations. Zero removals.
+
+| Artifact | SHA-256 (CRLF) | Paths / operations |
+| --- | --- | --- |
+| public-openapi.json | `d5ab05c2b586577de0766086f75dba5fd2f4969c79d24454e13c4ce3b1a079ed` | 53 paths, 0.4.0 |
+| admin-openapi.json | `e8bf8696a544f82a6d8fdc258e385bddbeeff3cc37648872d245e6925c3ea222` | 84 paths, 0.1.0 |
+| endpoint-inventory.md | `da99476693acabd63080e0a1870622f7c71a21110f9e4a07bdd1723b2a7e8535` | 172 operations |
+
+`tests/test_openapi_hash_drift.py`, `tests/test_public_openapi.py` and
+`tests/test_admin_openapi.py` pass (20 passed). Backend branch `feat/learning`; the
+public-site consumer re-pins in its own `feat/learning` branch.
+
+## Addendum 2026-11-29 — Learning v2 phase 1 (owner-directed, additive only)
+
+Public: `LessonDetailOut` gains `concepts` and `requires` (string lists). Admin:
+`/learning/courses/{id}/import/preview` (POST), `/learning/courses/{id}/import/commit`
+(POST), `/learning/lessons/{id}/review-checks` (PATCH),
+`/learning/lessons/{id}/publish-pair` (POST), `/learning/lessons/{id}/learning`
+(GET, PUT), `/learning/build-status` (GET) — 6 paths, 7 operations. Zero removals. An
+earlier same-day addendum (in `ACCEPTANCE.json`) added `ChapterRefOut.position`.
+
+| Artifact | SHA-256 (CRLF) | Paths / operations |
+| --- | --- | --- |
+| public-openapi.json | `448f388bce09357099707f4d45f2db699da8e53dafde34a80c7b8e15bcd76d5a` | 54 paths, 0.4.0 |
+| admin-openapi.json | `ee4c8e7b9117a51a35462da43123630da785ae152cc05b0d1f32d85e6df6e4be` | 93 paths, 0.1.0 |
+| endpoint-inventory.md | `537fbe8a9029600a54f25208c36fd9a87c9de9b0bb8106cfc370f11f635d2cf0` | 186 operations |
+
+`tests/test_openapi_hash_drift.py`, `tests/test_public_openapi.py` and
+`tests/test_admin_openapi.py` pass (20 passed). Backend PR
+tahamohamadi-ir/TahaMohammadi-platform-backEnd#14; the public-site consumer re-pins in
+tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite#29.
+
+## Addendum 2026-12-04 — ADR-0012 member accounts (owner-directed, additive only)
+
+Public: `/api/account/` gains `csrf`, `register`, `verify-email`,
+`verification/resend`, `login`, `logout`, `me` (GET, PATCH), `password`,
+`password/reset`, `password/reset/confirm`, `email`, `email/confirm`, `export`,
+`close`, `progress` (GET, PUT), `learning/enrollments`, `learning/enroll`,
+`learning/unenroll` and `learning/claim-sync` — 19 paths. Admin:
+`/api/v1/admin/members` (GET), `/members/stats`, `/members/{id}` (GET, PATCH),
+`/members/{id}/membership` (POST, DELETE), `/members/{id}/verification/resend`,
+`/members/{id}/anonymize`, `/members/{id}/enroll` and
+`/courses/{id}/enrollments` — 10 paths. Zero removals; no existing schema or
+stable error code changed. The member surface is specified in
+`MEMBERSHIP-CONTRACT.md` and decided in
+`../09-decisions/ADR-0012-MEMBER-ACCOUNTS-AND-LEARNING-MEMBERSHIP.md`.
+
+| Artifact | SHA-256 (CRLF) | Paths / operations |
+| --- | --- | --- |
+| public-openapi.json | `5fca98bf684bf35285462e9286bfd75b5f13a744f8b3048551620611e024f9ee` | 75 paths, 0.4.0 |
+| admin-openapi.json | `225ea270001704766480606f085ed81a25793e851e40d35a5054c85f065a0f79` | 110 paths, 0.1.0 |
+| endpoint-inventory.md | `fb84a243e55f832242df56ebd4cc6fae8ff8802c903d0ed4527fd8cffb08f825` | 229 operations |
+
+`scripts/verify_openapi_export.py` reports 3/3 MATCH. The OpenAPI, contract
+fixture and drift tests pass (32 passed), ruff is clean and the backend suite
+passes 1643 tests. Backend PR
+tahamohamadi-ir/TahaMohammadi-platform-backEnd#23. The admin panel's member
+client types stay hand-written against `MEMBERSHIP-CONTRACT.md` until a
+consumer re-pin generates them from these artifacts.
+
+## Addendum 2026-12-05 — Graph version duplicate (owner-directed, additive only)
+
+One admin route, written on 1 November and merged five weeks later, which is
+why the acceptance record conflicted and had to be re-locked rather than
+merged:
+
+- `POST /api/v1/admin/graph/versions/{version_id}/duplicate` — copies a graph
+  version into an editable draft.
+
+Admin paths 110 → 111, inventory operations 229 → 230, zero removals. The
+public artifact is byte-identical, as it must be for an admin-only route.
+
+| Artifact | sha256 (CRLF, as accepted) | Count |
+| --- | --- | --- |
+| `public-openapi.json` | `5fca98bf684bf35285462e9286bfd75b5f13a744f8b3048551620611e024f9ee` | 75 paths (unchanged) |
+| `admin-openapi.json` | `4357af7a11ebdcfb5108a075348d5cea19208cf46faf8702045f44c66fef5de5` | 111 paths |
+| `endpoint-inventory.md` | `e5eed86157f69ad581fc5033b318057e14bad7543e69e4f9bd00358013597bb0` | 230 operations |
+
+Re-locked on the merged tree, `sourceCommit`
+`202b58b8a6e582e666a805d72b4f590f75b8cb72`. `scripts/verify_openapi_export.py`
+reports 3/3 MATCH; the backend suite passes 1646 tests and ruff is clean.
+Backend PR tahamohamadi-ir/TahaMohammadi-platform-backEnd#7.

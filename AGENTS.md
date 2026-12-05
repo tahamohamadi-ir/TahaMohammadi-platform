@@ -48,6 +48,8 @@ Current public visual recovery: read `Docs/09-decisions/ADR-0008-HOME-GRAPH-HERO
 7. Update owned documents and the task register.
 8. Commit only the exact repository scope.
 
+Learning content: lesson text is written only in the courses repo `tahamohamadi-ir/tahamohamadi-website-courses` as LMD Bundle v2 (`Docs/03-contracts/LMD-BUNDLE-V2.md`) — never a seed file, never edited in the admin. Use `/lesson` in Claude Code. After a merge to its `main`, the repo's `sync to site` workflow sends each course to `POST /api/learning/bundle-sync`: new lessons arrive as drafts and only the owner publishes them; lessons that are already live take the new text and are republished. The admin, `scripts/cms_bridge.py` and `manage.py lmd_bundle_import` remain for one-off imports.
+
 ## Authority and conflict handling
 
 When documents conflict, follow `Docs/00-governance/AUTHORITY-ORDER.md`.

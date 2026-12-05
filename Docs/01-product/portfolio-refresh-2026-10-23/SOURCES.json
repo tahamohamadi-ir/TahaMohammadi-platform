@@ -1,0 +1,113 @@
+{
+  "review_date": "2026-10-23",
+  "timezone": "America/Los_Angeles",
+  "privacy": "Local source PDFs and admission screenshot are evidence only; do not upload them or expose personal identifiers.",
+  "public_repositories": [
+    {
+      "id": "wearlab-watch8",
+      "url": "https://github.com/tahamohamadi-ir/wearlab-watch8",
+      "ref": "61ec8e0a5f191a8dc394c2d6ba137a409da1c642",
+      "readme_blob_sha": "4c7c3a68f1e7297292663335a7e4451121520b1f",
+      "readme_sha256": "f69f033e6c24b5a494f87b0efe6d2946976236d3ba1e4c8113987abb370c308c",
+      "hash_normalization": "UTF-8, one final LF",
+      "ci": {
+        "status": "not checked in this audit"
+      }
+    },
+    {
+      "id": "hydraulic-multisensor-fusion",
+      "url": "https://github.com/tahamohamadi-ir/hydraulic-multisensor-fusion",
+      "ref": "9554092cbf1ce51e4758fe9682be3fcea441039d",
+      "readme_blob_sha": "fb65c8f3d4ff4d7d9f71bc4d82638f47a09efd08",
+      "readme_sha256": "c55a64d451cc1d7dd2e06e4a851c950e9a98bc82791e78e1e174f3bb85171544",
+      "hash_normalization": "UTF-8, one final LF",
+      "ci": {
+        "conclusion": "success",
+        "run_url": "https://github.com/tahamohamadi-ir/hydraulic-multisensor-fusion/actions/runs/39929884837",
+        "scope": "fixture unit tests only"
+      }
+    },
+    {
+      "id": "sensor-dropout-robustness",
+      "url": "https://github.com/tahamohamadi-ir/sensor-dropout-robustness",
+      "ref": "b998d2301fbd387654e2203abd77404ceb525469",
+      "readme_blob_sha": "018647e466bf64ba053cf8cbe7cb384326ed87d2",
+      "readme_sha256": "6d6123e57707a4e545b2e3b1424ad3506f5983115f7bcaa571e524472415a41a",
+      "hash_normalization": "UTF-8, one final LF",
+      "ci": {
+        "conclusion": "success",
+        "run_url": "https://github.com/tahamohamadi-ir/sensor-dropout-robustness/actions/runs/39929864208",
+        "scope": "fixture unit tests only"
+      }
+    }
+  ],
+  "local_sources": [
+    {
+      "id": "cv-adams-current",
+      "path": "C:/Users/Taha/Desktop/Taha_Mohammadi_ADaMS_CV.pdf",
+      "sha256": "1506062233a57d21abb9a93d85fdf84b70560a101820a8f47a251e565f951dc4",
+      "pages": 2,
+      "policy": "Owner explicitly authorised public publication including phone and original wording; not yet uploaded."
+    },
+    {
+      "id": "cv-adams-technical",
+      "path": "C:/Users/Taha/Downloads/Taha_Mohammadi_ADaMS_Technical_CV.pdf",
+      "sha256": "9b9385a1cde97cb5cba4c53c8ebc87aca85a6b2a25ee76595cba326401f9a761",
+      "pages": 2,
+      "policy": "source only"
+    },
+    {
+      "id": "cv-adams-revised",
+      "path": "C:/Users/Taha/Downloads/Taha_Mohammadi_ADaMS_CV_Revised.pdf",
+      "sha256": "6cf22b8c76ca0ce8fa4fcca75bdaf11c69b6c45573ef52cb44399aa8f27058b2",
+      "pages": 2,
+      "policy": "source only"
+    },
+    {
+      "id": "master-cv-en",
+      "path": "C:/Users/Taha/Desktop/PhD_Application_Master/01_CV/Master_Academic_CV_EN.pdf",
+      "policy": "PRIVATE master; source extraction only; never public download",
+      "sha256": "8e52a280c3ef92493c67e4bbece4c409ba5027e3fdd45845a81f0d7fb081b930"
+    },
+    {
+      "id": "master-cv-fa",
+      "path": "C:/Users/Taha/Desktop/PhD_Application_Master/01_CV/Master_Academic_CV_FA.pdf",
+      "policy": "PRIVATE master; source extraction only; never public download",
+      "sha256": "5e9c4a4fe36db85a37d46016685dded731efd925c4d8bd127487baf001cb42a3"
+    },
+    {
+      "id": "dashboard-book-2026-10-16",
+      "path": "C:/Users/Taha/Desktop/Book V2  -  بازنگری علمی و انتشار/BOOK_V2_CORRECTED_2026-10-16/book/طراحی و مهندسی داشبوردهای تحلیلی؛.pdf",
+      "pages": 652,
+      "policy": "unpublished; no full-text upload or scientific acceptance inferred",
+      "sha256": "2fd9c1dff25d6d77bc182841859e321ebd4927201179f76cd88d93375bcd95f3"
+    },
+    {
+      "id": "admission-image",
+      "path": "C:/Users/Taha/Downloads/Telegram Desktop/photo_2026-10-23_09-06-09.jpg",
+      "policy": "private admission evidence; identifiers excluded; enrollment not complete",
+      "sha256": "78d62b1d8d8cc535b7a2267f3d97e543b2ea5044cb85b14e7937a42b7d213927"
+    },
+    {
+      "id": "eam-private-source",
+      "path": "D:/Project/MCI/eam/eam",
+      "policy": "read-only bounded architecture review; no private source, data or internal identifiers in public copy"
+    }
+  ],
+  "owner_statement": {
+    "date": "2026-10-23",
+    "fact": "Plans to register this week for a second master's in AI at the Institute for Cognitive Science.",
+    "enrollment_state": "admission shown; registration pending; not a completed degree or confirmed enrollment"
+  },
+  "verification_limits": [
+    "README claims and CV facts were reviewed; no hardware study or source-data ML experiment was rerun.",
+    "Live GETs were used; no contact message was sent.",
+    "Graft CLI unavailable; codebase-memory and exact-range source fallback were used."
+  ],
+  "institution_authority": {
+    "en": "https://icss.ac.ir/en/",
+    "fa": "https://icss.ac.ir/",
+    "english_name": "Institute for Cognitive Science Studies",
+    "supports": "institution name and programme offering; owner admission and registration status comes from owner statement/screenshot, not institutional website"
+  }
+}
