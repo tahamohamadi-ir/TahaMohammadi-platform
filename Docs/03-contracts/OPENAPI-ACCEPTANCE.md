@@ -408,3 +408,26 @@ passes 1643 tests. Backend PR
 tahamohamadi-ir/TahaMohammadi-platform-backEnd#23. The admin panel's member
 client types stay hand-written against `MEMBERSHIP-CONTRACT.md` until a
 consumer re-pin generates them from these artifacts.
+
+## Addendum 2026-12-05 — Graph version duplicate (owner-directed, additive only)
+
+One admin route, written on 1 November and merged five weeks later, which is
+why the acceptance record conflicted and had to be re-locked rather than
+merged:
+
+- `POST /api/v1/admin/graph/versions/{version_id}/duplicate` — copies a graph
+  version into an editable draft.
+
+Admin paths 110 → 111, inventory operations 229 → 230, zero removals. The
+public artifact is byte-identical, as it must be for an admin-only route.
+
+| Artifact | sha256 (CRLF, as accepted) | Count |
+| --- | --- | --- |
+| `public-openapi.json` | `5fca98bf684bf35285462e9286bfd75b5f13a744f8b3048551620611e024f9ee` | 75 paths (unchanged) |
+| `admin-openapi.json` | `4357af7a11ebdcfb5108a075348d5cea19208cf46faf8702045f44c66fef5de5` | 111 paths |
+| `endpoint-inventory.md` | `e5eed86157f69ad581fc5033b318057e14bad7543e69e4f9bd00358013597bb0` | 230 operations |
+
+Re-locked on the merged tree, `sourceCommit`
+`202b58b8a6e582e666a805d72b4f590f75b8cb72`. `scripts/verify_openapi_export.py`
+reports 3/3 MATCH; the backend suite passes 1646 tests and ruff is clean.
+Backend PR tahamohamadi-ir/TahaMohammadi-platform-backEnd#7.
