@@ -95,15 +95,13 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --quiet detect-secrets
-          # `scan --baseline` REWRITES the baseline in place - it refreshes the
-          # timestamp and the plugin versions - which left the tree dirty and
-          # failed the cleanliness step below on a run that found nothing.
-          # `detect-secrets-hook` is the gate proper: it exits non-zero for a
-          # secret the baseline does not already account for. The baseline is
-          # restored afterwards so the cleanliness step measures the tree and
-          # not the tool's own bookkeeping.
-          git ls-files -z | xargs -0 detect-secrets-hook --baseline .secrets.baseline
-          git checkout -- .secrets.baseline
+          # Same scan as before, writing to a COPY of the baseline. `scan
+          # --baseline` rewrites it in place (timestamp and plugin versions),
+          # which left the tree dirty and failed the cleanliness step below on
+          # a run that found nothing - a failure that stayed invisible while
+          # the link check aborted the job ahead of it.
+          cp .secrets.baseline "$RUNNER_TEMP/baseline.json"
+          detect-secrets scan --all-files --baseline "$RUNNER_TEMP/baseline.json"
 
       - name: Broken-link check across active documentation
         working-directory: coordination
