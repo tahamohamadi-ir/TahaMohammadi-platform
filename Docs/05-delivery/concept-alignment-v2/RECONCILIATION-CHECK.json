@@ -1,12 +1,108 @@
 {
   "status": "STALE",
-  "validation_note": "plan structure validated, but 18 ACCEPTED_LOCAL defect(s) found across 10 packet(s); 44 accepted file(s) drifted. The acceptance claim is withdrawn - this is NOT a completion signal. See reviews/RECONCILIATION-STATUS-2026-09-27.md",
+  "validation_note": "plan structure validated, but 23 ACCEPTED_LOCAL defect(s) found across 10 packet(s); 35 accepted file(s) drifted. The acceptance claim is withdrawn - this is NOT a completion signal. See reviews/RECONCILIATION-STATUS-2026-09-27.md 67 allowlisted path(s) across 13 packet(s) are neither present nor declared new: the tree moved under the plan. The packets need re-pointing before their allowlists mean anything.",
+  "plan_path_drift": {
+    "CA-03": [
+      "src/components/home/HomeHero.astro",
+      "src/components/home/HomeResearchGraph.astro",
+      "src/components/home/wp40-home.behavior.test.ts",
+      "src/pages/en/index.astro",
+      "src/pages/fa/index.astro"
+    ],
+    "CA-08": [
+      "src/components/page-family/PageFamilyJourneyFlowShell.astro",
+      "src/components/stub/StubProjectDetail.astro",
+      "src/components/stub/StubProjectsIndex.astro",
+      "src/components/stub/StubWritingDetail.astro",
+      "src/components/stub/StubWritingIndex.astro",
+      "src/lib/stub-detail-content.ts",
+      "src/lib/stub-detail.test.ts"
+    ],
+    "PU-13-routes": [
+      "src/lib/home-published-links.ts"
+    ],
+    "PU-14-projects": [
+      "src/components/page-family/PageFamilyEvidenceGridShell.astro",
+      "src/pages/en/projects/[slug].astro",
+      "src/pages/en/projects/index.astro",
+      "src/pages/fa/projects/[slug].astro",
+      "src/pages/fa/projects/index.astro"
+    ],
+    "PU-14-publications": [
+      "src/pages/en/publications/[slug].astro",
+      "src/pages/en/publications/index.astro",
+      "src/pages/fa/publications/[slug].astro",
+      "src/pages/fa/publications/index.astro"
+    ],
+    "PU-14-research": [
+      "src/pages/en/research/[slug].astro",
+      "src/pages/en/research/index.astro",
+      "src/pages/fa/research/[slug].astro",
+      "src/pages/fa/research/index.astro"
+    ],
+    "PU-15-articles": [
+      "src/components/page-family/PageFamilyThemeExploreShell.astro",
+      "src/pages/en/blog/[slug].astro",
+      "src/pages/en/blog/index.astro",
+      "src/pages/fa/blog/[slug].astro",
+      "src/pages/fa/blog/index.astro"
+    ],
+    "PU-15-courses": [
+      "src/components/page-family/PageFamilyFeaturedPathShell.astro",
+      "src/components/page-family/PageFamilyPathProcessShell.astro",
+      "src/pages/en/education/[slug].astro",
+      "src/pages/en/education/index.astro",
+      "src/pages/fa/education/[slug].astro",
+      "src/pages/fa/education/index.astro"
+    ],
+    "PU-15-creative": [
+      "src/components/page-family/PageFamilyCreativeDetailShell.astro",
+      "src/pages/en/gallery/[slug].astro",
+      "src/pages/en/gallery/index.astro",
+      "src/pages/fa/gallery/[slug].astro",
+      "src/pages/fa/gallery/index.astro"
+    ],
+    "PU-17-home": [
+      "src/components/home/HomeCollaborationCta.astro",
+      "src/components/home/HomeContent.astro",
+      "src/components/home/HomeExploreRails.astro",
+      "src/components/home/HomeFeaturedProjects.astro",
+      "src/components/home/HomeFeaturedPublications.astro",
+      "src/components/home/HomeJourney.astro",
+      "src/components/home/HomeResearchInterests.astro",
+      "src/components/home/wp40-home.behavior.test.ts"
+    ],
+    "PU-18-about": [
+      "src/components/about/AboutPageContent.astro",
+      "src/components/about/public-200.behavior.test.ts",
+      "src/components/page-family/PageFamilySkillsGridShell.astro",
+      "src/components/page-family/PageFamilySplitTimelineShell.astro",
+      "src/lib/about-profile.ts",
+      "src/pages/en/about/index.astro",
+      "src/pages/fa/about/index.astro"
+    ],
+    "PU-18-contact": [
+      "src/components/contact/ContactPageContent.astro",
+      "src/components/contact/public-230.behavior.test.ts",
+      "src/components/page-family/PageFamilyContactHeroShell.astro",
+      "src/components/page-family/PageFamilyContactSidebarShell.astro",
+      "src/pages/en/contact/index.astro",
+      "src/pages/fa/contact/index.astro"
+    ],
+    "PU-18-cv": [
+      "src/components/page-family/PageFamilySkillsGridShell.astro",
+      "src/components/page-family/PageFamilySplitTimelineShell.astro",
+      "src/pages/en/cv/index.astro",
+      "src/pages/fa/cv/index.astro"
+    ]
+  },
+  "plan_paths_stranded": 67,
   "acceptance_status": "STALE",
   "accepted_defects": [
     {
       "id": "PU-03-resolver",
       "kind": "stale-head",
-      "detail": "pinned 4cc39cc, repository is at e999737"
+      "detail": "pinned 4cc39cc, repository is at ee93947"
     },
     {
       "id": "PU-03-resolver",
@@ -23,7 +119,7 @@
     {
       "id": "PU-SYNC-graph",
       "kind": "stale-head",
-      "detail": "pinned aa06bdd, repository is at 5863f17"
+      "detail": "pinned aa06bdd, repository is at a44c489"
     },
     {
       "id": "PU-SYNC-graph",
@@ -37,40 +133,55 @@
     {
       "id": "CA-01",
       "kind": "stale-head",
-      "detail": "pinned aa06bdd, repository is at 5863f17"
+      "detail": "pinned aa06bdd, repository is at a44c489"
+    },
+    {
+      "id": "CA-01",
+      "kind": "content-drift",
+      "detail": "1 of 5 files changed",
+      "files": [
+        "src/foundation.contract.test.ts"
+      ]
     },
     {
       "id": "CA-02",
       "kind": "stale-head",
-      "detail": "pinned aa06bdd, repository is at 5863f17"
+      "detail": "pinned aa06bdd, repository is at a44c489"
     },
     {
       "id": "CA-03",
       "kind": "stale-head",
-      "detail": "pinned aa06bdd, repository is at 5863f17"
+      "detail": "pinned aa06bdd, repository is at a44c489"
     },
     {
       "id": "CA-03",
       "kind": "content-drift",
-      "detail": "11 of 14 files changed",
+      "detail": "3 of 14 files changed",
+      "files": [
+        "src/styles/hero-graph.css",
+        "tests/e2e/ca03-hero-semantic.e2e.ts",
+        "tests/e2e/wp40-home.e2e.ts"
+      ]
+    },
+    {
+      "id": "CA-03",
+      "kind": "missing-files",
+      "detail": "8 file(s) absent",
       "files": [
         "src/components/home/HomeHero.astro",
         "src/components/home/HomeResearchGraph.astro",
         "src/components/hero/HeroGraph.astro",
         "src/components/hero/GraphNodeList.astro",
         "src/components/hero/hero-contract.test.ts",
-        "src/styles/hero-graph.css",
         "src/pages/fa/index.astro",
         "src/pages/en/index.astro",
-        "src/components/home/wp40-home.behavior.test.ts",
-        "tests/e2e/ca03-hero-semantic.e2e.ts",
-        "tests/e2e/wp40-home.e2e.ts"
+        "src/components/home/wp40-home.behavior.test.ts"
       ]
     },
     {
       "id": "CA-04",
       "kind": "stale-head",
-      "detail": "pinned aa06bdd, repository is at 5863f17"
+      "detail": "pinned aa06bdd, repository is at a44c489"
     },
     {
       "id": "CA-04",
@@ -86,7 +197,7 @@
     {
       "id": "CA-05",
       "kind": "stale-head",
-      "detail": "pinned aa06bdd, repository is at 5863f17"
+      "detail": "pinned aa06bdd, repository is at a44c489"
     },
     {
       "id": "CA-05",
@@ -101,51 +212,69 @@
     {
       "id": "CA-06",
       "kind": "stale-head",
-      "detail": "pinned aa06bdd, repository is at 5863f17"
+      "detail": "pinned aa06bdd, repository is at a44c489"
     },
     {
       "id": "CA-06",
       "kind": "content-drift",
-      "detail": "5 of 6 files changed",
+      "detail": "2 of 6 files changed",
+      "files": [
+        "src/styles/hero-graph.css",
+        "tests/e2e/ca06-home-scene.e2e.ts"
+      ]
+    },
+    {
+      "id": "CA-06",
+      "kind": "missing-files",
+      "detail": "3 file(s) absent",
       "files": [
         "src/components/hero/HeroGraph.astro",
         "src/lib/visual/hero-enhancement.ts",
-        "src/styles/hero-graph.css",
-        "src/components/hero/hero-enhancement.test.ts",
-        "tests/e2e/ca06-home-scene.e2e.ts"
+        "src/components/hero/hero-enhancement.test.ts"
       ]
     },
     {
       "id": "CA-07",
       "kind": "stale-head",
-      "detail": "pinned aa06bdd, repository is at 5863f17"
+      "detail": "pinned aa06bdd, repository is at a44c489"
     },
     {
       "id": "CA-07",
       "kind": "content-drift",
-      "detail": "7 of 8 files changed",
+      "detail": "3 of 8 files changed",
       "files": [
         "src/pages/index.astro",
+        "src/styles/gateway.css",
+        "tests/e2e/wp40-gateway.e2e.ts"
+      ]
+    },
+    {
+      "id": "CA-07",
+      "kind": "missing-files",
+      "detail": "4 file(s) absent",
+      "files": [
         "src/components/gateway/GatewayPortal.astro",
         "src/lib/visual/gateway-scene.ts",
         "src/lib/visual/gateway-motion.ts",
-        "src/styles/gateway.css",
-        "tests/e2e/wp40-gateway.e2e.ts",
         "tests/e2e/ca07-gateway-scene.e2e.ts"
       ]
     },
     {
       "id": "CA-08",
       "kind": "stale-head",
-      "detail": "pinned a033a73, repository is at 5863f17"
+      "detail": "pinned a033a73, repository is at a44c489"
     },
     {
       "id": "CA-08",
       "kind": "content-drift",
-      "detail": "9 of 21 files changed",
+      "detail": "13 of 21 files changed",
       "files": [
         "src/components/Header.astro",
+        "src/components/Footer.astro",
         "src/layouts/BaseLayout.astro",
+        "src/layouts/SiteLayout.astro",
+        "src/lib/site-settings-content.ts",
+        "src/styles/shell.css",
         "src/components/shell/public-150.behavior.test.ts",
         "tests/e2e/public-150-shell.e2e.ts",
         "docs/quality/concept-alignment-v2/CA-08-HANDOFF.md",
@@ -154,68 +283,80 @@
         "src/components/ThemeToggle.astro",
         "src/styles/page-families.css"
       ]
+    },
+    {
+      "id": "CA-08",
+      "kind": "missing-files",
+      "detail": "7 file(s) absent",
+      "files": [
+        "src/components/page-family/PageFamilyJourneyFlowShell.astro",
+        "src/components/stub/StubProjectDetail.astro",
+        "src/components/stub/StubProjectsIndex.astro",
+        "src/components/stub/StubWritingDetail.astro",
+        "src/components/stub/StubWritingIndex.astro",
+        "src/lib/stub-detail-content.ts",
+        "src/lib/stub-detail.test.ts"
+      ]
     }
   ],
-  "accepted_files_drifted": 44,
-  "accepted_files_missing": 0,
+  "accepted_files_drifted": 35,
+  "accepted_files_missing": 22,
   "accepted_content_intact": false,
   "status_counts": {
     "ACCEPTED_LOCAL": 10,
-    "BLOCKED": 1,
     "DOC_COMPLETE": 3,
-    "IMPLEMENTED_UNREVIEWED": 68,
-    "REVISE": 1
+    "IMPLEMENTED_UNREVIEWED": 72
   },
   "ready_for_review": [
     "PU-03-settings",
-    "PU-26-seed-safety"
+    "PU-26-seed-safety",
+    "PU-27-portfolio-content",
+    "PU-28-agent-cms-bridge"
   ],
   "ready_for_revision": [],
   "ready_to_start": [],
   "validation_scope": "plan structure only; source drift and revisions are not implementation acceptance",
-  "pending_revisions": [
-    "PU-09-editor"
-  ],
+  "pending_revisions": [],
   "source_baseline_drift": [
     {
       "path": "Back-End/docs/contracts/openapi/current/public-openapi.json",
       "baseline": "0f672693de28ed33286789e5119eb3226c062693fb15168b1aba5513c257c0a5",
-      "current": "250c9a89d71381a9b29e39fc1a458a965ec3df4c2efd1535a0b8b7aa901536d2"
+      "current": "5fca98bf684bf35285462e9286bfd75b5f13a744f8b3048551620611e024f9ee"
     },
     {
       "path": "Back-End/docs/contracts/openapi/current/admin-openapi.json",
       "baseline": "38ff4d81d454287bd0e6c437ad84bfada41255e8fa6acc13704144223014fd7a",
-      "current": "76f29ffb5ebbe25cb7f2129f4e5c224c556bc9e0d5e5fb822701551b53cd43c5"
+      "current": "b6f32e3ae2227393a01be733dd17ece8f481bb3951ea9f192b7847a9210bbab4"
     },
     {
       "path": "Back-End/apps/api/api.py",
       "baseline": "762040803b335ff1d85d39d07ae5af6be241f44548634d843783cc0113a548a1",
-      "current": "a69c08ae7245e30641361225271043622583eaa71615f59ceb863bfa09aaf9f2"
+      "current": "a566a995372adcb5dd8e266c05f150f238e9d66ccbf04e6cefe5fbeb6c0b79bd"
     },
     {
       "path": "Back-End/apps/api/admin_content.py",
       "baseline": "a7f7f26dd57cd2799ff3a827279c8b778eebe319b775e2205249c6c72e12e8a6",
-      "current": "49cd45979be7ef472f087e5bf6981ca4246a1350a73f8f1a530ed1b875a5023f"
+      "current": "cad581ba5fe84f2488891b805c883b33ba724ccb9a6678bf6c0e81ffe902c8d3"
     },
     {
       "path": "Back-End/apps/api/admin_composition.py",
       "baseline": "55c5f30a6086d5034a0b7c6ff1a071574eb1c5cd229340104f1efe327e9a94a3",
-      "current": "651ed3d2ce5217cd1e318a3f7154ad006f8aa970f82648cc6831b38c5be28770"
+      "current": "496362947dbecbd5670fe0c45ae1ac64d7ef9337d0805edbc5e705e9b5df1d25"
     },
     {
       "path": "Back-End/apps/content/models.py",
       "baseline": "8d79378dd75a5c278062e3c1943df8e6a4f92cd682d0c3f05a66a9a9e662e94f",
-      "current": "796de7bdc7626abae801484fc16a481bc71224f7ad72d65097277096bf1850d1"
+      "current": "ee7d19ae0ffb241ea6e62182564bba53783a0b733a6270e41eac781ab8b8e814"
     },
     {
       "path": "Back-End/apps/composition/blocks.py",
       "baseline": "cd11797d511ec7a8630e0e24ecce141b795dfe342cc9781d9614e139e31bce6e",
-      "current": "f8ce521a3f2b8e9d0b8468e973bdaa8d58be4fd6486938a421d15fc59391ff01"
+      "current": "912df00cd1b2da31030ebe0c48467d17cabf97844fde8a0c0f72c1a6f43f3c80"
     },
     {
       "path": "Back-End/apps/composition/projection.py",
       "baseline": "e91f35772a53ceaf4dd4e40ea54218e1fa94db710726ac73d5547ee83eaf1c14",
-      "current": "f3886b2837e11e77f5efba581c5e0c68ad47f99893115aee58c23f3d4a8fd1df"
+      "current": "b4a2b27d589cc3a2e764df8013d725ac5fc221cf391bdd04bc9f211abb8a2634"
     },
     {
       "path": "Back-End/apps/siteconfig/models.py",
@@ -235,37 +376,37 @@
     {
       "path": "Front-End/public-site/src/lib/research-content.ts",
       "baseline": "be5627486dfc86eb4208adfacec61071fadea5825bafbeaa3e7a9dba05a4c85d",
-      "current": "aba2a20adc404d7b8670faeef49b9568b4ceb6623ff81adb131b44b8f8e2aaa5"
+      "current": "b14300b2a51119b1a52dd84b1bbbbb8351fe90423e75dfc030e13d3bc397821c"
     },
     {
       "path": "Front-End/public-site/src/lib/seo-route-registry.ts",
       "baseline": "96ab43528dc9e68dec7bb1298869c38880406536b6edad7d06fe37ec10b8ba28",
-      "current": "673a927ba92de4bec1e9617599fa77e08de3820fcce77ec70d93ba546b71ae46"
+      "current": "d3a51f9e29fc508d2587a789d161440a617456ba690ec7ea22bee96d70393499"
     },
     {
       "path": "Front-End/public-site/package.json",
       "baseline": "2d6c060f85e573a57eb0ea3051518fbf614e08409fce4b8e67189357894c8cdf",
-      "current": "bd6f437e3258a34b4ae86bea1dc78663b38b81efb13681fdf1b9f8a61ebc723b"
+      "current": "3017df7214d6b0a620c1296e4eb6501e5ac214e82f72cb9e01813ed7b9a3cf2e"
     },
     {
       "path": "Front-End/admin-panel/src/lib/api/content.ts",
       "baseline": "7c540d845709335fa9d85358676b07bee52505a4f26ce0d25d41e5f2392fe808",
-      "current": "8ea095b62315f86edb839d629353ef9e0adb6af8cb41d10a35fa1e65ad86d7e2"
+      "current": "ee8b8db866d64988200949f92460af74df5bd3b70e954e6c818f63d509eb24b2"
     },
     {
       "path": "Front-End/admin-panel/src/pages/ContentEditPage.tsx",
       "baseline": "8e8cd182a0700ef3f75d69fd0d0883d8de1628cc40c305dc76d50c25308ee3c7",
-      "current": "5ab9f21031f08a19677e04bc08f71e006a33419786ca82b604eb05eee41e4d06"
+      "current": "1d6306f345427ed02fc52c827f586a6ddb0edde95b83459d4e9f8cb26f9796fa"
     },
     {
       "path": "Front-End/admin-panel/src/app/router.tsx",
       "baseline": "ad36d096e735d1f43e6d9ff18964a41352798f7a46132be56c50e7e10807fe36",
-      "current": "d7415289821ecc9755f18396549e8bc578dbac45b2d67fee411726fd217ad861"
+      "current": "df564ce12163eed1ca831e72cf51f340166d2a5403988d39a5c867a7cdc10409"
     },
     {
       "path": "Front-End/admin-panel/package.json",
       "baseline": "597486f6d71a4b72a9896001dd75b7580372ad3ff8000db83bf138d90ba307b9",
-      "current": "78096c5d285ae30dce15f1850ee6b6236462f0a955849bce0388d3b973022f65"
+      "current": "ad49ca0992de78e62f4eb6ae8be6c5b8232b68de4d1cf162efe92bb1a977ec33"
     },
     {
       "path": "Infra/staging/docker-compose.stage.yml",
@@ -275,7 +416,7 @@
     {
       "path": "Back-End/apps/api/admin_common.py",
       "baseline": "e8d4973e01af0ef82c88237241bf1b9b8c119082e279d55c63c2bff0d706fd65",
-      "current": "5a493b2fb0eb3030c302edb7fa549a47f242f2adc34209a1d3329d5a4dfcac93"
+      "current": "71c68e6a25446990c777f34943a1490d9c2bc8fc3954a8cde1d66b97f9cc9fc0"
     },
     {
       "path": "Back-End/apps/content/management/commands/publish_scheduled_content.py",
@@ -283,15 +424,15 @@
       "current": "656dccc5eb4b85336e07988cb78f2e94dfa9fd8a8afc9f8ab928ed69395d5e4b"
     }
   ],
-  "task_count": 83,
+  "task_count": 85,
   "documentation_complete": 3,
   "runtime_not_started": 0,
   "page_families": 15,
   "retired_CA_aliases": 8,
-  "allowlist_entries": 704,
+  "allowlist_entries": 724,
   "serialized_overlap_pairs": 1164,
   "unchanged_source_hashes": 2,
-  "checked_local_links": 116,
+  "checked_local_links": 120,
   "git": {
     "ROOT": {
       "diff_check": "PASS",

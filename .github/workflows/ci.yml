@@ -93,8 +93,17 @@ jobs:
       - name: Secret scan (baseline gate)
         working-directory: coordination
         run: |
+          set -euo pipefail
           python -m pip install --quiet detect-secrets
-          detect-secrets scan --all-files --baseline .secrets.baseline
+          # `scan --baseline` REWRITES the baseline in place - it refreshes the
+          # timestamp and the plugin versions - which left the tree dirty and
+          # failed the cleanliness step below on a run that found nothing.
+          # `detect-secrets-hook` is the gate proper: it exits non-zero for a
+          # secret the baseline does not already account for. The baseline is
+          # restored afterwards so the cleanliness step measures the tree and
+          # not the tool's own bookkeeping.
+          git ls-files -z | xargs -0 detect-secrets-hook --baseline .secrets.baseline
+          git checkout -- .secrets.baseline
 
       - name: Broken-link check across active documentation
         working-directory: coordination

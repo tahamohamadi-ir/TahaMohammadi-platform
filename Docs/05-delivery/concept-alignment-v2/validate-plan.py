@@ -27,6 +27,15 @@ def main():
         return result
     for n in by_id: visit(n)
     path_count = 0; overlap_count = 0; writers = {}
+    # 2026-12-05: an allowlisted path that is neither present nor declared as a
+    # new file used to abort the run as an 'unlabelled new path'. For a file
+    # that was there and has since been renamed or deleted that message is
+    # simply false, and one such path hid every other defect behind it. The
+    # public-site page tree moved to `src/pages/[locale]/` and dropped the
+    # per-locale folders, which stranded 67 paths across 13 packets. Collect
+    # them as plan drift, name them, and withdraw the PASS - the same
+    # treatment the ACCEPTED_LOCAL comparison below already gets.
+    plan_drift = {}
     for t in tasks:
         assert t['repository'] in REPOS
         assert t['status'] in {'DOC_COMPLETE', 'NOT_STARTED', 'REVISE', 'IMPLEMENTED_UNREVIEWED', 'BLOCKED', 'ACCEPTED_LOCAL'}
@@ -48,7 +57,8 @@ def main():
             if t['repository'] == 'ROOT':
                 assert not any(p.is_relative_to(REPOS[x]) for x in ('PUBLIC','ADMIN','BACKEND'))
             assert rel in text, (t['id'], 'packet/JSON allowlist mismatch', rel)
-            assert p.exists() or rel in t['proposed_new_files'], (t['id'], 'unlabelled new path', rel)
+            if not p.exists() and rel not in t['proposed_new_files']:
+                plan_drift.setdefault(t['id'], []).append(rel)
             path_count += 1
             if t['status'] != 'DOC_COMPLETE': writers.setdefault((t['repository'],rel),[]).append(t['id'])
         for dependency in t.get('file_serialization_dependencies',[]):
@@ -165,12 +175,22 @@ def main():
     # it as a completion signal. The plan STRUCTURE is validated either way;
     # only the acceptance claim is withdrawn.
     drifted_files=sorted({f for d in accepted_defects if d['kind']=='content-drift' for f in d.get('files',[])})
-    result={'status':'PASS' if not accepted_defects else 'STALE',
-     'validation_note':('plan structure validated; no ACCEPTED_LOCAL defect found' if not accepted_defects
-        else f"plan structure validated, but {len(accepted_defects)} ACCEPTED_LOCAL defect(s) found across "
-             f"{len({d['id'] for d in accepted_defects})} packet(s); {len(drifted_files)} accepted file(s) drifted. "
-             "The acceptance claim is withdrawn - this is NOT a completion signal. "
-             "See reviews/RECONCILIATION-STATUS-2026-09-27.md"),
+    stranded=sum(len(v) for v in plan_drift.values())
+    stale=bool(accepted_defects) or bool(plan_drift)
+    note='plan structure validated; no ACCEPTED_LOCAL defect found'
+    if accepted_defects:
+        note=(f"plan structure validated, but {len(accepted_defects)} ACCEPTED_LOCAL defect(s) found across "
+              f"{len({d['id'] for d in accepted_defects})} packet(s); {len(drifted_files)} accepted file(s) drifted. "
+              "The acceptance claim is withdrawn - this is NOT a completion signal. "
+              "See reviews/RECONCILIATION-STATUS-2026-09-27.md")
+    if plan_drift:
+        note+=(f" {stranded} allowlisted path(s) across {len(plan_drift)} packet(s) are neither present nor "
+               "declared new: the tree moved under the plan. The packets need re-pointing before their "
+               "allowlists mean anything.")
+    result={'status':'PASS' if not stale else 'STALE',
+     'validation_note':note,
+     'plan_path_drift':{k:sorted(v) for k,v in sorted(plan_drift.items())},
+     'plan_paths_stranded':stranded,
      'acceptance_status':'OPEN' if not accepted_defects else 'STALE',
      'accepted_defects':accepted_defects,
      'accepted_files_drifted':len(drifted_files),
@@ -178,6 +198,11 @@ def main():
      'accepted_content_intact':not any(d['kind'] in {'content-drift','missing-files'} for d in accepted_defects),
      'status_counts':{state:sum(t['status']==state for t in tasks) for state in sorted({t['status'] for t in tasks})}, 'ready_for_review':[t['id'] for t in ready if t['status']=='IMPLEMENTED_UNREVIEWED'], 'ready_for_revision':[t['id'] for t in ready if t['status']=='REVISE'], 'ready_to_start':[t['id'] for t in ready if t['status'] in {'NOT_STARTED','BLOCKED'}],'validation_scope':'plan structure only; source drift and revisions are not implementation acceptance','pending_revisions':pending,'source_baseline_drift':source_drift,'task_count':len(tasks),'documentation_complete':sum(t['status']=='DOC_COMPLETE' for t in tasks),'runtime_not_started':sum(t['status']=='NOT_STARTED' for t in tasks),'page_families':15,'retired_CA_aliases':len(data['superseded_aliases']),'allowlist_entries':path_count,'serialized_overlap_pairs':overlap_count,'unchanged_source_hashes':len(source['sources'])-len(source_drift),'checked_local_links':links,'git':git_checks,'runtime_tests_run':False,'publication_acceptance':'OPEN','visual_acceptance':'OPEN'}
     (PACK/'RECONCILIATION-CHECK.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+    if plan_drift:
+        print(f"PLAN PATH DRIFT: {stranded} allowlisted path(s) across {len(plan_drift)} packet(s) are neither "
+              "present nor declared new", file=sys.stderr)
+        for pid, rels in sorted(plan_drift.items()):
+            print(f"  {pid:16} {len(rels):3} path(s): {', '.join(sorted(rels))}", file=sys.stderr)
     if accepted_defects:
         print(f"ACCEPTANCE DEFECTS: {len(accepted_defects)} across {len({d['id'] for d in accepted_defects})} packet(s); "
               f"{len(drifted_files)} file(s) drifted", file=sys.stderr)
