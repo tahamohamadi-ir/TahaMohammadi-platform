@@ -14,7 +14,8 @@
 |---|---|
 | ADMIN-UIR-01 | انجام و دیپلوی شد — [PR #17](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-adminPanel/pull/17)، `4a7ed6d`. دکمهٔ Status در فرم اصلی هنوز هست (به UIR-02 واگذار شد). |
 | ADMIN-UIR-03 | انجام و دیپلوی شد — همان PR. |
-| بقیه | باز |
+| ADMIN-UIR-05a و 06 | انجام و دیپلوی شد — [PR #18](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-adminPanel/pull/18)، `7a5fa43`. تأیید زنده انجام شد. |
+| بقیه | باز (۰۵b ترجمهٔ رابط هنوز باز است) |
 
 در پنل زنده تأیید شد (۲۰۲۶-۱۲-۰۶): مقالهٔ منتشرشدهٔ #2 فقط Archive دارد؛ نسخهٔ فعال گراف #1 از ۸۳ کنترل فقط «Run validation» را فعال دارد.
 
