@@ -16,6 +16,8 @@
 | ADMIN-UIR-03 | انجام و دیپلوی شد — همان PR. |
 | ADMIN-UIR-05a و 06 | انجام و دیپلوی شد — [PR #18](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-adminPanel/pull/18)، `7a5fa43`. تأیید زنده انجام شد. |
 | ADMIN-UIR-02 | بخش اصلی انجام و دیپلوی شد — [PR #19](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-adminPanel/pull/19)، `b9a8fb3`. هر فیلد یک بار نمایش داده می‌شود و تأیید زنده شد. باز: دو دکمهٔ ذخیره هنوز جدا هستند و فیلد Status حذف نشده (تست موجود عمداً آن را نگه می‌دارد). |
+| ADMIN-UIR-02b | دو دکمهٔ ذخیره یکی شد — [PR #21](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-adminPanel/pull/21)، `e0c07da`. تأیید زنده انجام شد (ذخیرهٔ واقعی روی سایت زنده زده نشد). |
+| ADMIN-UIR-07 و 08 | انجام و دیپلوی شد — [PR #20](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-adminPanel/pull/20)، `242cc61`. تأیید زنده انجام شد. |
 | بقیه | باز (۰۵b ترجمهٔ رابط هنوز باز است) |
 
 در پنل زنده تأیید شد (۲۰۲۶-۱۲-۰۶): مقالهٔ منتشرشدهٔ #2 فقط Archive دارد؛ نسخهٔ فعال گراف #1 از ۸۳ کنترل فقط «Run validation» را فعال دارد.
