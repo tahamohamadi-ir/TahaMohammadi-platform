@@ -4,7 +4,9 @@
 - Admin endpoints use secure session authentication.
 - State-changing requests require CSRF protection.
 - Server-side permission checks are mandatory.
-- MFA remains available for privileged access.
+- Two-step sign-in (TOTP) is optional per account and switched from the admin
+  panel (owner decision 2026-12-07). While it is on, privileged access requires a
+  verified code; while it is off, the staff password session is enough.
 - Recovery codes are hashed and shown only during generation.
 - Authentication failures use the current safe response mapping in `ERROR-COMPATIBILITY-MATRIX.md` until a normalized envelope is adopted.
 - The accepted pre-scaffold topology is same-origin reverse-proxy delivery. Cross-origin cookies, CORS, or API hosting require a separate accepted topology decision and browser evidence.
