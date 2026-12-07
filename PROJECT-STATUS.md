@@ -126,6 +126,12 @@ The old public image/tag and staging discrepancies remain in dated changelog ent
 
 ## 6. Changelog
 
+### 2026-12-07
+
+| Time (-08:00) | Change |
+| --- | --- |
+| 02:20 | **TWO-STEP SIGN-IN IS NOW OPTIONAL, DEPLOYED.** Owner decision: switched on and off from Settings > Security; a code is required only while it is on, otherwise the staff password alone opens the admin. [Backend PR #39](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-backEnd/pull/39), [admin PR #27](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-adminPanel/pull/27), [root PR #49](https://github.com/tahamohamadi-ir/TahaMohammadi-platform/pull/49). Deploy run 47798683647 succeeded; anonymous requests still get 401. Signed-in behaviour not verified live. Two backend tests fail with and without this change (`test_learning_copy_seed_matches_the_site`; atlas inventory temp path on Windows). |
+
 ### 2026-12-06
 
 | Time (-08:00) | Change |
