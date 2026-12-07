@@ -431,3 +431,7 @@ Re-locked on the merged tree, `sourceCommit`
 `202b58b8a6e582e666a805d72b4f590f75b8cb72`. `scripts/verify_openapi_export.py`
 reports 3/3 MATCH; the backend suite passes 1646 tests and ruff is clean.
 Backend PR tahamohamadi-ir/TahaMohammadi-platform-backEnd#7.
+
+## Addendum 2026-12-07 — lesson list by course (owner-directed)
+
+Status: **accepted addendum**. `GET /api/v1/admin/content/{entity}` gains the optional `course` query parameter (lessons only) and `ContentListItemOut` gains `courseSlug` and `courseTitle`. No new paths or operations; the public artifact is unchanged; additive only, zero removals. `admin-openapi.json` SHA-256 (CRLF) `1199f4f2…` → `4544b58565624424cb77dc24554b71e88ac1f63eafc3c43047e33e93b883f172`. Access tests and the drift gate passed; Backend PR #41.

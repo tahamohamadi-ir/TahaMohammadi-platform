@@ -19,6 +19,11 @@
 | ADMIN-UIR-02b | دو دکمهٔ ذخیره یکی شد — [PR #21](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-adminPanel/pull/21)، `e0c07da`. تأیید زنده انجام شد (ذخیرهٔ واقعی روی سایت زنده زده نشد). |
 | ADMIN-UIR-07 و 08 | انجام و دیپلوی شد — [PR #20](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-adminPanel/pull/20)، `242cc61`. تأیید زنده انجام شد. |
 | ADMIN-UIR-04 (بخش رابط)، 10، 11 | بنر سراسری وقتی build خودکار خاموش است، صفحه‌بندی ۲۵تایی کارهای انتشار با شناسهٔ کوتاه و مسیرهای جمع‌شونده، «—» برای سلول‌های خالی صف تأیید — [PR #22](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-adminPanel/pull/22)، `d9b24a7`، دیپلوی شد؛ بررسی زندهٔ مرورگر انجام نشد. اصلاحیه: بنر در [PR #24](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-adminPanel/pull/24) برداشته شد، چون ورک‌فلو «Rebuild on content change» هر ۱۵ دقیقه بدون توکن بیلد می‌زند و دیپلوی روی هر merge هم فعال شد. باز: UIR-09 به فیلتر بک‌اند نیاز دارد. |
+| ADMIN-UIR-09، 12 | فیلتر و ستون دوره و برچسب‌های خوانا — Backend PR #41 و Admin PR #28؛ دیپلوی شد. |
+| ADMIN-UIR-15 | بخشی انجام شد (PR #29): نوار ذخیرهٔ چسبان، هشدار تغییرات ذخیره‌نشده، دکمه‌های جهت‌دار، پیام اعتبارسنجی بعد از اجرا. باز: جمع کردن هر گره در یک ردیف. |
+| PUBLIC-UIR-16 | از قبل روی main انجام شده بود. |
+| ADMIN-UIR-17 | بخشی انجام شد (PR #28). باز: ویرایشگر Body و picker رکوردهای مرتبط. |
+| ADMIN-UIR-05b | پیش‌نویس متن در `ADMIN-UI-COPY-FA-DRAFT-2026-12-07.md`، منتظر تأیید مالک. |
 | بقیه | باز (۰۵b ترجمهٔ رابط هنوز باز است) |
 
 در پنل زنده تأیید شد (۲۰۲۶-۱۲-۰۶): مقالهٔ منتشرشدهٔ #2 فقط Archive دارد؛ نسخهٔ فعال گراف #1 از ۸۳ کنترل فقط «Run validation» را فعال دارد.
