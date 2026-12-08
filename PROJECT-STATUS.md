@@ -126,6 +126,12 @@ The old public image/tag and staging discrepancies remain in dated changelog ent
 
 ## 6. Changelog
 
+### 2026-12-08
+
+| Time (-08:00) | Change |
+| --- | --- |
+| 00:30 | **ADMIN: DASHBOARD FIXED, DEPLOYED.** [Backend PR #43](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-backEnd/pull/43) (`cb56d89`): the summary counts every content type, so its totals no longer disagree with content health. [Admin PR #32](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-adminPanel/pull/32) (`58c98e8`): each number shown once, linked type tiles with readable labels, media warnings, duplicate sign-out removed, themed scrollbars, phone top bar no longer overflows. 486 tests pass; deploy run 48017192065 succeeded and `/admin/` returns 200. Checked in a local preview with stubbed data, not signed in on the live site. New dashboard strings have no approved Persian wording yet. |
+
 ### 2026-12-07
 
 | Time (-08:00) | Change |
