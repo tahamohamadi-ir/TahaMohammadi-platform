@@ -2,7 +2,7 @@
 
 Living status document for the whole platform: repositories, environments,
 server, gates, and a dated changelog of everything done.
-**Last updated: 2026-12-07 21:40 -08:00 (education pages live; rebuild trigger fixes in open pull requests, owner token needed; Python lab load time from Iran not measured).**
+**Last updated: 2026-12-08 01:30 -08:00 (education subject filter live; rebuild token change merged, waiting for the owner token; Python lab load time from Iran not measured).**
 
 > **Update convention (every session):**
 >
@@ -130,6 +130,7 @@ The old public image/tag and staging discrepancies remain in dated changelog ent
 
 | Time (-08:00) | Change |
 | --- | --- |
+| 01:30 | **EDUCATION SUBJECT FILTER AND VISIBLE BUILD ERRORS, DEPLOYED; REBUILD TOKEN CHANGE MERGED.** [Public-site PR 78](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/pull/78) (`c2e69b5`): subject filter buttons with "All" on `/{fa,en}/education/`, kept in `?subject=`; study heading default shortened to "درس‌ها" / "Courses". Deploy run 48010361729 succeeded; checked live in fa and en (filtering, opening with `?subject=`). The English heading still reads "Courses I study" because a managed-copy override for `learning.studyCourses` exists in the CMS (owner can change it in the admin). [PR 77](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/pull/77) (`5f433ff`): its first deploy (run 48010998953) failed, and the build log now showed why: four English-course lesson pages (`en/.../english-language/lessons/{vocabulary-from-grammar-examples,ielts-study-plan,ielts-reading-evidence,ielts-listening-signals}`) were built as 404 states and `verify-production-learning.mjs` stopped the release; the same lessons in fa built fine and the CMS lists them, so a brief CMS fetch failure is the likely cause (the build retries once after 0.6 s). The rerun (attempt 2) succeeded at 09:29 UTC. [Back-End PR 42](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-backEnd/pull/42) merged, **not deployed**; it does nothing until the owner sets `SITE_BUILD_DISPATCH_TOKEN` (fine-grained, public-site repository only, Actions: read and write) in `/home/deploy/.env.prod` and runs Deploy backend and admin. |
 | 00:30 | **ADMIN: DASHBOARD FIXED, DEPLOYED.** [Backend PR #43](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-backEnd/pull/43) (`cb56d89`): the summary counts every content type, so its totals no longer disagree with content health. [Admin PR #32](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-adminPanel/pull/32) (`58c98e8`): each number shown once, linked type tiles with readable labels, media warnings, duplicate sign-out removed, themed scrollbars, phone top bar no longer overflows. 486 tests pass; deploy run 48017192065 succeeded and `/admin/` returns 200. Checked in a local preview with stubbed data, not signed in on the live site. New dashboard strings have no approved Persian wording yet. |
 
 ### 2026-12-07
