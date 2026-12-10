@@ -2,7 +2,7 @@
 
 Living status document for the whole platform: repositories, environments,
 server, gates, and a dated changelog of everything done.
-**Last updated: 2026-12-08 01:30 -08:00 (education subject filter live; rebuild token change merged, waiting for the owner token; Python lab load time from Iran not measured).**
+**Last updated: 2026-12-10 02:45 -08:00 (ten courses live in fa and en; public-site deploy step down to about 11 minutes; rebuild token still waiting for the owner; Python lab load time from Iran not measured).**
 
 > **Update convention (every session):**
 >
@@ -113,18 +113,24 @@ server, gates, and a dated changelog of everything done.
 
 ## 5. Source heads and last-recorded releases
 
-GitHub heads were read through the connected API on 2026-10-23. Production image identity could not be reverified because SSH did not authenticate.
+GitHub heads were read through the connected API on 2026-10-23. Production image identity could not be reverified because SSH did not authenticate. The PUBLIC and BACKEND rows were updated on 2026-12-10 from the merged PRs and deploy runs.
 
 | Repo | Observed source | Last-recorded deployment (historical) |
 | ---- | --------------- | ------------------------------------- |
 | ROOT | local `f6a2d7a`; GitHub `dfd4bac`; new portfolio docs uncommitted | coordination only |
-| PUBLIC | main worktree/GitHub `dc254cd` plus uncommitted Research repair; original checkout `5863f17` remains | `prod-457b7fe7` / prior `prod-7a5c495a` rollback; no promotion this session |
+| PUBLIC | GitHub `fc33f79` (2026-12-10) | `prod-fc33f79b`, run 48525516260 |
 | ADMIN | local `6ba1071`; GitHub `40a91a1` | `prod-507b4bb3` (code `f1cfa37` equivalent); not reverified |
-| BACKEND | local `96bd940`; GitHub `5bd3c18` | `prod-507b4bb3` (code `9c2c704`); not reverified |
+| BACKEND | GitHub `970aed8` (2026-12-10) | `main` at `970aed8`, run 48386691580 |
 
 The old public image/tag and staging discrepancies remain in dated changelog entries. No release tags, production hashes or owner acceptance were created by this content audit.
 
 ## 6. Changelog
+
+### 2026-12-10
+
+| Time (-08:00) | Change |
+| --- | --- |
+| 02:45 | **TEN COURSES LIVE; PUBLIC-SITE DEPLOY STEP DOWN TO 10 MIN 36 S.** [Run 48360907409](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/48360907409) failed after 45 min: the verifier found 232 of 1120 learning pages missing, most likely because courses were published after the build had read its course list. Production was not touched, and [run 48372025943](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/48372025943) then released all ten courses (deploy step 68 min; a local test build was loading the production CMS at the same time). [Public-site PR 79](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/pull/79) (`7a48c1b`): a build reads each API path once, renders 4 pages at a time, and is verified against the answers it was built from; the deploy removes files the new build no longer has; `deploy-platform.sh` now waits for the same server lock as the site deploy (the lock has not been exercised by a cms/admin deploy yet). [Public-site PR 80](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/pull/80) (`fc33f79`): search pages go to Pagefind through `addHTMLFile` instead of `addDirectory`, with an identical index. [Back-End PR 44](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-backEnd/pull/44) (`970aed8`): lesson reads no longer run one chapter query per lesson; deployed with [run 48386691580](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/48386691580), with no clear change in response time measured from outside. Deploy step: 25 min after PR 79 ([run 48386994895](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/48386994895)), 10 min 36 s after PR 80 ([run 48525516260](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/48525516260): pages 9 min 9 s, search index about 22 s). Checked live after the last deploy: 1120 course and lesson pages answer 200 and are linked, 207 assets used by 370 sampled pages answer 200, and search returns results in fa and en. Remaining: about 8 of those minutes go to reading the lessons from the CMS one at a time, and the build log warns about unknown inline directives (such as `:10[...]`) in some new lessons. |
 
 ### 2026-12-08
 
