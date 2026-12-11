@@ -447,3 +447,15 @@ Public paths 75 -> 88, admin paths 115 -> 148, inventory operations 234 -> 297 (
 | \endpoint-inventory.md\ | b25a4116dea1084a53a68628f0a25e665e5c5a0c5caf584163219170ec181ea\ | 297 operations |
 
 Also adds server-to-server internal metering endpoints under \/api/v1/internal/*\ (\ccess/evaluate\, \credits/reserve\, \credits/settle\, \credits/release\), excluded from both public and admin OpenAPI schemas.
+
+## Addendum 2026-12-11b — Learning roadmaps, ROADMAP-V1 (owner-directed, additive only)
+
+Public paths 88 -> 90 (`GET /api/roadmaps/{locale}`, `GET /api/roadmaps/{locale}/{slug}`). Admin paths 148 -> 152 (`/api/v1/admin/learning/roadmaps`, `/{slug}`, `/{slug}/publish`, `/{slug}/unpublish`). Inventory operations 297 -> 303. Zero removals. The repo-sync endpoint `POST /api/learning/roadmap-sync` is a plain Django view behind the sync token and is not in either schema, like `/api/learning/repo-sync`.
+
+| Artifact | sha256 (CRLF, as accepted) | Count |
+| --- | --- | --- |
+| `public-openapi.json` | `700effdd604b1b479fae6d1ec063411d711a0c6861b9766bd8ffbded13b7d70b` | 90 paths |
+| `admin-openapi.json` | `1c2154f6a1dcae77b4deefcc65f76b8591634a38a96d3174ab6debc97ebb9437` | 152 paths |
+| `endpoint-inventory.md` | `56b443f7010449080b766f5dd3f4f3556497c782d3e52405dd8b5b7e2901e8da` | 303 operations |
+
+Canonical LF hash of the public artifact: `ef8249249672a75c6e2f2f96a9f185f3b242fe3ae66a627985504e25333478eb`. Contract: [ROADMAP-V1](ROADMAP-V1.md); decision: [ADR-0014](../09-decisions/ADR-0014-LEARNING-ROADMAPS.md).
