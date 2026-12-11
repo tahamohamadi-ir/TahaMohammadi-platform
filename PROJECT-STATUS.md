@@ -2,7 +2,9 @@
 
 Living status document for the whole platform: repositories, environments,
 server, gates, and a dated changelog of everything done.
-**Last updated: 2026-12-11 09:40 -08:00 (ADR-0013 Stage-1 membership profiles, progress detail, access control/entitlements, double-entry credits + S2S metering, promos/referrals/rewards, public 6-tab member hub, and admin management screens implemented, locally tested and committed on local branches/`main`; remote push and deploy blocked by environment TLS/auth).**
+**Last updated: 2026-12-11 19:25 UTC (ADR-0013 Stage 1 is live; CMS and admin backup/migrations passed; the FA/EN member area and education hubs were verified without signing in).**
+
+**ADR-0013 production release (2026-12-11).** [CMS/admin run 48856356583](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/48856356583) deployed backend `8cdb5737` and admin `7264dfe5` after a database backup and successful access, credits, and growth migrations. [Public run 48856791303](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/48856791303) deployed `25b78cb1` and verified 1,120 learning routes before packaging. Live public checks: six account tabs in both locales, ten education cards each, admin sign-in and health HTTP 200, anonymous wallet and entitlements HTTP 401, and a nonexistent public member HTTP 404. No production credit operation, permission change, or signed-in member flow was tested.
 
 > **Update convention (every session):**
 >
