@@ -34,13 +34,16 @@ Same-origin session cookie. Every unsafe method requires the `X-CSRFToken` heade
 | Method | Path | Auth | Result |
 |---|---|---|---|
 | GET | `/api/account/csrf` | — | `200 {csrfToken}`, sets the cookie |
-| POST | `/api/account/register` | — | `202 {status:"pending"}` always |
+| POST | `/api/account/register` | — | `202 {status:"pending"}` always (accepts optional `referralCode`, `inviteCode`) |
 | POST | `/api/account/verify-email` | — | `200 {account}` / `400 TOKEN_INVALID` |
 | POST | `/api/account/verification/resend` | — | `202 {status:"sent"}` always |
 | POST | `/api/account/login` | — | `200 {account}` / `401 CREDENTIALS_INVALID` / `403 ACCOUNT_SUSPENDED` / `403 EMAIL_UNVERIFIED` |
 | POST | `/api/account/logout` | member | `204` |
-| GET | `/api/account/me` | member | `200 {account, memberships, learning}` |
+| GET | `/api/account/me` | member | `200 {account, memberships, groups, learning, entitlementsCount, credits, rewards}` |
 | PATCH | `/api/account/me` | member | `200 {account}` |
+| POST | `/api/account/avatar` | member | `200 {account}` / `422 INVALID_AVATAR` |
+| DELETE | `/api/account/avatar` | member | `200 {account}` |
+| GET | `/api/members/{handle}` | — | `200 {profile}` (active + `publicProfile=true` only) / `404` |
 | POST | `/api/account/password` | member | `204`, rotates the session, drops the others |
 | POST | `/api/account/password/reset` | — | `202 {status:"sent"}` always |
 | POST | `/api/account/password/reset/confirm` | — | `204` / `400 TOKEN_INVALID` |
@@ -67,6 +70,7 @@ existing address receives a "you already have an account" mail instead of a seco
 | GET | `/api/account/progress` | `200 {rev, data}` |
 | PUT | `/api/account/progress` | `200 {rev}` / `409 {rev, data}` when `rev` is stale / `422 INVALID_PROGRESS` |
 | GET | `/api/account/learning/enrollments` | `200 {enrollments: [...]}` |
+| GET | `/api/account/learning/progress-detail` | `200 {courses: [...], continueLesson}` |
 | POST | `/api/account/learning/enroll` | `201 {enrollment}` / `404 NOT_FOUND` |
 | POST | `/api/account/learning/unenroll` | `204` (archives; progress is kept) |
 | POST | `/api/account/learning/claim-sync` | `200 {rev}` / `404 NOT_FOUND` |
@@ -94,6 +98,8 @@ Staff session + verified OTP + CSRF, and every mutation writes an `AuditLog` row
 | POST | `/api/v1/admin/members/{id}/memberships` | grant or change an area role |
 | DELETE | `/api/v1/admin/members/{id}/memberships/{area}` | revoke an area role |
 | POST | `/api/v1/admin/members/{id}/verification/resend` | re-send the verification mail |
+| POST | `/api/v1/admin/members/{id}/verify` | manually verify email (pending -> active) |
+| GET | `/api/v1/admin/members/{id}/learning-detail` | per-course completed lessons & quiz scores |
 | POST | `/api/v1/admin/members/{id}/enrollments` | enroll a member in a course by hand |
 | POST | `/api/v1/admin/members/{id}/anonymize` | close + anonymize, irreversible |
 | GET | `/api/v1/admin/members/{id}/progress` | the stored document, read-only |

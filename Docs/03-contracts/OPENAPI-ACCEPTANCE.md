@@ -435,3 +435,15 @@ Backend PR tahamohamadi-ir/TahaMohammadi-platform-backEnd#7.
 ## Addendum 2026-12-07 — lesson list by course (owner-directed)
 
 Status: **accepted addendum**. `GET /api/v1/admin/content/{entity}` gains the optional `course` query parameter (lessons only) and `ContentListItemOut` gains `courseSlug` and `courseTitle`. No new paths or operations; the public artifact is unchanged; additive only, zero removals. `admin-openapi.json` SHA-256 (CRLF) `1199f4f2…` → `4544b58565624424cb77dc24554b71e88ac1f63eafc3c43047e33e93b883f172`. Access tests and the drift gate passed; Backend PR #41.
+
+## Addendum 2026-12-11 — ADR-0013 entitlements, credits, growth and extended member profiles (additive only)
+
+Public paths 75 -> 88, admin paths 115 -> 148, inventory operations 234 -> 297 (additive only, zero removals).
+
+| Artifact | sha256 (CRLF, as accepted) | Count |
+| --- | --- | --- |
+| \public-openapi.json\ | cd201c1d8b468b706c1d28e06fd18f6d0ba35cfad796640f9e7e49225494ec8\ | 88 paths |
+| \dmin-openapi.json\ | \d5230012851a5639e89473eed34d85fa7f7d2153034d73de70e6dd702bd5b310\ | 148 paths |
+| \endpoint-inventory.md\ | b25a4116dea1084a53a68628f0a25e665e5c5a0c5caf584163219170ec181ea\ | 297 operations |
+
+Also adds server-to-server internal metering endpoints under \/api/v1/internal/*\ (\ccess/evaluate\, \credits/reserve\, \credits/settle\, \credits/release\), excluded from both public and admin OpenAPI schemas.

@@ -2,7 +2,7 @@
 
 Living status document for the whole platform: repositories, environments,
 server, gates, and a dated changelog of everything done.
-**Last updated: 2026-12-10 06:20 -08:00 (ten courses live in fa and en; public-site deploy step down to about 5 minutes; rebuild token still waiting for the owner; Python lab load time from Iran not measured).**
+**Last updated: 2026-12-11 09:40 -08:00 (ADR-0013 Stage-1 membership profiles, progress detail, access control/entitlements, double-entry credits + S2S metering, promos/referrals/rewards, public 6-tab member hub, and admin management screens implemented, locally tested and committed on local branches/`main`; remote push and deploy blocked by environment TLS/auth).**
 
 > **Update convention (every session):**
 >
@@ -117,14 +117,20 @@ GitHub heads were read through the connected API on 2026-10-23. Production image
 
 | Repo | Observed source | Last-recorded deployment (historical) |
 | ---- | --------------- | ------------------------------------- |
-| ROOT | local `f6a2d7a`; GitHub `dfd4bac`; new portfolio docs uncommitted | coordination only |
-| PUBLIC | GitHub `fc33f79` (2026-12-10) | `prod-fc33f79b`, run 48564150148 |
-| ADMIN | local `6ba1071`; GitHub `40a91a1` | `prod-507b4bb3` (code `f1cfa37` equivalent); not reverified |
-| BACKEND | GitHub `901a988` (2026-12-10) | `main` at `901a988`, run 48563287852 |
+| ROOT | local `main` updated 2026-12-11 (ADR-0013 + contract docs); GitHub `a918ea9` | coordination only |
+| PUBLIC | local `main` `906bc80` (`feat/member-profile-hub` `ff12a4c`, unpushed); GitHub `fc33f79` | `prod-fc33f79b`, run 48564150148 |
+| ADMIN | local `main` `9f265bd` (`feat/access-credits-growth-admin` `1f14fb1`, unpushed); GitHub `7ee1701` (PR #33) | deploy run 48276546586 |
+| BACKEND | local `main` `50ed560` (`feat/access-credits-growth-profiles` `ecee6e9`, unpushed); GitHub `901a988` | `main` at `901a988`, run 48563287852 |
 
 The old public image/tag and staging discrepancies remain in dated changelog entries. No release tags, production hashes or owner acceptance were created by this content audit.
 
 ## 6. Changelog
+
+### 2026-12-11
+
+| Time (-08:00) | Change |
+| --- | --- |
+| 09:40 | **ADR-0013 MEMBERSHIP PROFILES, ACCESS ENTITLEMENTS, CREDITS/S2S METERING, PROMOS/REFERRALS AND REWARDS (STAGE 1, LOCAL ONLY — UNPUSHED/UNDEPLOYED).** Implemented and locally committed across all four repositories: **ROOT** (`Docs/09-decisions/ADR-0013-ENTITLEMENTS-ACCESS-CONTROL-AND-CREDITS.md`, `Docs/03-contracts/ACCESS-AND-CREDITS-CONTRACT.md`, `MEMBERSHIP-CONTRACT.md`, `OPENAPI-ACCEPTANCE.md` addendum); **Back-End** (`ecee6e9`, merged locally to `main` `50ed560` on top of `970aed8`): `apps.access` (`AccessPolicy`, `Plan`, `MemberGroup`, `Entitlement`, hierarchical evaluator & quota guards), `apps.credits` (`CreditWallet`, `CreditLedgerEntry`, `CreditReservation` reserve/settle/release, `CreditValuation`, `FeatureRateCard`, `SpendCap`), `/api/v1/internal/*` HMAC/bearer S2S metering endpoints, `apps.growth` (`PromoCode`, `PendingSignupCode`, `ReferralConfig`/`ReferralCode`/`ReferralEvent`, `RewardPointWallet`/`PointRule`/`RewardCatalogItem`/`RewardRedemption` with server-verified point awards in `projection.py`), extended `apps.membership` avatar validation/stripping (`apps/membership/avatar.py` pure-Python JPEG/PNG/WebP), `learning/progress-detail`, `/api/members/{handle}`, and admin verify/group/learning-detail routes; OpenAPI re-exported and re-pinned (`public-openapi.json` 75 → 88 paths, `admin-openapi.json` 115 → 148 paths, `endpoint-inventory.md` 234 → 297 operations, `verify_openapi_export.py` 3/3 MATCH); checks: `ruff check .` passed, `pytest` 1734 passed with 2 pre-existing Windows/cross-branch failures (`test_inventory_contains_every_node_and_edge` `/tmp/not-used.json`, `test_learning_copy_seed_matches_the_site`). **Public site** (`ff12a4c`, merged locally to `main` `906bc80`): `HeaderAccountControl` signed-in pill + menu, 6-tab `/[locale]/account/` hub (Overview, Profile & Avatar, Learning Progress & Certificates/Bookmarks/SRS, Credits Ledger & Estimator, Invites/Promo/Referral & Rewards Store, Security & Export), `?ref=`/`?invite=`/`?promo=` signup query propagation, and `/[locale]/member/?u=<handle>` public profile; checks: `npx eslint src` 0 errors, `prettier --check` passed on touched files, 16 targeted tests passed (`account-hub.test.ts`, `public-150.behavior.test.ts`, `public-300.no-js-audit.test.ts`), `npx astro build` 62 pages passed (full `npm run build` / 2 lab tests still fail locally because `node_modules/pyodide/package.json` is absent locally; pre-existing root `AGENTS.md`/`.github/copilot-instructions.md` graft edits left uncommitted). **Admin panel** (`1f14fb1`, merged locally to `main` `9f265bd`): `MemberDetailPage` 5-tab detail + verify/group/credit/entitlement quick actions, `AccessControlPage`, `PlansPage`, `PromotionsPage`, `CreditsPage`, `RewardsPage`, nav group & router/i18n updates; checks: `npm run lint` 0 errors, `npx vitest run --maxWorkers=2` 491/491 passed across 85 files, `npm run build` (`tsc -b && vite build`) passed. **Blocked in this environment:** `git push`/`git fetch` fails with `schannel: SEC_E_UNTRUSTED_ROOT (0x80090325)` against GitHub and `gh` keyring token is invalid, so remote push, PR merge, and GitHub Actions deployments (`deploy-platform.yml`, `deploy-production.yml`) require owner execution from an authenticated environment. |
 
 ### 2026-12-10
 
