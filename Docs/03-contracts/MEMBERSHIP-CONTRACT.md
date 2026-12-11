@@ -147,3 +147,15 @@ Staff privilege is reachable only through `/api/v1/admin/auth/login` or `/staff/
   document — everything the platform holds about that member.
 - `AuditLog.detail` for `member.*` actions carries the action, the member id and the status
   only. No email, no name, no token.
+
+## 9. Duplicate email on registration & Mobile/OTP readiness (2026-12-11)
+
+- `POST /api/account/register` explicitly checks whether any `User` (member or staff) already
+  owns the email (case-insensitive) and returns `409 EMAIL_TAKEN` with a clear message instead of
+  silently returning `202 pending`. Password reset (`POST /api/account/password/reset`) retains
+  anti-enumeration.
+- `Account` carries nullable unique `phone_number` (E.164, e.g. `+989123456789`) and
+  `phone_verified_at`, and `TokenPurpose` includes `verify_phone` and `login_otp` (migration
+  `membership.0002_account_phone_otp_ready`) so future SMS/OTP registration and sign-in
+  (`POST /api/account/otp/request`, `POST /api/account/otp/verify` with SMS provider adapter and
+  per-phone/per-IP throttling) plug in additively without schema rewrites.
