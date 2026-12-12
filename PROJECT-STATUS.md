@@ -132,6 +132,7 @@ The old public image/tag and staging discrepancies remain in dated changelog ent
 
 | Time (-08:00) | Change |
 | --- | --- |
+| 10:40 | **SYNCED LESSON TEXT WAS HIDDEN BEHIND OLDER EDITOR SNAPSHOTS; FIXED AND DEPLOYED (Back-End#48 `6e4a547`).** `public_story_document` ordered story snapshots by `published_at`; editor publishes are dated later than lesson/sync publishes, so the 105 lessons changed by courses#52 kept their old text. It now takes the newest snapshot. After the `cms` deploy and a site rebuild, the Persian text of the 105 readable lessons in mathematical-optimization and numerical-methods matches the courses repo, including both exam concept maps. |
 | 03:20 | **LEARNING ROADMAPS MERGED AND DEPLOYED (owner asked: merge and go live).** Back-End#47 `c4a42a4` (includes Django 5.2.17 → 5.2.20 for nine advisories), courses#51, adminPanel#35, publicSite#83 squash-merged. `cms` deployed with a database backup and migration `content.0039_roadmap`, then `admin`, then the public site. Live checks: `/fa/roadmaps/`, `/en/roadmaps/`, `/admin/`, `/api/roadmaps/{fa,en}` and `/api/courses/fa` answer 200. The roadmap list is empty: the two synced roadmaps are drafts until the owner reviews and publishes them. Owner visual acceptance still open. |
 
 ### 2026-12-11
