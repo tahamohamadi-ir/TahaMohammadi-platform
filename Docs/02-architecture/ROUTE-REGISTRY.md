@@ -20,6 +20,7 @@ Locale is part of every public route. The root `/` is a language gateway. Each p
 | Projects | `/{locale}/projects/` | `/{locale}/projects/{slug}/` only for sanitized, published, localized eligible records | API/route gate open |
 | Blog | `/{locale}/blog/` | `/{locale}/blog/{slug}/` for published localized articles | API/route gate open |
 | Education | `/{locale}/education/` | `/{locale}/education/{slug}/` for published localized courses/resources | API/route gate open |
+| Roadmaps | `/{locale}/roadmaps/` | `/{locale}/roadmaps/{slug}/` for published roadmaps ([ROADMAP-V1](../03-contracts/ROADMAP-V1.md)); main-menu item right after Education | API/route gate open (2026-12-11) |
 | Gallery | `/{locale}/gallery/` | `/{locale}/gallery/{slug}/` for public rights-cleared work | API/route gate open |
 | CV | `/{locale}/cv/` | Downloads only when owner-approved file is available | Content gate open |
 | Contact | `/{locale}/contact/` | None | Contact contract gate open |

@@ -128,6 +128,12 @@ The old public image/tag and staging discrepancies remain in dated changelog ent
 
 ## 6. Changelog
 
+### 2026-12-12
+
+| Time (-08:00) | Change |
+| --- | --- |
+| 03:20 | **LEARNING ROADMAPS MERGED AND DEPLOYED (owner asked: merge and go live).** Back-End#47 `c4a42a4` (includes Django 5.2.17 → 5.2.20 for nine advisories), courses#51, adminPanel#35, publicSite#83 squash-merged. `cms` deployed with a database backup and migration `content.0039_roadmap`, then `admin`, then the public site. Live checks: `/fa/roadmaps/`, `/en/roadmaps/`, `/admin/`, `/api/roadmaps/{fa,en}` and `/api/courses/fa` answer 200. The roadmap list is empty: the two synced roadmaps are drafts until the owner reviews and publishes them. Owner visual acceptance still open. |
+
 ### 2026-12-11
 
 | Time (-08:00) | Change |
@@ -139,6 +145,8 @@ The old public image/tag and staging discrepancies remain in dated changelog ent
 
 | Time (-08:00) | Change |
 | --- | --- |
+| 15:00 | **LEARNING ROADMAPS: PLAN ONLY (PROPOSAL, NOTHING IMPLEMENTED).** Wrote [ROADMAPS-PLAN.fa.md](Docs/01-product/learning-2026-11/ROADMAPS-PLAN.fa.md): roadmap.sh-style subject and role roadmaps authored as YAML in the courses repo (seeded from `curriculum/course-catalog.json` and `learning-paths/`), synced to a new `Roadmap` model, published by the owner, rendered at `/{locale}/roadmaps/` as a build-time SVG plus a no-JS list, with links to lessons and backlinks from lessons and courses, and reader progress from `lx:v2`. Owner decisions D1–D6 are open. Tasks RM-D1 … RM-Q1. |
+| 16:30 | **LEARNING ROADMAPS: IMPLEMENTED ON `feat/roadmaps` IN ALL FOUR REPOS; MERGED AND DEPLOYED 2026-12-12 (see the 2026-12-12 row).** Owner chose D1 = a main-menu item beside Education ([ADR-0014](Docs/09-decisions/ADR-0014-LEARNING-ROADMAPS.md), contract [ROADMAP-V1](Docs/03-contracts/ROADMAP-V1.md)). Courses repo: shared parser `roadmap_doc.py`, `roadmapkit.py` (check/suggest/json/lessons), CI check and sync step, `AUTHORING-ROADMAPS.md`, and two **draft** roadmaps for owner review (`mathematics-for-ai`, `machine-learning-engineer`; 0 errors, 14 planned-course warnings). Back-End: `Roadmap` model + migration 0039, `POST /api/learning/roadmap-sync`, public `GET /api/roadmaps/{locale}[/{slug}]`, admin list/detail/publish/unpublish; OpenAPI re-pinned (public 88→90 paths, admin 148→152, operations 297→303); 17 new tests. Admin: Roadmaps page with link warnings, per-locale preview and publish. Public site: `/{locale}/roadmaps/` index and detail pages (build-time SVG map + no-JS list), menu item after Education, "I know this" and next step from `lx:v2` (`known` field), backlinks on lesson and course pages; 18 new tests, `npm run build` passes. Checked locally against a seeded SQLite backend: fa/en, light/dark, phone width. Open: owner visual review and content review of the drafts; merge Back-End before the courses repo so the sync endpoint exists. |
 | 13:00 | **COLONS IN LESSON PROSE NO LONGER DROPPED.** [Public-site PR 82](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/pull/82) (`96eef2e`): `remark-directive` reads any `:word` as an inline directive, and the lesson compiler replaced unknown ones with an empty span, so prose lost the colon and the word after it in 7 lessons (fa and en): the Huffman merge table showed no weights (`D:10` as `D`), `F:R^n→R^m` showed as `F^n→R^m`, and `IMA JNA 41:2311–2330` as `41–2330`. Unknown inline directives are now shown as written, and only directive-shaped uses (with `[label]` or `{attributes}`) are reported. All 1,100 live lessons compiled with the old and new compiler: only those 14 blocks changed, and no lesson reports an unknown directive. Deployed with [run 48872679407](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/48872679407) (deploy step 4 min 34 s); the fixed text is on the live pages and all 1120 course and lesson pages answer 200. The 2026-12-10 entry's note that the Huffman labels looked right was wrong. |
 
 ### 2026-12-10
