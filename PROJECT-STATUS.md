@@ -95,7 +95,7 @@ server, gates, and a dated changelog of everything done.
 
 | Area            | State | Notes |
 | --------------- | ----- | ----- |
-| Education index | Local review | PU-15-courses, PUBLIC only. Catalog, art, filters and narrow shell updated. Owner review pending. |
+| Education index | Local review | PU-15-courses, PUBLIC only. Catalog, filters and narrow shell updated. All ten courses have light and dark WebP covers locally. Owner review pending. |
 | Backend         | ⚠️ local/remote differ | Local `main` `96bd940`; GitHub `main` `5bd3c18` on 2026-10-23. No Django runtime edits or migrations this session. New local HTTPS CLI under `PU-28-agent-cms-bridge` is tested (full suite 1373 passed), with per-invocation existing MFA login and no stored credentials. Six content drafts were tested through the existing importer in SQLite `:memory:` only; no persistent CMS/production mutation. Earlier suite results remain dated evidence. **2026-12-05: second factor unchanged** — it was removed (PR #28, merged to GitHub `main`) on the mistaken premise that a TOTP device was locking the owner out, then reverted on `revert/restore-staff-mfa` when production showed zero enrolled devices. The revert is local and unpushed, so GitHub `main` still carries the removal; nothing is deployed either way.
 | Public site     | ⚠️ local repair, not deployed | GitHub `main` `dc254cd`; repair in existing `D:/Project/.atlas-worktrees/public-site-integrate` main worktree. Original checkout stays on `feat/research-universe-prototype` `5863f17`. Scholarly dates and manuscript metadata now render from actual API fields; full unit suite 660 passed / 4 skipped, lint clean, live-API build 76 pages and design validator passed. No owner visual acceptance or production release. |
 | Public site — **Atlas rendering defect** | 🔧 source fix on main; live mismatch remains | Existing availability fix is on PUBLIC GitHub main `dc254cd`. On 2026-10-23 the live About page still says unavailable while `/api/atlas/en` returns a published 4-node/3-relation version. Production rebuild remains blocked by SSH; no new Atlas runtime edits. |
@@ -128,6 +128,10 @@ GitHub heads were read through the connected API on 2026-10-23. Production image
 The old public image/tag and staging discrepancies remain in dated changelog entries. No release tags, production hashes or owner acceptance were created by this content audit.
 
 ## 6. Changelog
+
+### 2026-12-13
+
+- PUBLIC PU-15-courses added 20 themed cover assets. Local browser checks recorded in the handoff. No deployment.
 
 ### 2026-12-12
 
