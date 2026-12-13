@@ -18,6 +18,7 @@ Workspace and owner AGENTS.md; EXECUTION.md common rules; PRODUCT-SPEC shared ru
 - `src/components/learning/CourseCard.astro`
 - `src/lib/learning/course-groups.test.ts`
 - `src/lib/learning/emblem.test.ts`
+- `public/course-art/education.webp`
 - `public/course-art/mathematical-prerequisites-light.webp`
 - `public/course-art/mathematical-prerequisites-dark.webp`
 - `public/course-art/elementary-linear-algebra-light.webp`

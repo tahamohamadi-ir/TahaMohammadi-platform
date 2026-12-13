@@ -12,6 +12,10 @@ Workspace and owner AGENTS.md; EXECUTION.md common rules; PRODUCT-SPEC shared ru
 
 - `apps/content/models.py`
 - `apps/content/migrations/0023_pu_course_story.py` — NEW/PROPOSED
+- `apps/api/learning_repo_sync.py`
+- `apps/content/learning_repo_sync.py`
+- `tests/test_learning_repo_sync.py`
+- `README.md`
 - `apps/api/api.py`
 - `apps/api/admin_content.py`
 - `tests/test_product_course_story.py` — NEW/PROPOSED

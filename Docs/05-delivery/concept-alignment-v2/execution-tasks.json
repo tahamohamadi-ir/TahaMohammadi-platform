@@ -381,6 +381,10 @@
       "allowlist": [
         "apps/content/models.py",
         "apps/content/migrations/0023_pu_course_story.py",
+        "apps/api/learning_repo_sync.py",
+        "apps/content/learning_repo_sync.py",
+        "tests/test_learning_repo_sync.py",
+        "README.md",
         "apps/api/api.py",
         "apps/api/admin_content.py",
         "tests/test_product_course_story.py",
@@ -2809,6 +2813,7 @@
         "src/components/learning/CourseCard.astro",
         "src/lib/learning/course-groups.test.ts",
         "src/lib/learning/emblem.test.ts",
+        "public/course-art/education.webp",
         "public/course-art/mathematical-prerequisites-light.webp",
         "public/course-art/mathematical-prerequisites-dark.webp",
         "public/course-art/elementary-linear-algebra-light.webp",

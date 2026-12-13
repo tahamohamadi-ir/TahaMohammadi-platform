@@ -156,3 +156,9 @@ objectives:
 - `action`: `create`, `update`, `unchanged`, or `blocked` (a published lesson; revert it
   to draft first). The local command, which has no database, reports `create`.
 - `line` is a line in the bundle file. `ok` is true when there are no errors anywhere.
+
+## Course repository transport (2026-12-13)
+
+The machine-authenticated POST /api/learning/bundle-sync accepts legacy UTF-8 LMD or an application/json envelope with bundle (unchanged LMD string) and metadata. The latter is the courses workflow default. The URL course must match metadata.slug. Send title and description as nonempty fa/en pairs, level as a CMS course level, and source with title, optional authors and optional edition. Omitted authors and edition clear those values. Only those six editorial fields per locale are repository-owned. Neither course lifecycle nor admin-only fields are part of metadata. The body limit remains 8 MiB.
+
+With dryRun=1 the report previews differing fields for existing rows under metadata by locale. Invalid metadata or LMD stops the import. Changes commit together. Published course edits refresh the snapshot and request a build. No change to public OpenAPI, administrative import or roadmap publishing. For rollback restore the plain LMD sender first. Reverting code alone does not undo metadata already synchronized.
