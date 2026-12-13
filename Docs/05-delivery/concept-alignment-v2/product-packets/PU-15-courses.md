@@ -12,6 +12,13 @@ Workspace and owner AGENTS.md; EXECUTION.md common rules; PRODUCT-SPEC shared ru
 
 - `src/lib/teaching-content.ts`
 - `src/components/teaching/TeachingPageContent.astro`
+- `src/lib/learning/course-groups.ts`
+- `src/lib/learning/emblem.ts`
+- `src/scripts/education-filter.ts`
+- `src/components/learning/CourseCard.astro`
+- `src/lib/learning/course-groups.test.ts`
+- `src/lib/learning/emblem.test.ts`
+- `src/styles/shell.css` (narrow header reflow and footer link contrast)
 - `src/components/teaching/TeachingDetailContent.astro`
 - `src/styles/product-teaching.css` — NEW/PROPOSED
 - `src/pages/fa/education/index.astro`
