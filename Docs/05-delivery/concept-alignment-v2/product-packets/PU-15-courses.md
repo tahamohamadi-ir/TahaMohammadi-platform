@@ -12,6 +12,34 @@ Workspace and owner AGENTS.md; EXECUTION.md common rules; PRODUCT-SPEC shared ru
 
 - `src/lib/teaching-content.ts`
 - `src/components/teaching/TeachingPageContent.astro`
+- `src/lib/learning/course-groups.ts`
+- `src/lib/learning/emblem.ts`
+- `src/scripts/education-filter.ts`
+- `src/components/learning/CourseCard.astro`
+- `src/lib/learning/course-groups.test.ts`
+- `src/lib/learning/emblem.test.ts`
+- `public/course-art/education.webp`
+- `public/course-art/mathematical-prerequisites-light.webp`
+- `public/course-art/mathematical-prerequisites-dark.webp`
+- `public/course-art/elementary-linear-algebra-light.webp`
+- `public/course-art/elementary-linear-algebra-dark.webp`
+- `public/course-art/calculus-light.webp`
+- `public/course-art/calculus-dark.webp`
+- `public/course-art/discrete-mathematics-light.webp`
+- `public/course-art/discrete-mathematics-dark.webp`
+- `public/course-art/mathematical-optimization-light.webp`
+- `public/course-art/mathematical-optimization-dark.webp`
+- `public/course-art/statistics-and-probability-light.webp`
+- `public/course-art/statistics-and-probability-dark.webp`
+- `public/course-art/information-theory-light.webp`
+- `public/course-art/information-theory-dark.webp`
+- `public/course-art/numerical-methods-light.webp`
+- `public/course-art/numerical-methods-dark.webp`
+- `public/course-art/cognitive-neuroscience-light.webp`
+- `public/course-art/cognitive-neuroscience-dark.webp`
+- `public/course-art/english-language-light.webp`
+- `public/course-art/english-language-dark.webp`
+- `src/styles/shell.css` (narrow header reflow and footer link contrast)
 - `src/components/teaching/TeachingDetailContent.astro`
 - `src/styles/product-teaching.css` — NEW/PROPOSED
 - `src/pages/fa/education/index.astro`
