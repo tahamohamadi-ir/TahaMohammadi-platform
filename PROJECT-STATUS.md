@@ -2,7 +2,7 @@
 
 Living status document for the whole platform: repositories, environments,
 server, gates, and a dated changelog of everything done.
-**Last updated: 2026-12-14 07:27 PST. See sections 4–6 for launch checks and release runs.**
+**Last updated: 2026-12-14 08:00 PST. See sections 4–6 for launch checks and release runs.**
 
 **Previous update: 2026-12-11 13:00 -08:00 (ten courses live in fa and en; public-site deploy step about 5 minutes; colons in lesson prose fixed; rebuild token still waiting for the owner; Python lab load time from Iran not measured).**
 
@@ -93,10 +93,10 @@ server, gates, and a dated changelog of everything done.
 
 | Area | Verified through 2026-12-14 | Remaining gate |
 | --- | --- | --- |
-| Site | Public release 3929194. Mobile axe checks passed across 48 route, locale and theme combinations. | Owner visual review remains open. |
+| Site | Public release 7bf7fbf. See the mobile and destination checks below. | Owner visual review remains open. |
 | Admin | efc2dfb, 493 unit tests and six local browser journeys passed. | Live authenticated journey was skipped. |
 | CMS | 9f77ef8, roadmap analytics paths and learning default labels aligned. | No existing owner copy was overwritten by a seed import. |
-| Delivery | [CMS and admin](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/49223375907) and [public](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/49228683572) production workflows succeeded. | This release does not approve outstanding visual or editorial packets. |
+| Delivery | [CMS and admin](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/49223375907) and [public](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/49326215779) production workflows succeeded. | This release does not approve outstanding visual or editorial packets. |
 
 ### Historical area observations (October through December 2026)
 
@@ -128,13 +128,19 @@ The dated observations below describe earlier states. Use the release evidence a
 | Repository | Reviewed PR | Production merge |
 | --- | --- | --- |
 | ROOT | Coordination documentation only | No runtime deployment |
-| PUBLIC | #89 | 3929194 |
+| PUBLIC | #90 | 7bf7fbf |
 | ADMIN | #37 | efc2dfb |
 | BACKEND | #50 | 9f77ef8 |
 
 ## 6. Changelog
 
 ### 2026-12-14
+
+- 08:00 PST · [Public #90](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/pull/90) shipped in [production run 49326215779](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/49326215779). Both PR workflows passed. Two mobile Playwright cases and five link cases failed before the changes and passed afterward.
+- Initial GET crawl of 1,429 sitemap entries plus discovered links reached 1,589 distinct internal destinations. Four returned 404. Home actions now use the locale root and Atlas links use the existing About route. The obsolete URLs themselves have no new redirect. The course compiler keeps terms readable without linking to absent glossary fragments. Rechecked 198 affected pages including discrete mathematics lessons, print views, glossaries and Atlas. No links to those four paths or dangling course glossary fragments remained in this sample. Account hashes select tabs through the account script.
+- External links without fragments returned 255 HTTP 200 and three HTTP 403 (ScienceDirect, Oxford Academic and British Council). Availability of those three remains unconfirmed. No external URLs were replaced.
+- Mobile Chromium baseline, one cold context per route at 360 × 800 across 12 page families in both languages: median TTFB 325 ms and LCP 804 ms. No horizontal overflow observed at 320, 390 or 768 px. Menu to Education worked after load at 320 and 390 px in both languages with and without JavaScript. Early no-script taps during loading timed out in the first parallel run.
+- Education sample at 1.6 Mbps download, 150 ms latency and 4× CPU slowdown: before the change 11 course-art requests, after the change 2 FA and 2 EN before scrolling. Subresource transfers excluding HTML changed from 517 to 306 KiB FA and 465 to 255 KiB EN on the first cold runs. These are laboratory observations, not field percentiles or measurements from Iran. Manual visual acceptance remains open.
 
 - 07:27 PST · Verified [public #89](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/pull/89) after [production deployment](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/49228683572). The light accent now uses #097b69 in explicit and system modes. Enhanced journey panels use their tabs as accessible names. All three new Playwright regression cases failed before the patch and passed afterward.
 - Live Chromium at 390 × 850 with reduced motion covered home, about, education, projects, contact, CV, roadmaps, research, login, search, gallery and blog in both languages and themes. All 48 returned HTTP 200 without horizontal overflow or violations reported by axe for WCAG 2.0/2.1 A/AA tags. Home and About in both languages selected the last named panel with End and showed all five list items without JavaScript. Manual screen reader and owner visual acceptance remain open.
