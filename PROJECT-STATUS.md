@@ -2,13 +2,15 @@
 
 Living status document for the whole platform: repositories, environments,
 server, gates, and a dated changelog of everything done.
-**Last updated: 2026-12-11 13:00 -08:00 (ten courses live in fa and en; public-site deploy step about 5 minutes; colons in lesson prose fixed; rebuild token still waiting for the owner; Python lab load time from Iran not measured).**
+**Last updated: 2026-12-13 22:12 PST. See sections 4–6 for launch checks and release runs.**
+
+**Previous update: 2026-12-11 13:00 -08:00 (ten courses live in fa and en; public-site deploy step about 5 minutes; colons in lesson prose fixed; rebuild token still waiting for the owner; Python lab load time from Iran not measured).**
 
 **ADR-0013 production release (2026-12-11).** [CMS/admin run 48856356583](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/48856356583) deployed backend `8cdb5737` and admin `7264dfe5` after a database backup and successful access, credits, and growth migrations. [Public run 48856791303](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/48856791303) deployed `25b78cb1` and verified 1,120 learning routes before packaging. Live public checks: six account tabs in both locales, ten education cards each, admin sign-in and health HTTP 200, anonymous wallet and entitlements HTTP 401, and a nonexistent public member HTTP 404. No production credit operation, permission change, or signed-in member flow was tested.
 
 > **Update convention (every session):**
 >
-> 1. Append a new dated entry to §7 (date + hour:minute) for every meaningful
+> 1. Append a new dated entry to §6 (date + hour:minute) for every meaningful
 >    change, deploy, decision, or incident.
 > 2. Refresh the affected tables in §2/§4/§5/§6 (statuses, releases, containers).
 > 3. Never write secret values — record locations only (§9).
@@ -87,11 +89,18 @@ server, gates, and a dated changelog of everything done.
   `legacy-20260911-165545` (old DB/media/static) and
   `promotion-20260911-191139` (pre-promotion DBs + Caddy snapshot + checksums).
 
-## 4. Status by area (source/content observations refreshed 2026-10-23; earlier release gates remain historical)
+## 4. Status by area
 
-> Reconciled by the coordinator against the actual merged `main` SHAs and live HTTP
-> probes. The previous table (dated 2026-09-12) predated the Knowledge Atlas
-> program and reported stale test counts and release SHAs.
+| Area | Verified 2026-12-13 | Remaining gate |
+| --- | --- | --- |
+| Site | Public release 1674d3c. Checked both languages and desktop/mobile routes. | Owner visual review remains open. |
+| Admin | efc2dfb, 493 unit tests and six local browser journeys passed. | Live authenticated journey was skipped. |
+| CMS | 9f77ef8, roadmap analytics paths and learning default labels aligned. | No existing owner copy was overwritten by a seed import. |
+| Delivery | [CMS and admin](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/49223375907) and [public](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/49224027039) production workflows succeeded. | This release does not approve outstanding visual or editorial packets. |
+
+### Historical area observations (October through December 2026)
+
+The dated observations below describe earlier states. Use the release evidence above for current deployment status.
 
 | Area            | State | Notes |
 | --------------- | ----- | ----- |
@@ -116,20 +125,28 @@ server, gates, and a dated changelog of everything done.
 
 ## 5. Source heads and last-recorded releases
 
-GitHub heads were read through the connected API on 2026-10-23. Production image identity could not be reverified because SSH did not authenticate. The PUBLIC and BACKEND rows were updated on 2026-12-10 from the merged PRs and deploy runs.
-
-| Repo | Observed source | Last-recorded deployment (historical) |
-| ---- | --------------- | ------------------------------------- |
-| ROOT | local `main` updated 2026-12-11 (ADR-0013 + contract docs); GitHub `a918ea9` | coordination only |
-| PUBLIC | local `main` `906bc80` (`feat/member-profile-hub` `ff12a4c`, unpushed); GitHub `fc33f79` | `prod-96eef2ee`, run 48872679407 |
-| ADMIN | local `main` `9f265bd` (`feat/access-credits-growth-admin` `1f14fb1`, unpushed); GitHub `7ee1701` (PR #33) | deploy run 48276546586 |
-| BACKEND | local `main` `50ed560` (`feat/access-credits-growth-profiles` `ecee6e9`, unpushed); GitHub `901a988` | `main` at `901a988`, run 48563287852 |
-
-The old public image/tag and staging discrepancies remain in dated changelog entries. No release tags, production hashes or owner acceptance were created by this content audit.
+| Repository | Reviewed PR | Production merge |
+| --- | --- | --- |
+| ROOT | Coordination documentation only | No runtime deployment |
+| PUBLIC | #88 | 1674d3c |
+| ADMIN | #37 | efc2dfb |
+| BACKEND | #50 | 9f77ef8 |
 
 ## 6. Changelog
 
 ### 2026-12-13
+
+- 22:12 PST · Verified the production release listed in sections 4 and 5. Public #87 had already shipped the math lab renderer. #88 changes local quality-check scope only. The earlier preview notes below are historical. The pre-release browser sweep covered eight page families, both locales and 390/1440 px widths. Roadmap page views returned HTTP 400 before the CMS fix. Both locale page views returned HTTP 200 and accepted after the CMS release. Backend local pytest passed 1,759 tests with 39 warnings.
+
+- 12:29 PST · Public-site and courses local preview only. Three bilingual LMD math labs added for centered projection, SVD reconstruction and truncated solving. Chromium exercised 72 reader combinations with 24 before/after/action sets. 895 Vitest tests passed. No push, sync or deployment.
+
+- 12:09 PST · Configurable dot, stable softmax and attention in three bilingual chapters. Local Chromium checked 72 combinations with course settings and 72 with temporary alternate inputs. Default lesson settings restored in isolated preview. 883 Vitest tests passed. No sync, push or deployment.
+
+- 11:51 PST · Four configurable LMD gradient labs tested locally on the existing public-site and isolated SQLite preview. The compiler validates numeric parameters and keeps the original visual on invalid input. 875 Vitest checks passed. Chromium tested 96 reader combinations with 32 before/after/action sets. No course sync, push or release.
+
+- 11:21 PST · Local LMD math labs supersede the 13.5 trial. Public-site now reads the optional lab field from authored chart, diagram or widget blocks. The two course workspaces opt into dot, softmax and attention in FA and EN. Isolated SQLite snapshots only. No push, merge, sync or deployment. Chromium checks cover three lessons, two locales, two themes, two sizes and three reader settings. Owner review pending.
+
+- 05:58 PST · Local-only 13.5 Attention pilot in public-site. Astro on 4338 reads Django on 8138 using a disposable SQLite copy with chapter 13 from the courses workspace. Two local lesson snapshots refreshed. No deploy, course sync or production change. Chromium checked FA/EN, light/dark, 390/1440, step/core/full and static chart fallback. Owner visual review pending.
 
 - F07 metadata and path release. Backend #49 [CMS deploy](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/49102530706), courses #54 [sync](https://github.com/tahamohamadi-ir/tahamohamadi-website-courses/actions/runs/49102942559), [dry replay](https://github.com/tahamohamadi-ir/tahamohamadi-website-courses/actions/runs/49103726816) and PUBLIC #85 [deploy](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/49103700665) succeeded. No migration. 120 API fields matched, replay returned no metadata changes. All 550 lesson order checks passed. Live Chromium verified titles, sources, durations, math filter and 20 destinations. No axe violations at FA 1440/320 and EN 1280/390. FA 375 verified without JS. Progress tested with mock enrollment only. No published roadmaps were returned. Owner publishing remains separate.
 
@@ -441,6 +458,14 @@ See git history; highlights: staging ingress isolation (`bead720`, `818f8f5`,
 (`4c3042b`), content-completion merges (PR #3/#4).
 
 ## 7. Pending / next actions
+
+- Review PCA, SVD and truncated SVD visually. Renderer deployment and course-content publication are independent.
+
+- Review configured math lab captures locally. Alternate values are test evidence only. No release approval recorded.
+
+- Owner review pending for the four gradient lessons. Preview only on 4338, using local Django on 8138.
+
+- Review the three local math labs before considering release. Markup now controls activation. Keep course sync and site deployment separate from this review.
 
 | # | Item | Owner |
 | - | ---- | ----- |
