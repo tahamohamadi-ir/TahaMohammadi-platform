@@ -2,7 +2,9 @@
 
 Living status document for the whole platform: repositories, environments,
 server, gates, and a dated changelog of everything done.
-**Last updated: 2026-12-14 08:00 PST. See sections 4–6 for launch checks and release runs.**
+**Last updated: 2026-12-19 11:50 PST. See sections 4–6 for the v4.1 landing, dynamic CV, and `taha-cms` MCP production release.**
+
+**Previous update: 2026-12-14 08:00 PST (public #90 mobile/link fixes; live verification).**
 
 **Previous update: 2026-12-11 13:00 -08:00 (ten courses live in fa and en; public-site deploy step about 5 minutes; colons in lesson prose fixed; rebuild token still waiting for the owner; Python lab load time from Iran not measured).**
 
@@ -91,12 +93,12 @@ server, gates, and a dated changelog of everything done.
 
 ## 4. Status by area
 
-| Area | Verified through 2026-12-14 | Remaining gate |
+| Area | Verified through 2026-12-19 | Remaining gate |
 | --- | --- | --- |
-| Site | Public release 7bf7fbf. See the mobile and destination checks below. | Owner visual review remains open. |
-| Admin | efc2dfb, 493 unit tests and six local browser journeys passed. | Live authenticated journey was skipped. |
-| CMS | 9f77ef8, roadmap analytics paths and learning default labels aligned. | No existing owner copy was overwritten by a seed import. |
-| Delivery | [CMS and admin](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/49223375907) and [public](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/49326215779) production workflows succeeded. | This release does not approve outstanding visual or editorial packets. |
+| Site | Public release `ce9cc4ed` ([PR #91](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/pull/91), `taha-web-prod:prod-ce9cc4ed`). Live HTTP 200 on `/health/`, `/en/`, `/fa/`, `/en/cv/`, `/fa/cv/` with v4.1 markup and `#097b69` light accent. | Owner visual review remains open; `CMS-01`–`CMS-05` drafts not yet applied/published. |
+| Admin | `b443139c` ([PR #38](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-adminPanel/pull/38), `taha-admin-prod:prod-ad-b443139c`). `/admin/` HTTP 200 (`index-CqLFnxWJ.js`). Visual `/resumes` editor and `vite` lockfile security fix shipped. | Live authenticated `/resumes` edit/publish journey awaiting `TAHA_CMS_TOKEN` / sign-in. |
+| CMS | `0a8b17a0` ([PR #51](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-backEnd/pull/51), `taha-cms-prod:prod-be-0a8b17a0`). Migrations `content.0040_resume_document` and `security.0003_admin_api_token` applied; `/api/v1/cv/{en,fa}` return HTTP 200 (`[]`). | Mint `TAHA_CMS_TOKEN` on server to apply/publish `CMS-01`–`CMS-05` drafts. |
+| Delivery | [CMS run 50530397948](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50530397948), [public run 50530455819](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50530455819), [reclaim-disk run 50530814904](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50530814904), and [admin run 50531025656](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50531025656) succeeded. | This release does not approve visual sign-off or publish staged content plans. |
 
 ### Historical area observations (October through December 2026)
 
@@ -127,12 +129,22 @@ The dated observations below describe earlier states. Use the release evidence a
 
 | Repository | Reviewed PR | Production merge |
 | --- | --- | --- |
-| ROOT | Coordination documentation only | No runtime deployment |
-| PUBLIC | #90 | 7bf7fbf |
-| ADMIN | #37 | efc2dfb |
-| BACKEND | #50 | 9f77ef8 |
+| ROOT | Docs PR (`docs/landing-v41-cv-mcp`) | Content plans + MCP docs only |
+| PUBLIC | #91 | `ce9cc4ed` |
+| ADMIN | #38 | `b443139c` |
+| BACKEND | #51 | `0a8b17a0` |
 
 ## 6. Changelog
+
+### 2026-12-19
+
+- 11:50 PST · **Landing v4.1, Dynamic CV, and `taha-cms` MCP production release.**
+  - **Back-End [PR #51](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-backEnd/pull/51)** (`0a8b17a0`, CI run `50530048819` passed 1,765 pytest tests + OpenAPI drift gate): added `AdminApiToken` Bearer auth with scopes and `[token:<prefix>]` audit tagging, `ResumeDocument` model + zero-dependency A4 print-ready HTML/Markdown/JSON export (`resume_export.py`, `admin_resume.py`, `public_resume.py`), v4.1 composition blocks (`education_showcase`, `page_hero` fields, `featured_work.sectionId`, `publications_list.spotlightBook`, `cta_band.paths`), upgraded `scripts/cms_bridge.py`, zero-dependency stdlib `tools/taha_cms_mcp/`, and re-pinned OpenAPI (`public` 90→93, `admin` 152→154, `ops` 303→309). Deployed as `taha-cms-prod:prod-be-0a8b17a0` in [run 50530397948](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50530397948) with backup `/home/deploy/backups/taha_prod-20261219T193426Z.sql.gz` and migrations `content.0040_resume_document` + `security.0003_admin_api_token`.
+  - **Admin panel [PR #38](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-adminPanel/pull/38)** (`b443139c`, CI run `50530060781` passed audit, lint, build, unit tests, and Playwright e2e): added `/resumes` visual editor (`ResumeEditorPage.tsx`, `resumes.ts`, `ResumeEditorPage.test.tsx`), `PageBuilderPage.tsx` `SECTION_HELP` updates, and `package-lock.json` fix for the critical `vite` advisory (`GHSA-p4f5-76q4-ffq7`). After the initial admin Docker build hit disk exhaustion, [reclaim-disk run 50530814904](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50530814904) freed space and [admin deploy run 50531025656](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50531025656) deployed `taha-admin-prod:prod-ad-b443139c` (previous `prod-ad-efc2dfba`).
+  - **Public site [PR #91](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/pull/91)** (`ce9cc4ed`, CI run `50530130814` passed 900/900 unit tests, design authority, SEO, and build): shipped v4.1 elevation/surface tokens (`#097b69` light accent), section primitives, `PageHero`, `FeaturedWork`, dynamic `EducationShowcase`, standalone `PublicationsList` with Book Spotlight, 3-path `CtaBand`, `q2v.ts` rAF viewport pause, and dynamic `/[locale]/cv/` viewer + print stylesheet. Deployed as `taha-web-prod:prod-ce9cc4ed` in [run 50530455819](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50530455819).
+  - **Docs & staged content plans (`Docs/01-product/content-refresh-2026-12/`, `Docs/06-operations/taha-cms-mcp/README.md`):** validated `CMS-01`–`CMS-05` bilingual draft plans and optimized WebP portrait derivatives (`taha-portrait-avatar.webp`, `taha-portrait-card.webp`) offline. No secrets, mail credentials, or personal phone numbers stored.
+  - **Live production verification (post-admin rollout):** `/health/` (200, 45B), `/en/` (200, `#097b69`), `/fa/` (200, `#097b69`), `/en/cv/` (200, `#097b69`), `/fa/cv/` (200, `#097b69`), `/api/v1/cv/en` (200, `[]`), `/api/v1/cv/fa` (200, `[]`), and `/admin/` (200, `index-CqLFnxWJ.js`).
+  - **Remaining owner steps:** mint a scoped `TAHA_CMS_TOKEN` on the server (`manage.py create_admin_token`), apply `CMS-01`–`CMS-05` draft plans, review and publish the drafts (including live `/resumes` entries), and complete owner visual acceptance on the live pages.
 
 ### 2026-12-14
 

@@ -1,0 +1,281 @@
+{
+  "_meta": {
+    "description": "Wave 1B: 12-chapter unpublished book manuscript (fa/en), 2 talks/seminars (fa/en), and full bilingual About page content blueprint."
+  },
+  "operations": [
+    {
+      "method": "POST",
+      "path": "/content/book",
+      "body": {
+        "locale": "en",
+        "status": "draft",
+        "slug": "design-engineering-analytical-dashboards",
+        "title": "Design and Engineering of Analytical Dashboards: From Meaning and Visualization to Narrative and Decision",
+        "summary": "Twelve-chapter Persian book manuscript developed from applied organizational dashboard R&D — moving from stakeholder needs and data preparation to perception, narrative, uncertainty, evaluation, infrastructure, and AI decision support.",
+        "notes": "Unpublished manuscript under scientific and editorial revision. Earlier guideline files are versions of this same work. Original disclosure of AI-tool assistance is retained as part of the manuscript."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/book",
+      "body": {
+        "locale": "fa",
+        "status": "draft",
+        "slug": "design-engineering-analytical-dashboards",
+        "title": "طراحی و مهندسی داشبوردهای تحلیلی: از معنا و مصورسازی تا روایت و تصمیم",
+        "summary": "دست‌نوشته فارسی دوازده‌فصلی حاصل پژوهش کاربردی طراحی داشبوردهای سازمانی — از تحلیل نیاز کاربران و آماده‌سازی داده تا اصول ادراک، مصورسازی، روایت، عدم‌قطعیت، ارزیابی، زیرساخت و هوش مصنوعی در سامانه‌های تصمیم‌یار.",
+        "notes": "دست‌نوشته منتشرنشده در دست بازنگری علمی و ویرایشی. نسخه‌های پیشین راهنمای داشبورد همگی ویراست‌های همین اثر واحد هستند. افشای اولیه همکاری با ابزارهای هوش مصنوعی بخشی از اثر باقی می‌ماند."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/talk",
+      "body": {
+        "locale": "en",
+        "status": "draft",
+        "slug": "human-digital-assessment-presentation",
+        "title": "Human Digital Assessment — Research Conversation",
+        "summary": "Research presentation exploring human-centered digital assessment, multimodal signal quality, and decision-support interface framing.",
+        "notes": "Prepared presentation deck (Archive: Presentations / V5 & V6). No clinical validation or participant outcome claim is made."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/talk",
+      "body": {
+        "locale": "fa",
+        "status": "draft",
+        "slug": "human-digital-assessment-presentation",
+        "title": "ارزیابی دیجیتال انسان — ارائه پژوهشی",
+        "summary": "ارائه پژوهشی با محوریت ارزیابی دیجیتال انسان‌محور، کیفیت سیگنال‌های چندوجهی و طراحی رابط‌های تصمیم‌یار.",
+        "notes": "اسلایدهای ارائه تهیه‌شده (نسخه‌های V5 و V6). این ارائه شامل ادعای اعتبارسنجی بالینی یا نتایج مداخله انسانی نیست."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/talk",
+      "body": {
+        "locale": "en",
+        "status": "draft",
+        "slug": "icss-eeg-bci-social-attention-seminar",
+        "title": "EEG-Based BCI for Social Attention in Autism (Seminar)",
+        "summary": "ICSS Cognitive Neuroscience graduate seminar covering ERP/P300 preprocessing, decoding pipelines, leakage-aware validation, and reproducible planning on BCIAUT-P300.",
+        "notes": "Four-person graduate seminar in preparation at the Institute for Cognitive Science Studies (ICSS), Fall 2026. Literature review and analysis plan only."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/talk",
+      "body": {
+        "locale": "fa",
+        "status": "draft",
+        "slug": "icss-eeg-bci-social-attention-seminar",
+        "title": "سمینار رابط مغز و رایانه مبتنی بر EEG برای توجه اجتماعی در اوتیسم",
+        "summary": "سمینار درس مبانی علوم اعصاب شناختی در ICSS با تمرکز بر پیش‌پردازش و رمزگشایی ERP/P300، اعتبارسنجی بدون نشت داده و برنامه تحلیل بازتولیدپذیر روی BCIAUT-P300.",
+        "notes": "سمینار گروهی چهارنفره در حال آماده‌سازی در پژوهشکده علوم شناختی (پاییز ۱۴۰۵). شامل مرور ادبیات و طرح تحلیل است."
+      }
+    }
+  ],
+  "aboutPageBlueprint": {
+    "en": {
+      "title": "About",
+      "sections": [
+        {
+          "type": "page_hero",
+          "settings": {
+            "statusLine": "Open to funded PhD & research roles — 2027",
+            "title": "Taha Mohammadi",
+            "titleAccent": "Mohammadi",
+            "lead": "Applied AI researcher, software engineer, and open educator working where human perception meets data, language, sensors, and software systems.",
+            "variant": "portrait",
+            "primaryLabel": "View projects",
+            "primaryUrl": "/en/projects/",
+            "secondaryLabel": "Download CV",
+            "secondaryUrl": "/en/cv/"
+          }
+        },
+        {
+          "type": "rich_text",
+          "settings": {
+            "heading": "Why my path connects design, engineering, and AI",
+            "body": "My background spans interior architecture (Sooreh University), visual communication (Shahed University), UI/UX, enterprise backend engineering (Java, Spring Boot, Python, SQL), and applied AI. The thread connecting them is consistent: understanding complex systems, finding structure in messy information, and turning it into answers people can inspect and trust.\n\nI currently pursue an MSc in Artificial Intelligence at the Institute for Cognitive Science Studies (ICSS), contribute to backend and applied AI work at MCI (Hamrah-e Aval), and build open bilingual courses covering mathematics for AI, cognitive neuroscience, and IELTS."
+          }
+        },
+        {
+          "type": "domains",
+          "settings": {
+            "heading": "Education, certificates & core capabilities",
+            "items": [
+              {
+                "title": "Education",
+                "body": "MSc in Artificial Intelligence — ICSS (Fall 2026–Present, in progress)\nMA in Visual Communication — Shahed University (2018–2022, GPA 17.52/20; thesis 18.19/20)\nBA in Interior Architecture — Sooreh University (2014–2018, GPA 16.48/20)"
+              },
+              {
+                "title": "Documented Certificates & Schools",
+                "body": "Stanford Medicine AI in Healthcare Series — 5 certificates (54.5 activity-credit hours; non-degree)\nInterdisciplinary Schools (IDS) Neuroscience & Cognitive Sciences — 40 hours (2025)\nDataCamp ML, LLMs, XAI, Responsible AI & Ethics — 6 certificates (13 hours)"
+              },
+              {
+                "title": "Engineering & AI Systems",
+                "body": "Python, Java, Spring Boot, FastAPI, SQL, PostgreSQL, Oracle, Redis, Docker\nPersian Text-to-SQL, retrieval, embeddings, deterministic SQL validation, tracing\nAstro, TypeScript, React, Vue.js, Wear OS (Kotlin), ROS 2 & MuJoCo"
+              },
+              {
+                "title": "Research Methods & Visualization",
+                "body": "Stakeholder research, KPI framing, analytical dashboard design & data storytelling\nLiterature review, corpus construction, visual semiotics & qualitative coding\nReproducible evaluation plans, error analysis & data-quality auditing"
+              }
+            ]
+          }
+        },
+        {
+          "type": "journey_path",
+          "settings": {
+            "heading": "Career timeline",
+            "stages": [
+              {
+                "period": "2019 – 2021",
+                "label": "Visual & UX",
+                "title": "Editorial design, infographics & in-vehicle UI/UX",
+                "org": "Mehr News Agency, Jamejam Online, Hemmat Charity, Tiro",
+                "body": "Synthesized researched information into news infographics under deadlines, designed campaign assets, and created wireframes and Figma flows for in-vehicle interfaces.",
+                "carries": "Learned to structure complex information for human comprehension."
+              },
+              {
+                "period": "2021 – 2024",
+                "label": "Software",
+                "title": "Full-stack & backend enterprise engineering",
+                "org": "Sajayanegar, Shaparak Payment Network",
+                "body": "Built HR, school-management, and electronic-payment systems across Java, Spring Boot, React, Vue.js, JSP, and Oracle while helping establish UI/UX capability.",
+                "carries": "Moved from designing interfaces to building the reliable systems behind them."
+              },
+              {
+                "period": "2023 – 2025",
+                "label": "Dashboard R&D",
+                "title": "Researcher & Dashboard Product Designer",
+                "org": "National Administrative & Employment Organization (National Elites Foundation project)",
+                "body": "Designed nine organizational dashboard suites and authored a twelve-chapter unpublished Persian manuscript on analytical dashboard design and data storytelling.",
+                "carries": "Connected human perception, evidence, and uncertainty directly to decision support."
+              },
+              {
+                "period": "2024 – Present",
+                "label": "Applied AI & MSc",
+                "title": "Software Engineer (Backend & Applied AI) & AI Researcher",
+                "org": "MCI (Hamrah-e Aval) & ICSS",
+                "body": "Contribute to enterprise Java/Python AI workflows at MCI while pursuing an MSc in AI at ICSS and building independent projects in Persian Text-to-SQL, wearable capture, EEG-BCI, and robotics.",
+                "carries": "Bringing design rigor, systems engineering, and scientific evaluation together."
+              }
+            ]
+          }
+        },
+        {
+          "type": "cta_band",
+          "settings": {
+            "title": "Interested in collaborating or discussing a PhD position?",
+            "primaryLabel": "Contact me",
+            "primaryUrl": "/en/contact/",
+            "secondaryLabel": "Open CV downloads",
+            "secondaryUrl": "/en/cv/"
+          }
+        }
+      ]
+    },
+    "fa": {
+      "title": "درباره",
+      "sections": [
+        {
+          "type": "page_hero",
+          "settings": {
+            "statusLine": "آمادهٔ فرصت دکتری و پژوهش با تأمین مالی — ۲۰۲۷",
+            "title": "طه محمدی",
+            "titleAccent": "محمدی",
+            "lead": "پژوهشگر هوش مصنوعی کاربردی، مهندس نرم‌افزار و مدرس دوره‌های باز؛ جایی کار می‌کنم که ادراک انسان به داده، زبان، حسگر و سامانه‌های نرم‌افزاری می‌رسد.",
+            "variant": "portrait",
+            "primaryLabel": "مشاهده پروژه‌ها",
+            "primaryUrl": "/fa/projects/",
+            "secondaryLabel": "دریافت رزومه",
+            "secondaryUrl": "/fa/cv/"
+          }
+        },
+        {
+          "type": "rich_text",
+          "settings": {
+            "heading": "چرا مسیر من طراحی، مهندسی و هوش مصنوعی را به هم وصل می‌کند",
+            "body": "پیشینه من از معماری داخلی (دانشگاه سوره) و ارتباط تصویری (دانشگاه شاهد) آغاز شد، به طراحی تجربه کاربر و مهندسی بک‌اند سازمانی (Java، Spring Boot، Python، SQL) رسید و امروز در هوش مصنوعی کاربردی متمرکز است. نخ تسبیح همه این مراحل یکی است: فهم مسائل پیچیده، یافتن ساختار در داده‌های پراکنده و تبدیل آن به پاسخ‌هایی که انسان بتواند بررسی‌شان کند و به آن‌ها اعتماد کند.\n\nدر حال حاضر دانشجوی کارشناسی ارشد هوش مصنوعی در پژوهشکده علوم شناختی (ICSS) هستم، در همراه اول روی بک‌اند و هوش مصنوعی کاربردی کار می‌کنم و دوره‌های تعاملی دوزبانه ریاضیات هوش مصنوعی، علوم اعصاب شناختی و آیلتس را توسعه می‌دهم."
+          }
+        },
+        {
+          "type": "domains",
+          "settings": {
+            "heading": "تحصیلات، گواهی‌های مستند و توانمندی‌ها",
+            "items": [
+              {
+                "title": "تحصیلات",
+                "body": "کارشناسی ارشد هوش مصنوعی — پژوهشکده علوم شناختی (ICSS، پاییز ۱۴۰۵ تا کنون)\nکارشناسی ارشد ارتباط تصویری — دانشگاه شاهد (۱۳۹۷–۱۴۰۱، معدل ۱۷.۵۲؛ نمره پایان‌نامه ۱۸.۱۹)\nکارشناسی معماری داخلی — دانشگاه سوره (۱۳۹۳–۱۳۹۷، معدل ۱۶.۴۸)"
+              },
+              {
+                "title": "گواهی‌ها و مدارس مستند",
+                "body": "سری هوش مصنوعی در سلامت دانشگاه استنفورد — ۵ گواهی (۵۴.۵ ساعت اعتبار فعالیت؛ غیرمدرک دانشگاهی)\nمدرسه مجازی علوم اعصاب و علوم شناختی IDS — ۴۰ ساعت (۲۰۲۵)\n۶ گواهی DataCamp در ML، LLM، XAI و هوش مصنوعی مسئولانه (۱۳ ساعت)"
+              },
+              {
+                "title": "مهندسی نرم‌افزار و سامانه‌های AI",
+                "body": "Python، Java، Spring Boot، FastAPI، SQL، PostgreSQL، Oracle، Redis، Docker\nتبدیل متن فارسی به SQL، بازیابی، embedding، اعتبارسنجی قطعی SQL و tracing\nAstro، TypeScript، React، Vue.js، Wear OS (Kotlin)، ROS 2 و MuJoCo"
+              },
+              {
+                "title": "روش‌های پژوهش و مصورسازی",
+                "body": "مصاحبه با ذی‌نفعان، تعریف شاخص، طراحی داشبورد تحلیلی و داستان‌سرایی با داده\nمرور ادبیات، ساخت پیکره، نشانه‌شناسی بصری و کدگذاری کیفی\nطراحی ارزیابی بازتولیدپذیر، تحلیل خطا و ممیزی کیفیت داده"
+              }
+            ]
+          }
+        },
+        {
+          "type": "journey_path",
+          "settings": {
+            "heading": "مسیر حرفه‌ای",
+            "stages": [
+              {
+                "period": "۲۰۱۹ تا ۲۰۲۱",
+                "label": "تصویر و رابط",
+                "title": "طراحی تحریریه، اینفوگرافیک و UI/UX داخل خودرو",
+                "org": "خبرگزاری مهر، جام‌جم آنلاین، هیئت همت، Tiro",
+                "body": "تبدیل اطلاعات پژوهشی و خلاصه‌شده به اینفوگرافیک خبری، طراحی کارزارهای دیجیتال و طراحی جریان کاربر و وایرفریم رابط‌های داخل خودرو.",
+                "carries": "یاد گرفتم اطلاعات پیچیده را برای فهم سریع انسان ساختاربندی کنم."
+              },
+              {
+                "period": "۲۰۲۱ تا ۲۰۲۴",
+                "label": "نرم‌افزار",
+                "title": "مهندسی فول‌استک و بک‌اند سازمانی",
+                "org": "سجایانگار، شبکه الکترونیکی پرداخت کارت شاپرک",
+                "body": "توسعه سامانه‌های منابع انسانی، مدیریت مدرسه و پرداخت با Java، Spring Boot، React، Vue.js، JSP و Oracle و مشارکت در شکل‌گیری تیم UI/UX.",
+                "carries": "از طراحی صفحه رسیدم به ساختن سامانه‌های قابل اعتماد پشت آن."
+              },
+              {
+                "period": "۲۰۲۳ تا ۲۰۲۵",
+                "label": "پژوهش داشبورد",
+                "title": "پژوهشگر و طراح محصول داشبورد",
+                "org": "سازمان اداری و استخدامی کشور (پروژه بنیاد ملی نخبگان)",
+                "body": "طراحی و بازنگری ۹ مجموعه داشبورد سازمانی و تدوین دست‌نوشته فارسی ۱۲ فصلی درباره طراحی داشبوردهای تحلیلی و داستان‌سرایی با داده.",
+                "carries": "اتصال مستقیم ادراک انسانی، شواهد و عدم‌قطعیت به سامانه‌های تصمیم‌یار."
+              },
+              {
+                "period": "۲۰۲۴ تا اکنون",
+                "label": "AI و پژوهش",
+                "title": "مهندس نرم‌افزار (بک‌اند و هوش مصنوعی کاربردی) و پژوهشگر",
+                "org": "همراه اول و پژوهشکده علوم شناختی (ICSS)",
+                "body": "مشارکت در سامانه‌های AI سازمانی همراه اول، تحصیل در ارشد هوش مصنوعی ICSS و پژوهش مستقل روی Text-to-SQL فارسی، حسگر پوشیدنی، EEG-BCI و رباتیک.",
+                "carries": "ترکیب دقت طراحی، مهندسی سامانه و ارزیابی علمی."
+              }
+            ]
+          }
+        },
+        {
+          "type": "cta_band",
+          "settings": {
+            "title": "برای همکاری پژوهشی یا گفت‌وگو درباره فرصت دکتری در ارتباط باشید.",
+            "primaryLabel": "تماس با من",
+            "primaryUrl": "/fa/contact/",
+            "secondaryLabel": "دانلود رزومه‌ها",
+            "secondaryUrl": "/fa/cv/"
+          }
+        }
+      ]
+    }
+  }
+}
