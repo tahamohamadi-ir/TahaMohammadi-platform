@@ -1,0 +1,479 @@
+{
+  "_meta": {
+    "description": "Wave 4: Complete structured, data-driven bilingual CVs (academic & industry, en & fa). No personal phone number is included. Editable in Admin (/admin/resumes) and exported live as A4 PDF (print), Markdown, or JSON."
+  },
+  "operations": [
+    {
+      "method": "PUT",
+      "path": "/resumes/academic/en",
+      "body": {
+        "title": "Academic CV (English)",
+        "status": "draft",
+        "data": {
+          "header": {
+            "fullName": "Taha Mohammadi",
+            "headline": "Applied AI Researcher · Software Engineer · MSc AI Candidate (ICSS)",
+            "location": "Tehran, Iran",
+            "email": "mohammadi_t@icss.ac.ir",
+            "updatedAt": "2026-12-19",
+            "links": [
+              { "label": "Website", "url": "https://tahamohamadi.ir" },
+              { "label": "GitHub", "url": "https://github.com/tahamohamadi-ir" },
+              { "label": "LinkedIn", "url": "https://www.linkedin.com/in/taha-mohammadi" },
+              { "label": "ORCID", "url": "https://orcid.org/0009-0006-7736-7638" }
+            ]
+          },
+          "summary": "I develop human-centered data systems and trustworthy AI interfaces with attention to how every answer is produced, validated, and checked. My background combines visual communication, organizational dashboard research, and enterprise software engineering.",
+          "researchInterests": [
+            "HCI, human-centered AI, and visual analytics",
+            "NLP and trustworthy language models for structured data access (Text-to-SQL)",
+            "Multimodal physiological, wearable, and neural signals with AI"
+          ],
+          "education": [
+            {
+              "degree": "MSc in Artificial Intelligence",
+              "institution": "Institute for Cognitive Science Studies (ICSS), Tehran",
+              "period": "Fall 2026 – Present",
+              "gpa": "In progress",
+              "details": "Coursework includes Linear Algebra, Fundamentals of Cognitive Neuroscience, Inferential Statistics and Probability, and Multi-Agent Systems."
+            },
+            {
+              "degree": "MA in Visual Communication",
+              "institution": "Shahed University, Tehran",
+              "period": "2018 – 2022",
+              "gpa": "GPA 17.52/20",
+              "details": "Thesis: Analysis of Visual Elements in Advertisements of Selected Political Currents in Iranian Presidential Elections (1997–2017). Supervisor: Dr. Nizamuddin Emamifar. Thesis grade 18.19/20 (excluded from overall GPA per official transcript)."
+            },
+            {
+              "degree": "BA in Interior Architecture",
+              "institution": "Sooreh University, Tehran",
+              "period": "2014 – 2018",
+              "gpa": "GPA 16.48/20",
+              "details": ""
+            }
+          ],
+          "experience": [
+            {
+              "role": "Software Engineer — Backend Engineering & Applied AI",
+              "organization": "MCI (Hamrah-e Aval)",
+              "period": "Sep 2024 – Present",
+              "highlights": [
+                "Contribute to Java/Spring Boot enterprise services, identity/access integration, and remote-work and asset-management workflows.",
+                "Lead team technical work on applied AI/ML projects including controlled Persian data querying, traffic analysis, and User Behavior architecture."
+              ]
+            },
+            {
+              "role": "Researcher & Dashboard Product Designer",
+              "organization": "National Administrative & Employment Organization of Iran (National Elites Foundation project)",
+              "period": "Aug 2023 – Aug 2025",
+              "highlights": [
+                "Conducted applied dashboard R&D via literature review, stakeholder interviews, and information-needs analysis; designed nine organizational dashboard suites.",
+                "Documented the framework in a twelve-chapter unpublished Persian manuscript covering visual analytics, evidence, uncertainty, and human control."
+              ]
+            },
+            {
+              "role": "Full-stack Developer",
+              "organization": "Shaparak Electronic Card Payment Network",
+              "period": "Dec 2023 – Sep 2024",
+              "highlights": [
+                "Maintained and extended enterprise payment applications using Java, Spring Boot, Vue.js, JSP, and Oracle."
+              ]
+            },
+            {
+              "role": "Java Software Engineer / Full-stack Developer",
+              "organization": "Sajayanegar",
+              "period": "Sep 2021 – Dec 2023",
+              "highlights": [
+                "Built HR and school-management products across React, Java/Spring Boot, and relational/document databases; helped establish the company's UI/UX capability."
+              ]
+            }
+          ],
+          "projects": [
+            {
+              "title": "PARS-SQL / VTD-Edge",
+              "period": "Ongoing",
+              "summary": "Local, privacy-aware Persian and Finglish Text-to-SQL pipeline with normalization, schema/value grounding, deterministic validation, controlled read-only execution, clarification, refusal, and repair.",
+              "caveat": "Research prototype; evaluation ongoing. Does not claim formal privacy guarantees or clinical utility.",
+              "url": "https://github.com/tahamohamadi-ir/ADHD-VTD"
+            },
+            {
+              "title": "Persian Text-to-SQL Dataset & Exploratory LoRA Pilot",
+              "period": "2026",
+              "summary": "25,000-record candidate across 50 SQLite DBs with a frozen 2,000-record Gold artifact; exploratory Qwen3.5-4B BF16 LoRA pilot (64-example confirmation: ordered match 17/58 → 24/58, executable SQL 44/58 → 51/58, action classification 55/64 → 64/64).",
+              "caveat": "Small exploratory run on one seeded setting; not final-test accuracy or statistical superiority."
+            },
+            {
+              "title": "Robotic Pipe Inspection with Yaskawa HC20DT",
+              "period": "Nov 2026",
+              "summary": "ROS 2 + MuJoCo + Gymnasium simulation with PPO policy covering 24/24 targets and withdrawing without contact across 10 fixed starts; recovered 3 targets under simulated scan dropout.",
+              "caveat": "Results apply strictly to the documented simulated fixture.",
+              "url": "https://github.com/tahamohamadi-ir/HC20DT_Pipe_Inspection"
+            },
+            {
+              "title": "WearLab on Galaxy Watch8",
+              "period": "Oct 2026",
+              "summary": "Kotlin/Wear OS multimodal sensor logger and Python quality pipeline exposing screen-off PPG dropouts (~48% and ~61% missing vs. 0% screen-on at 24.943 Hz).",
+              "caveat": "Hardware/data-quality validation only; not a participant study or clinical validation.",
+              "url": "https://github.com/tahamohamadi-ir/wearlab-watch8"
+            },
+            {
+              "title": "EEG-Based BCI for Social Attention in Autism (ICSS Seminar)",
+              "period": "Fall 2026",
+              "summary": "Four-person graduate seminar owning the EEG-to-feedback pipeline: ERP/P300 preprocessing, decoding, leakage-aware validation, and reproducible plan on BCIAUT-P300.",
+              "caveat": "Literature review and analysis plan only; no original participant data."
+            }
+          ],
+          "publications": [
+            { "title": "Mohammadi, T., & Emamifar, S. N. — A Comparative Analysis of Reformist and Principlist Visual Discourses in Presidential Elections (1997–2017)", "status": "Manuscript under revision; unpublished" },
+            { "title": "VTD-Edge: Reliable, Privacy-Preserving Persian NLP-to-SQL on Resource-Constrained Devices", "status": "Technical manuscript in preparation; unpublished" },
+            { "title": "Design and Engineering of Analytical Dashboards: From Meaning and Visualization to Narrative and Decision (12-chapter Persian book)", "status": "Unpublished manuscript under revision; AI-assistance disclosure retained" }
+          ],
+          "skills": [
+            { "category": "Backend & Data", "items": "Java, Python, SQL, TypeScript, Spring Boot, FastAPI, PostgreSQL, Oracle, Redis, SQLite, Docker" },
+            { "category": "AI & Evaluation", "items": "Persian Text-to-SQL, retrieval, embeddings, ChromaDB, local inference, LangChain/LangGraph, deterministic validation, tracing, error analysis" },
+            { "category": "Interfaces & Viz", "items": "Astro, React, Vue.js, Tailwind CSS, Figma, analytical dashboards, information visualization, data storytelling" },
+            { "category": "Sensing & Robotics", "items": "Kotlin, Wear OS, UTC/monotonic sync, ROS 2, MuJoCo, Gymnasium, PPO" }
+          ],
+          "certificates": [
+            { "title": "AI in Healthcare Series (5 certificates)", "issuer": "Stanford University School of Medicine", "hours": "54.5 activity-credit hrs (non-degree)" },
+            { "title": "Research in Neuroscience and Cognitive Sciences", "issuer": "Interdisciplinary Schools (IDS)", "hours": "40 hrs (Jul–Sep 2025)" },
+            { "title": "ML, LLMs, XAI, Responsible AI, Ethics & pandas (6 certificates)", "issuer": "DataCamp", "hours": "13 hrs (Nov 2025)" }
+          ],
+          "languages": [
+            { "name": "Persian", "level": "Native" },
+            { "name": "English", "level": "Professional working proficiency" }
+          ]
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/resumes/academic/fa",
+      "body": {
+        "title": "رزومه آکادمیک (فارسی)",
+        "status": "draft",
+        "data": {
+          "header": {
+            "fullName": "طه محمدی",
+            "headline": "پژوهشگر هوش مصنوعی کاربردی · مهندس نرم‌افزار · دانشجوی ارشد هوش مصنوعی (ICSS)",
+            "location": "تهران، ایران",
+            "email": "mohammadi_t@icss.ac.ir",
+            "updatedAt": "2026-12-19",
+            "links": [
+              { "label": "وب‌سایت", "url": "https://tahamohamadi.ir" },
+              { "label": "GitHub", "url": "https://github.com/tahamohamadi-ir" },
+              { "label": "LinkedIn", "url": "https://www.linkedin.com/in/taha-mohammadi" },
+              { "label": "ORCID", "url": "https://orcid.org/0009-0006-7736-7638" }
+            ]
+          },
+          "summary": "سامانه‌های داده‌محور انسان‌محور و رابط‌های هوش مصنوعی قابل اعتماد را با تمرکز بر شفافیت، اعتبارسنجی و قابلیت بررسی هر پاسخ توسعه می‌دهم. پیشینه من ارتباط تصویری، پژوهش داشبورد سازمانی و مهندسی نرم‌افزار سازمانی را به هم پیوند می‌دهد.",
+          "researchInterests": [
+            "تعامل انسان و رایانه، هوش مصنوعی انسان‌محور و تحلیل بصری",
+            "پردازش زبان طبیعی و مدل‌های زبانی قابل اعتماد برای دسترسی به داده (Text-to-SQL)",
+            "سیگنال‌های چندوجهی فیزیولوژیک، پوشیدنی و عصبی با هوش مصنوعی"
+          ],
+          "education": [
+            {
+              "degree": "کارشناسی ارشد هوش مصنوعی",
+              "institution": "پژوهشکده علوم شناختی (ICSS)، تهران",
+              "period": "پاییز ۱۴۰۵ تا کنون",
+              "gpa": "در حال تحصیل",
+              "details": "درس‌های ترم اول: جبر خطی، مبانی علوم اعصاب شناختی، آمار استنباطی و احتمال، سیستم‌های چندعاملی."
+            },
+            {
+              "degree": "کارشناسی ارشد ارتباط تصویری",
+              "institution": "دانشگاه شاهد، تهران",
+              "period": "۱۳۹۷ تا ۱۴۰۱",
+              "gpa": "معدل ۱۷.۵۲/۲۰",
+              "details": "پایان‌نامه: بررسی عناصر تصویری تبلیغات جریان‌های سیاسی منتخب در انتخابات ریاست‌جمهوری ایران (۱۳۷۶ تا ۱۳۹۶). استاد راهنما: دکتر نظام‌الدین امامی‌فر. نمره پایان‌نامه ۱۸.۱۹/۲۰ (مستقل از معدل کل در کارنامه رسمی)."
+            },
+            {
+              "degree": "کارشناسی معماری داخلی",
+              "institution": "دانشگاه سوره، تهران",
+              "period": "۱۳۹۳ تا ۱۳۹۷",
+              "gpa": "معدل ۱۶.۴۸/۲۰",
+              "details": ""
+            }
+          ],
+          "experience": [
+            {
+              "role": "مهندس نرم‌افزار — توسعه بک‌اند و هوش مصنوعی کاربردی",
+              "organization": "همراه اول (MCI)",
+              "period": "شهریور ۱۴۰۳ تا کنون",
+              "highlights": [
+                "مشارکت در سرویس‌های سازمانی Java و Spring Boot، احراز هویت و دسترسی، دورکاری و مدیریت دارایی سازمانی.",
+                "مسئولیت فنی در پروژه‌های هوش مصنوعی کاربردی شامل پرس‌وجوی کنترل‌شده فارسی، تحلیل ترافیک و معماری پلتفرم رفتار کاربر."
+              ]
+            },
+            {
+              "role": "پژوهشگر و طراح محصول داشبورد",
+              "organization": "سازمان اداری و استخدامی کشور (پروژه بنیاد ملی نخبگان)",
+              "period": "مرداد ۱۴۰۲ تا مرداد ۱۴۰۴",
+              "highlights": [
+                "پژوهش کاربردی و طراحی و بازنگری ۹ مجموعه داشبورد سازمانی بر پایه مصاحبه با ذی‌نفعان و تحلیل نیازهای اطلاعاتی.",
+                "مستندسازی تجربه در دست‌نوشته فارسی ۱۲ فصلی با محوریت تحلیل بصری، شواهد، عدم‌قطعیت و کنترل انسانی."
+              ]
+            },
+            {
+              "role": "توسعه‌دهنده فول‌استک",
+              "organization": "شبکه الکترونیکی پرداخت کارت شاپرک",
+              "period": "آذر ۱۴۰۲ تا شهریور ۱۴۰۳",
+              "highlights": [
+                "نگهداری و توسعه سامانه‌های سازمانی صنعت پرداخت با Java، Spring Boot، Vue.js، JSP و Oracle."
+              ]
+            },
+            {
+              "role": "مهندس نرم‌افزار Java / فول‌استک",
+              "organization": "سجایانگار",
+              "period": "شهریور ۱۴۰۰ تا آذر ۱۴۰۲",
+              "highlights": [
+                "توسعه محصولات منابع انسانی و مدیریت مدرسه با React، Java/Spring Boot و پایگاه‌های داده؛ مشارکت در شکل‌گیری تیم UI/UX."
+              ]
+            }
+          ],
+          "projects": [
+            {
+              "title": "PARS-SQL / VTD-Edge",
+              "period": "در جریان",
+              "summary": "زنجیره محلی و حریم‌خصوصی‌محور تبدیل فارسی و فینگلیش به SQL همراه با اعتبارسنجی قطعی، اجرای کنترل‌شده فقط‌خواندنی، رفع ابهام، امتناع و ترمیم.",
+              "caveat": "نمونه پژوهشی در حال ارزیابی؛ تضمین رسمی حریم خصوصی یا سودمندی بالینی ادعا نمی‌شود.",
+              "url": "https://github.com/tahamohamadi-ir/ADHD-VTD"
+            },
+            {
+              "title": "مجموعه‌داده ۲۵٬۰۰۰ رکوردی فارسی Text-to-SQL و پایلوت LoRA",
+              "period": "۱۴۰۵",
+              "summary": "۵۰ پایگاه SQLite و نسخه منجمد Gold با ۲٬۰۰۰ رکورد؛ پایلوت اکتشافی Qwen3.5-4B LoRA (زیرمجموعه ۶۴ مثالی: تطبیق ترتیب‌دار ۱۷/۵۸ ← ۲۴/۵۸، اجرای موفق SQL از ۴۴/۵۸ ← ۵۱/۵۸، تشخیص نوع پاسخ ۵۵/۶۴ ← ۶۴/۶۴).",
+              "caveat": "پایلوت کوچک اکتشافی با seed ثابت؛ دقت آزمون نهایی یا برتری آماری اثبات نشده است."
+            },
+            {
+              "title": "بازرسی رباتیک لوله با یاسکاوا HC20DT",
+              "period": "آبان ۱۴۰۵",
+              "summary": "شبیه‌سازی ROS 2 و MuJoCo با محیط Gymnasium و سیاست PPO (پوشش ۲۴/۲۴ هدف و خروج بدون تماس در هر ۱۰ وضعیت شروع؛ بازیابی ۳ هدف در آزمون قطع موقت اسکن).",
+              "caveat": "نتایج به شرایط ثبت‌شده در شبیه‌سازی محدودند.",
+              "url": "https://github.com/tahamohamadi-ir/HC20DT_Pipe_Inspection"
+            },
+            {
+              "title": "WearLab روی Galaxy Watch8",
+              "period": "مهر ۱۴۰۵",
+              "summary": "ثبت‌کننده حسگر Kotlin/Wear OS و پایپ‌لاین Python برای کشف افت داده PPG هنگام خاموش بودن نمایشگر (~۴۸٪ و ~۶۱٪ فقدان در برابر ۰٪ در حالت روشن با نرخ ۲۴.۹۴۳ هرتز).",
+              "caveat": "اعتبارسنجی سخت‌افزار و کیفیت داده است؛ مطالعه بالینی یا تشخیص بیماری نیست.",
+              "url": "https://github.com/tahamohamadi-ir/wearlab-watch8"
+            },
+            {
+              "title": "سمینار EEG-BCI برای توجه اجتماعی در اوتیسم (ICSS)",
+              "period": "پاییز ۱۴۰۵",
+              "summary": "مسئول بخش فنی پیش‌پردازش ERP/P300، رمزگشایی، اعتبارسنجی بدون نشت داده و برنامه تحلیل بازتولیدپذیر روی BCIAUT-P300.",
+              "caveat": "مرور ادبیات و طرح تحلیل؛ بدون داده شرکت‌کننده جدید."
+            }
+          ],
+          "publications": [
+            { "title": "محمدی، ط.، و امامی‌فر، س. ن. — تحلیل مقایسه‌ای گفتمان‌های بصری اصلاح‌طلب و اصول‌گرا در انتخابات ریاست‌جمهوری (۱۳۷۶ تا ۱۳۹۶)", "status": "دست‌نوشته در دست بازنگری؛ منتشرنشده" },
+            { "title": "VTD-Edge: Reliable, Privacy-Preserving Persian NLP-to-SQL on Resource-Constrained Devices", "status": "دست‌نوشته فنی در حال آماده‌سازی؛ منتشرنشده" },
+            { "title": "طراحی و مهندسی داشبوردهای تحلیلی: از معنا و مصورسازی تا روایت و تصمیم (کتاب فارسی ۱۲ فصلی)", "status": "دست‌نوشته منتشرنشده در دست بازنگری؛ افشای همکاری AI حفظ شده است" }
+          ],
+          "skills": [
+            { "category": "بک‌اند و داده", "items": "Java, Python, SQL, TypeScript, Spring Boot, FastAPI, PostgreSQL, Oracle, Redis, SQLite, Docker" },
+            { "category": "AI و ارزیابی", "items": "Text-to-SQL فارسی، بازیابی، embedding، ChromaDB، استنتاج محلی، LangChain/LangGraph، اعتبارسنجی قطعی، تحلیل خطا" },
+            { "category": "رابط و مصورسازی", "items": "Astro, React, Vue.js, Tailwind CSS, Figma، طراحی داشبورد تحلیلی، داستان‌سرایی با داده" },
+            { "category": "حسگر و رباتیک", "items": "Kotlin, Wear OS، هم‌زمانی UTC/monotonic، ROS 2، MuJoCo، Gymnasium، PPO" }
+          ],
+          "certificates": [
+            { "title": "سری هوش مصنوعی در سلامت (۵ گواهی)", "issuer": "دانشکده پزشکی دانشگاه استنفورد", "hours": "۵۴.۵ ساعت (غیرمدرک دانشگاهی)" },
+            { "title": "پژوهش در علوم اعصاب و علوم شناختی", "issuer": "مدارس میان‌رشته‌ای IDS", "hours": "۴۰ ساعت (۲۰۲۵)" },
+            { "title": "ML، LLM، XAI، هوش مصنوعی مسئولانه و pandas (۶ گواهی)", "issuer": "DataCamp", "hours": "۱۳ ساعت (۲۰۲۵)" }
+          ],
+          "languages": [
+            { "name": "فارسی", "level": "زبان مادری" },
+            { "name": "انگلیسی", "level": "تسلط کاری حرفه‌ای" }
+          ]
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/resumes/industry/en",
+      "body": {
+        "title": "Industry Resume (English)",
+        "status": "draft",
+        "data": {
+          "header": {
+            "fullName": "Taha Mohammadi",
+            "headline": "Software Engineer (Backend & Applied AI) · Full-Stack & Data Systems",
+            "location": "Tehran, Iran",
+            "email": "mohammadi_t@icss.ac.ir",
+            "updatedAt": "2026-12-19",
+            "links": [
+              { "label": "Website", "url": "https://tahamohamadi.ir" },
+              { "label": "GitHub", "url": "https://github.com/tahamohamadi-ir" },
+              { "label": "LinkedIn", "url": "https://www.linkedin.com/in/taha-mohammadi" }
+            ]
+          },
+          "summary": "Backend and applied AI engineer building reliable enterprise services, controlled LLM/Text-to-SQL pipelines, analytical dashboards, and bilingual web platforms.",
+          "experience": [
+            {
+              "role": "Software Engineer — Backend & Applied AI",
+              "organization": "MCI (Hamrah-e Aval)",
+              "period": "Sep 2024 – Present",
+              "highlights": [
+                "Deliver Java/Spring Boot enterprise services, identity/access integration, and Python/SQL applied AI workflows.",
+                "Own technical architecture for Persian question answering over Oracle views, traffic anomaly readiness, and User Behavior event contracts."
+              ]
+            },
+            {
+              "role": "Full-stack Developer",
+              "organization": "Shaparak Electronic Card Payment Network",
+              "period": "Dec 2023 – Sep 2024",
+              "highlights": [
+                "Built and maintained payment-sector workbench and dashboard features across Java, Spring Boot, Vue.js, JSP, and Oracle."
+              ]
+            },
+            {
+              "role": "Researcher & Dashboard Product Designer",
+              "organization": "National Administrative & Employment Organization",
+              "period": "Aug 2023 – Aug 2025",
+              "highlights": [
+                "Designed nine organizational dashboard suites and authored a 12-chapter practical framework on analytical dashboards."
+              ]
+            },
+            {
+              "role": "Java Software Engineer / Full-stack Developer",
+              "organization": "Sajayanegar",
+              "period": "Sep 2021 – Dec 2023",
+              "highlights": [
+                "Shipped HR and school-management platforms with React, Java/Spring Boot, and relational/document databases; helped build the UI/UX practice."
+              ]
+            }
+          ],
+          "projects": [
+            {
+              "title": "tahamohamadi.ir Platform (Astro 7 · Django Ninja · React 19)",
+              "period": "2026",
+              "summary": "Three-repository bilingual platform serving 10 interactive courses (1,100+ lessons), Pyodide Python labs, math widgets, and a zero-dependency MCP/CLI CMS bridge.",
+              "url": "https://tahamohamadi.ir"
+            },
+            {
+              "title": "PARS-SQL / VTD-Edge",
+              "period": "2026",
+              "summary": "Local Persian/Finglish Text-to-SQL engine with deterministic SQL validation, read-only execution, abstention, and tracing.",
+              "url": "https://github.com/tahamohamadi-ir/ADHD-VTD"
+            },
+            {
+              "title": "WearLab (Kotlin / Wear OS + Python)",
+              "period": "2026",
+              "summary": "Multimodal sensor logger with UTC/monotonic timestamps, checksums, phone gateway, and automated quality-gap reporting.",
+              "url": "https://github.com/tahamohamadi-ir/wearlab-watch8"
+            }
+          ],
+          "education": [
+            { "degree": "MSc in Artificial Intelligence", "institution": "ICSS, Tehran", "period": "2026 – Present", "gpa": "In progress" },
+            { "degree": "MA in Visual Communication", "institution": "Shahed University", "period": "2018 – 2022", "gpa": "17.52/20" },
+            { "degree": "BA in Interior Architecture", "institution": "Sooreh University", "period": "2014 – 2018", "gpa": "16.48/20" }
+          ],
+          "skills": [
+            { "category": "Languages", "items": "Python, Java, SQL, TypeScript, JavaScript, Kotlin" },
+            { "category": "Backend & Infra", "items": "Spring Boot, Django Ninja, FastAPI, PostgreSQL, Oracle, Redis, Docker, Caddy, GitHub Actions" },
+            { "category": "Frontend & Product", "items": "Astro, React, Vue.js, Tailwind CSS, Figma, accessibility (WCAG AA), RTL/LTR" },
+            { "category": "Applied AI", "items": "Text-to-SQL, RAG, embeddings, deterministic guardrails, LangGraph, MCP tooling, evaluation" }
+          ],
+          "languages": [
+            { "name": "Persian", "level": "Native" },
+            { "name": "English", "level": "Professional working proficiency" }
+          ]
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/resumes/industry/fa",
+      "body": {
+        "title": "رزومه حرفه‌ای و مهندسی (فارسی)",
+        "status": "draft",
+        "data": {
+          "header": {
+            "fullName": "طه محمدی",
+            "headline": "مهندس نرم‌افزار (بک‌اند و هوش مصنوعی کاربردی) · فول‌استک و سامانه‌های داده",
+            "location": "تهران، ایران",
+            "email": "mohammadi_t@icss.ac.ir",
+            "updatedAt": "2026-12-19",
+            "links": [
+              { "label": "وب‌سایت", "url": "https://tahamohamadi.ir" },
+              { "label": "GitHub", "url": "https://github.com/tahamohamadi-ir" },
+              { "label": "LinkedIn", "url": "https://www.linkedin.com/in/taha-mohammadi" }
+            ]
+          },
+          "summary": "مهندس بک‌اند و هوش مصنوعی کاربردی؛ سازنده سرویس‌های سازمانی قابل اعتماد، پایپ‌لاین‌های کنترل‌شده LLM/Text-to-SQL، داشبوردهای تحلیلی و پلتفرم‌های وب دوزبانه.",
+          "experience": [
+            {
+              "role": "مهندس نرم‌افزار — بک‌اند و هوش مصنوعی کاربردی",
+              "organization": "همراه اول (MCI)",
+              "period": "شهریور ۱۴۰۳ تا کنون",
+              "highlights": [
+                "توسعه سرویس‌های سازمانی Java/Spring Boot، اتصال هویت و دسترسی و جریان‌های Python/SQL برای هوش مصنوعی کاربردی.",
+                "مسئولیت فنی پرسش‌وپاسخ فارسی روی Oracle، آماده‌سازی کشف ناهنجاری ترافیک و قراردادهای رویداد رفتار کاربر."
+              ]
+            },
+            {
+              "role": "توسعه‌دهنده فول‌استک",
+              "organization": "شبکه الکترونیکی پرداخت کارت شاپرک",
+              "period": "آذر ۱۴۰۲ تا شهریور ۱۴۰۳",
+              "highlights": [
+                "توسعه و نگهداری میزکار و داشبوردهای صنعت پرداخت با Java، Spring Boot، Vue.js، JSP و Oracle."
+              ]
+            },
+            {
+              "role": "پژوهشگر و طراح محصول داشبورد",
+              "organization": "سازمان اداری و استخدامی کشور",
+              "period": "مرداد ۱۴۰۲ تا مرداد ۱۴۰۴",
+              "highlights": [
+                "طراحی ۹ مجموعه داشبورد سازمانی و تدوین راهنمای ۱۲ فصلی طراحی داشبورد تحلیلی."
+              ]
+            },
+            {
+              "role": "مهندس نرم‌افزار Java / فول‌استک",
+              "organization": "سجایانگار",
+              "period": "شهریور ۱۴۰۰ تا آذر ۱۴۰۲",
+              "highlights": [
+                "توسعه محصولات منابع انسانی و مدیریت مدرسه با React، Java/Spring Boot و پایگاه‌های داده و شکل‌دهی تیم UI/UX."
+              ]
+            }
+          ],
+          "projects": [
+            {
+              "title": "پلتفرم tahamohamadi.ir (Astro 7 · Django Ninja · React 19)",
+              "period": "۱۴۰۵",
+              "summary": "پلتفرم سه‌مخزنه دوزبانه با ۱۰ دوره تعاملی (بیش از ۱٬۱۰۰ درس)، آزمایشگاه پایتون با Pyodide، ویجت‌های ریاضی و سرور MCP/CLI اختصاصی.",
+              "url": "https://tahamohamadi.ir"
+            },
+            {
+              "title": "PARS-SQL / VTD-Edge",
+              "period": "۱۴۰۵",
+              "summary": "موتور محلی تبدیل فارسی و فینگلیش به SQL با اعتبارسنجی قطعی، اجرای فقط‌خواندنی، امتناع و tracing.",
+              "url": "https://github.com/tahamohamadi-ir/ADHD-VTD"
+            },
+            {
+              "title": "WearLab (Kotlin / Wear OS + Python)",
+              "period": "۱۴۰۵",
+              "summary": "ثبت‌کننده حسگر چندوجهی با زمان UTC/monotonic، checksum، درگاه تلفن و گزارش کیفیت داده.",
+              "url": "https://github.com/tahamohamadi-ir/wearlab-watch8"
+            }
+          ],
+          "education": [
+            { "degree": "کارشناسی ارشد هوش مصنوعی", "institution": "پژوهشکده علوم شناختی (ICSS)", "period": "۱۴۰۵ تا کنون", "gpa": "در حال تحصیل" },
+            { "degree": "کارشناسی ارشد ارتباط تصویری", "institution": "دانشگاه شاهد", "period": "۱۳۹۷ تا ۱۴۰۱", "gpa": "۱۷.۵۲/۲۰" },
+            { "degree": "کارشناسی معماری داخلی", "institution": "دانشگاه سوره", "period": "۱۳۹۳ تا ۱۳۹۷", "gpa": "۱۶.۴۸/۲۰" }
+          ],
+          "skills": [
+            { "category": "زبان‌ها", "items": "Python, Java, SQL, TypeScript, JavaScript, Kotlin" },
+            { "category": "بک‌اند و زیرساخت", "items": "Spring Boot, Django Ninja, FastAPI, PostgreSQL, Oracle, Redis, Docker, Caddy, GitHub Actions" },
+            { "category": "فرانت‌اند و محصول", "items": "Astro, React, Vue.js, Tailwind CSS, Figma، دسترس‌پذیری WCAG AA، RTL/LTR" },
+            { "category": "هوش مصنوعی کاربردی", "items": "Text-to-SQL، RAG، embedding، اعتبارسنجی قطعی، LangGraph، ابزارهای MCP، ارزیابی" }
+          ],
+          "languages": [
+            { "name": "فارسی", "level": "زبان مادری" },
+            { "name": "انگلیسی", "level": "تسلط کاری حرفه‌ای" }
+          ]
+        }
+      }
+    }
+  ]
+}

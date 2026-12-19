@@ -1,0 +1,261 @@
+{
+  "_meta": {
+    "description": "Wave 2: 6-band Landing Page V4.1 blueprint for /en/ and /fa/ home pages. Replace record IDs and page ifMatch values with live IDs fetched via taha-cms list/page-list before applying.",
+    "bands": [
+      "1. page_hero (identity bar + optional portrait + credentials + 5 linked QuestionPanel views)",
+      "2. featured_work (layout='feature': PARS-SQL wide lead + 5 project cards with filters)",
+      "3. education_showcase (dynamically hydrated from live courses + roadmaps)",
+      "4. publications_list (independent id='publications', Book Spotlight + manuscripts/talks)",
+      "5. journey_path (concise 4-stage interdisciplinary arc)",
+      "6. cta_band (3 audience paths: PhD 2027, Engineering, Open Learning)"
+    ]
+  },
+  "pages": {
+    "en": {
+      "title": "Home",
+      "sections": [
+        {
+          "blockType": "page_hero",
+          "settings": {
+            "statusLine": "Open to funded PhD · 2027",
+            "identityName": "Taha Mohammadi",
+            "identityRole": "Applied AI Researcher · Software Engineer · Open Educator",
+            "title": "From a question to an answer you can check.",
+            "titleAccent": "you can check",
+            "lead": "I design and build trustworthy AI interfaces, data systems, and bilingual learning platforms — spanning Persian Text-to-SQL, wearable and neural signals, robotics, and analytical dashboards.",
+            "variant": "statement",
+            "credentials": [
+              { "label": "MSc AI · ICSS" },
+              { "label": "Applied AI · MCI" },
+              { "label": "10 Open Courses", "url": "/en/education/" },
+              { "label": "12-Ch. Dashboard Book", "url": "/en/books/" }
+            ],
+            "primaryLabel": "Explore projects",
+            "primaryUrl": "/en/projects/",
+            "secondaryLabel": "Open courses",
+            "secondaryUrl": "/en/education/",
+            "tertiaryLabel": "Download CV",
+            "tertiaryUrl": "/en/cv/",
+            "panelChecked": "Validated read-only",
+            "panelNote": "Illustrative data",
+            "labelReachable": "reachable",
+            "labelBlocked": "blocked",
+            "labelOutOfReach": "out of reach",
+            "labelLive": "live · 4 channels",
+            "labelNoData": "no data",
+            "labelFlagged": "flagged",
+            "views": [
+              {
+                "tab": "Persian SQL",
+                "question": "Average sleep duration over the past week?",
+                "sql": "SELECT day, AVG(hours) FROM sleep_log WHERE day >= date('now','-7 day') GROUP BY day",
+                "kind": "bars",
+                "url": "/en/projects/pars-sql-vtd-edge/",
+                "urlLabel": "Inspect PARS-SQL"
+              },
+              {
+                "tab": "Anomaly",
+                "question": "Which days did traffic fall outside the expected band?",
+                "sql": "SELECT day, traffic, expected_low, expected_high FROM site_daily WHERE site_id = :site",
+                "kind": "band",
+                "url": "/en/projects/eam-applied-ai-suite/",
+                "urlLabel": "Inspect EAM Suite"
+              },
+              {
+                "tab": "EEG Signal",
+                "question": "Show the last four seconds across four EEG channels.",
+                "sql": "SELECT ts, fp1, fp2, c3, c4 FROM eeg_stream WHERE ts >= :now - 4",
+                "kind": "eeg",
+                "url": "/en/projects/eeg-bci-social-attention/",
+                "urlLabel": "Inspect EEG-BCI"
+              },
+              {
+                "tab": "Robot Arm",
+                "question": "Can the arm reach this target without colliding?",
+                "sql": "plan(target = pointer, avoid = obstacle)",
+                "kind": "arm",
+                "url": "/en/projects/hc20dt-pipe-inspection/",
+                "urlLabel": "Inspect HC20DT"
+              },
+              {
+                "tab": "Wearable",
+                "question": "Where are the dropouts in the heart-rate stream?",
+                "sql": "SELECT ts, ppg FROM watch_stream WHERE session_id = :session ORDER BY ts",
+                "kind": "gaps",
+                "url": "/en/projects/wearlab-watch8/",
+                "urlLabel": "Inspect WearLab"
+              }
+            ]
+          }
+        },
+        {
+          "blockType": "education_showcase",
+          "settings": {
+            "heading": "Open courses & interactive labs",
+            "lead": "Free bilingual study courses covering mathematics for AI, cognitive neuroscience, and IELTS — paired with browser-based Python and math labs.",
+            "labHighlight": "Lessons are authored once in LMD Bundle v2, synced automatically in Persian and English, and include interactive derivations and Pyodide Python labs.",
+            "coursesLabel": "Explore all courses",
+            "coursesUrl": "/en/education/",
+            "roadmapsLabel": "Learning roadmaps",
+            "roadmapsUrl": "/en/roadmaps/",
+            "maxCourses": 6
+          }
+        },
+        {
+          "blockType": "cta_band",
+          "settings": {
+            "title": "Let's connect around research, engineering, or learning.",
+            "body": "Currently open to funded PhD and research opportunities starting in 2027.",
+            "primaryLabel": "Contact me",
+            "primaryUrl": "/en/contact/",
+            "secondaryLabel": "Download CV",
+            "secondaryUrl": "/en/cv/",
+            "paths": [
+              {
+                "title": "PhD & Research",
+                "body": "Human-centered AI, trustworthy NLP-to-SQL, neural/wearable signals, and reproducible evaluation.",
+                "label": "Academic CV",
+                "url": "/en/cv/"
+              },
+              {
+                "title": "Software & AI Engineering",
+                "body": "Enterprise backend architecture, Python/FastAPI, Java/Spring Boot, SQL, and applied ML pipelines.",
+                "label": "View projects",
+                "url": "/en/projects/"
+              },
+              {
+                "title": "Open Education",
+                "body": "Structured bilingual courses in math for AI, cognitive neuroscience, and IELTS.",
+                "label": "Start learning",
+                "url": "/en/education/"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "fa": {
+      "title": "خانه",
+      "sections": [
+        {
+          "blockType": "page_hero",
+          "settings": {
+            "statusLine": "آمادهٔ فرصت دکتری · ۲۰۲۷",
+            "identityName": "طه محمدی",
+            "identityRole": "پژوهشگر هوش مصنوعی کاربردی · مهندس نرم‌افزار · مدرس دوره‌های باز",
+            "title": "از پرسش تا پاسخی که بشود بررسی‌اش کرد.",
+            "titleAccent": "بشود بررسی‌اش کرد",
+            "lead": "رابط‌های هوش مصنوعی قابل اعتماد، سامانه‌های داده‌محور و پلتفرم‌های آموزشی دوزبانه می‌سازم — از تبدیل متن فارسی به SQL و سیگنال‌های پوشیدنی/عصبی تا رباتیک و داشبوردهای تصمیم‌یار.",
+            "variant": "statement",
+            "credentials": [
+              { "label": "ارشد هوش مصنوعی · ICSS" },
+              { "label": "AI کاربردی · همراه اول" },
+              { "label": "۱۰ دورهٔ باز", "url": "/fa/education/" },
+              { "label": "کتاب ۱۲ فصلی داشبورد", "url": "/fa/books/" }
+            ],
+            "primaryLabel": "مشاهده پروژه‌ها",
+            "primaryUrl": "/fa/projects/",
+            "secondaryLabel": "دوره‌های آموزشی",
+            "secondaryUrl": "/fa/education/",
+            "tertiaryLabel": "دریافت رزومه",
+            "tertiaryUrl": "/fa/cv/",
+            "panelChecked": "اعتبارسنجی فقط‌خواندنی",
+            "panelNote": "دادهٔ نمایشی",
+            "labelReachable": "قابل دسترس",
+            "labelBlocked": "مسدود",
+            "labelOutOfReach": "دور از دسترس",
+            "labelLive": "زنده · ۴ کانال",
+            "labelNoData": "بدون داده",
+            "labelFlagged": "علامت‌خورده",
+            "views": [
+              {
+                "tab": "پرسش فارسی",
+                "question": "میانگین خواب من در هفتهٔ گذشته؟",
+                "sql": "SELECT day, AVG(hours) FROM sleep_log WHERE day >= date('now','-7 day') GROUP BY day",
+                "kind": "bars",
+                "url": "/fa/projects/pars-sql-vtd-edge/",
+                "urlLabel": "مشاهده PARS-SQL"
+              },
+              {
+                "tab": "یافتن ناهنجاری",
+                "question": "ترافیک در کدام روزها از بازهٔ مورد انتظار بیرون زد؟",
+                "sql": "SELECT day, traffic, expected_low, expected_high FROM site_daily WHERE site_id = :site",
+                "kind": "band",
+                "url": "/fa/projects/eam-applied-ai-suite/",
+                "urlLabel": "مشاهده EAM"
+              },
+              {
+                "tab": "سیگنال مغز",
+                "question": "چهار ثانیهٔ آخر چهار کانال EEG را نشان بده.",
+                "sql": "SELECT ts, fp1, fp2, c3, c4 FROM eeg_stream WHERE ts >= :now - 4",
+                "kind": "eeg",
+                "url": "/fa/projects/eeg-bci-social-attention/",
+                "urlLabel": "مشاهده EEG-BCI"
+              },
+              {
+                "tab": "بازوی ربات",
+                "question": "بازو بدون برخورد با مانع به این نقطه می‌رسد؟",
+                "sql": "plan(target = pointer, avoid = obstacle)",
+                "kind": "arm",
+                "url": "/fa/projects/hc20dt-pipe-inspection/",
+                "urlLabel": "مشاهده HC20DT"
+              },
+              {
+                "tab": "حسگر پوشیدنی",
+                "question": "شکاف‌های جریان ضربان قلب کجاست؟",
+                "sql": "SELECT ts, ppg FROM watch_stream WHERE session_id = :session ORDER BY ts",
+                "kind": "gaps",
+                "url": "/fa/projects/wearlab-watch8/",
+                "urlLabel": "مشاهده WearLab"
+              }
+            ]
+          }
+        },
+        {
+          "blockType": "education_showcase",
+          "settings": {
+            "heading": "دوره‌های باز و آزمایشگاه‌های تعاملی",
+            "lead": "دوره‌های رایگان و دوزبانه در ریاضیات هوش مصنوعی، علوم اعصاب شناختی و آیلتس — همراه با آزمایشگاه‌های تعاملی پایتون و ریاضی.",
+            "labHighlight": "درس‌ها یک‌بار با قالب LMD Bundle v2 نوشته می‌شوند، هم‌زمان به فارسی و انگلیسی منتشر می‌شوند و دارای تمرین‌های تعاملی و اجرای پایتون در مرورگر هستند.",
+            "coursesLabel": "مرور همهٔ دوره‌ها",
+            "coursesUrl": "/fa/education/",
+            "roadmapsLabel": "نقشه‌های راه یادگیری",
+            "roadmapsUrl": "/fa/roadmaps/",
+            "maxCourses": 6
+          }
+        },
+        {
+          "blockType": "cta_band",
+          "settings": {
+            "title": "برای پژوهش، مهندسی یا یادگیری در ارتباط باشید.",
+            "body": "آمادهٔ فرصت‌های دکتری و پژوهشی با تأمین مالی از سال ۲۰۲۷.",
+            "primaryLabel": "تماس با من",
+            "primaryUrl": "/fa/contact/",
+            "secondaryLabel": "دانلود رزومه",
+            "secondaryUrl": "/fa/cv/",
+            "paths": [
+              {
+                "title": "پژوهش و دکتری",
+                "body": "هوش مصنوعی انسان‌محور، Text-to-SQL قابل اعتماد، سیگنال‌های عصبی/پوشیدنی و ارزیابی بازتولیدپذیر.",
+                "label": "رزومه آکادمیک",
+                "url": "/fa/cv/"
+              },
+              {
+                "title": "مهندسی نرم‌افزار و AI",
+                "body": "معماری بک‌اند سازمانی، Python/FastAPI، Java/Spring Boot، SQL و پایپ‌لاین‌های یادگیری ماشین.",
+                "label": "مشاهده پروژه‌ها",
+                "url": "/fa/projects/"
+              },
+              {
+                "title": "آموزش آزاد",
+                "body": "دوره‌های ساختاریافته دوزبانه در ریاضیات هوش مصنوعی، علوم اعصاب و آیلتس.",
+                "label": "شروع یادگیری",
+                "url": "/fa/education/"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

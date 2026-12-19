@@ -1,0 +1,223 @@
+{
+  "_meta": {
+    "description": "Wave 1B: 9 curated flagship bilingual projects (18 draft records) grounded verbatim in Master_Academic_CV_EN/FA.md and PROJECTS_HUB.md. Before applying, match existing slugs (pars-sql-vtd-edge, story-driven-dashboard-design, visual-political-communication) via list_content and update by ID+If-Match instead of duplicating."
+  },
+  "operations": [
+    {
+      "method": "POST",
+      "path": "/content/project",
+      "body": {
+        "locale": "en",
+        "status": "draft",
+        "slug": "pars-sql-vtd-edge",
+        "title": "PARS-SQL / VTD-Edge",
+        "summary": "Local, privacy-aware Persian and Finglish Text-to-SQL research prototype with deterministic SQL validation, controlled read-only execution, clarification, refusal, and repair.",
+        "methodsSummary": "Problem: Enabling reliable Persian natural-language querying over sensitive relational databases without sending data to external APIs.\n\nImplementation: Built a multi-stage pipeline covering Persian/Finglish normalization, schema/value grounding, retrieval, local language-model inference, deterministic SQL validation, read-only execution, clarification, abstention/refusal, and repair with orchestration and execution tracing.\n\nRepository: https://github.com/tahamohamadi-ir/ADHD-VTD\n\nStatus & Scientific Caveats: Implemented research prototype; evaluation and research remediation ongoing. Aggregate scores from different README versions use different evaluation settings and are not treated as a single benchmark result. Prototype operation does not establish general semantic correctness, formal privacy guarantees, or clinical utility."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/project",
+      "body": {
+        "locale": "fa",
+        "status": "draft",
+        "slug": "pars-sql-vtd-edge",
+        "title": "PARS-SQL / VTD-Edge",
+        "summary": "نمونه پژوهشی محلی و حریم‌خصوصی‌محور برای تبدیل زبان فارسی و فینگلیش به SQL همراه با اعتبارسنجی قطعی، اجرای کنترل‌شده فقط‌خواندنی، رفع ابهام، امتناع و ترمیم.",
+        "methodsSummary": "مسئله: فراهم‌کردن پرس‌وجوی زبان طبیعی فارسی روی پایگاه‌های داده حساس بدون ارسال داده به سرویس‌های خارجی.\n\nپیاده‌سازی: طراحی و پیاده‌سازی زنجیره‌ای شامل نرمال‌سازی فارسی و فینگلیش، اتصال به شِما و مقدار، بازیابی، استنتاج مدل زبانی محلی، اعتبارسنجی قطعی SQL، اجرای کنترل‌شده فقط‌خواندنی، رفع ابهام، امتناع از پاسخ‌گویی نامطمئن و ترمیم، همراه با ارکستراسیون و ثبت مسیر اجرا.\n\nمخزن عمومی: https://github.com/tahamohamadi-ir/ADHD-VTD\n\nوضعیت و قیدهای علمی: نمونه پژوهشی پیاده‌سازی‌شده؛ ارزیابی و اصلاح علمی در جریان است. امتیازهای تجمیعی نسخه‌های مختلف README به تنظیمات متفاوت مربوط‌اند و یک بنچمارک واحد محسوب نمی‌شوند. کارکرد نمونه، صحت معنایی عمومی، تضمین رسمی حریم خصوصی یا سودمندی بالینی را اثبات نمی‌کند."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/project",
+      "body": {
+        "locale": "en",
+        "status": "draft",
+        "slug": "persian-text-to-sql-dataset",
+        "title": "Persian Text-to-SQL Dataset & Exploratory LoRA Pilot",
+        "summary": "25,000-record candidate Persian Text-to-SQL dataset across 50 SQLite databases with a frozen 2,000-record Gold artifact and an exploratory Qwen3.5-4B LoRA pilot.",
+        "methodsSummary": "Dataset: Prepared a 25,000-record candidate across 50 SQLite databases (21,000 train / 2,000 validation / 2,000 test) covering executable SQL, clarification, and refusal cases, alongside a frozen 2,000-record Gold artifact.\n\nExploratory Pilot: Ran a BF16 LoRA pilot for Qwen3.5-4B on an A100 MIG partition (400 examples, 100 optimizer updates; selected checkpoint at update 75 after 300 examples). On a separate 64-example confirmation subset: ordered result match moved from 17/58 (base) to 24/58 (adapter); executable SQL from 44/58 to 51/58; action classification from 55/64 to 64/64.\n\nStatus & Scientific Caveats: Dataset candidate and exploratory pilot — not full training or final test accuracy. Small seeded confirmation set does not prove statistical superiority. Semantic family independence and full semantic acceptance remain open; execution of 23,000 reference SQL queries after repairs does not certify intended semantics."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/project",
+      "body": {
+        "locale": "fa",
+        "status": "draft",
+        "slug": "persian-text-to-sql-dataset",
+        "title": "مجموعه‌داده فارسی Text-to-SQL و پایلوت اکتشافی LoRA",
+        "summary": "مجموعه نامزد ۲۵٬۰۰۰ رکوردی روی ۵۰ پایگاه SQLite همراه با نسخه منجمد Gold با ۲٬۰۰۰ رکورد و پایلوت اکتشافی LoRA روی Qwen3.5-4B.",
+        "methodsSummary": "مجموعه‌داده: آماده‌سازی مجموعه نامزد ۲۵٬۰۰۰ رکوردی روی ۵۰ پایگاه SQLite با تفکیک ۲۱٬۰۰۰ آموزش، ۲٬۰۰۰ اعتبارسنجی و ۲٬۰۰۰ آزمون (شامل پرسش‌های SQL، رفع ابهام و امتناع) و نگهداری نسخه منجمد Gold با ۲٬۰۰۰ رکورد.\n\nپایلوت اکتشافی: اجرای آزمایشی LoRA برای Qwen3.5-4B در BF16 روی پارتیشن A100 MIG (۴۰۰ مثال، ۱۰۰ به‌روزرسانی؛ انتخاب checkpoint گام ۷۵ پس از ۳۰۰ مثال). در زیرمجموعه تأیید ۶۴ مثالی: تطبیق ترتیب‌دار نتیجه از ۱۷/۵۸ به ۲۴/۵۸، اجرای موفق SQL از ۴۴/۵۸ به ۵۱/۵۸ و تشخیص نوع پاسخ از ۵۵/۶۴ به ۶۴/۶۴ رسید.\n\nوضعیت و قیدهای علمی: داده نامزد و پایلوت اکتشافی؛ آموزش کامل یا دقت آزمون نهایی نیست. این مقایسه کوچک با seed ثابت، برتری آماری را اثبات نمی‌کند. استقلال خانواده‌های معنایی و پذیرش معنایی نهایی هنوز باز است؛ اجرای ۲۳٬۰۰۰ SQL مرجع پس از اصلاح، صحت معنای موردنظر را به‌تنهایی گواهی نمی‌کند."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/project",
+      "body": {
+        "locale": "en",
+        "status": "draft",
+        "slug": "hc20dt-pipe-inspection",
+        "title": "Robotic Pipe Inspection with Yaskawa HC20DT",
+        "summary": "ROS 2 and MuJoCo simulation with a Gymnasium environment, collision/coverage checks, and a PPO policy achieving 24/24 target coverage with contact-free withdrawal across 10 fixed starts.",
+        "methodsSummary": "Context: November 2026 individual technical assignment for the University of Alberta ADaMS Lab selection process.\n\nImplementation: Built a ROS 2 and MuJoCo simulation wrapped in a Gymnasium environment with collision and scan-coverage verification, and trained a PPO policy to scan and withdraw from a pipe.\n\nKey Findings: The saved policy covered all 24 targets and withdrew without contact in each of 10 fixed evaluation starts. In a separate simulated scan dropout test, the policy recovered 3 targets missed by fixed replay; a hand-written coverage-aware controller also achieved full coverage in that test.\n\nRepository: https://github.com/tahamohamadi-ir/HC20DT_Pipe_Inspection\n\nCaveats: Results apply strictly to the documented simulated fixture."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/project",
+      "body": {
+        "locale": "fa",
+        "status": "draft",
+        "slug": "hc20dt-pipe-inspection",
+        "title": "بازرسی رباتیک لوله با یاسکاوا HC20DT",
+        "summary": "شبیه‌سازی ROS 2 و MuJoCo با محیط Gymnasium، بررسی تماس و پوشش اسکن، و سیاست PPO با پوشش ۲۴/۲۴ هدف و خروج بدون تماس در هر ۱۰ وضعیت شروع ثابت.",
+        "methodsSummary": "زمینه: تکلیف فنی فردی (آبان و آذر ۱۴۰۵) برای فرایند ارزیابی آزمایشگاه ADaMS دانشگاه آلبرتا.\n\nپیاده‌سازی: ساخت شبیه‌سازی ROS 2 و MuJoCo در قالب محیط Gymnasium با کنترل تماس و پوشش اسکن، و آموزش سیاست PPO برای اسکن داخل لوله و خروج ایمن ابزار.\n\nیافته‌های کلیدی: سیاست ذخیره‌شده در هر ۱۰ وضعیت شروع ارزیابی، هر ۲۴ هدف را پوشش داد و بدون تماس خارج شد. در آزمون قطع موقت داده اسکن، سیاست ۳ هدف ازدست‌رفته در بازپخش ثابت را بازیابی کرد؛ کنترل‌گر قاعده‌محور آگاه از پوشش نیز در همان آزمون به پوشش کامل رسید.\n\nمخزن عمومی: https://github.com/tahamohamadi-ir/HC20DT_Pipe_Inspection\n\nقید علمی: نتایج به هندسه و شرایط ثبت‌شده در شبیه‌سازی محدود هستند."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/project",
+      "body": {
+        "locale": "en",
+        "status": "draft",
+        "slug": "wearlab-watch8",
+        "title": "WearLab on Galaxy Watch8",
+        "summary": "Kotlin/Wear OS multimodal sensor logger, phone transfer gateway, and Python quality-analysis pipeline that exposed screen-off PPG dropout rates on Galaxy Watch8 SM-L330.",
+        "methodsSummary": "Implementation: Built a Kotlin/Wear OS sensor logger, phone transfer gateway, and Python synchronization/quality workflow recording PPG, EDA, HR/IBI, skin temperature, and motion signals with UTC and monotonic timestamps, checksums, and explicit quality flags.\n\nKey Hardware Observations: Short five-minute validation sessions on one wearer and a Galaxy Watch8 (SM-L330) revealed physiology dropouts when the screen turns off: two recorded conditions showed ~48% and ~61% missing PPG, whereas the screen-on comparison recorded 24.943 Hz with 0% reported missing PPG. Original invalid HR/IBI flags are preserved.\n\nRepository: https://github.com/tahamohamadi-ir/wearlab-watch8\n\nCaveats: Hardware and data-quality validation only — not a participant study, clinical validation, medical-device claim, or diagnosis tool."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/project",
+      "body": {
+        "locale": "fa",
+        "status": "draft",
+        "slug": "wearlab-watch8",
+        "title": "WearLab روی Galaxy Watch8",
+        "summary": "ثبت‌کننده حسگر چندوجهی Kotlin/Wear OS، درگاه انتقال تلفن و پایپ‌لاین تحلیل کیفیت Python که شکاف داده PPG هنگام خاموش بودن نمایشگر را آشکار کرد.",
+        "methodsSummary": "پیاده‌سازی: ساخت ثبت‌کننده Kotlin/Wear OS، درگاه انتقال به تلفن و جریان تحلیل هم‌زمانی/کیفیت Python برای سیگنال‌های PPG، EDA، HR/IBI، دمای پوست و حرکت با زمان UTC و یکنواخت، checksum و پرچم‌های کیفیت.\n\nمشاهدات سخت‌افزاری: جلسه‌های کوتاه پنج‌دقیقه‌ای روی یک فرد و ساعت Galaxy Watch8 مدل SM-L330، افت شدید داده در حالت نمایشگر خاموش را نشان دادند (حدود ۴۸٪ و ۶۱٪ داده PPG مفقود در دو وضعیت ثبت‌شده در برابر نرخ ۲۴.۹۴۳ هرتز و ۰٪ فقدان گزارش‌شده در حالت نمایشگر روشن). پرچم‌های اولیه ردیف‌های نامعتبر HR/IBI حفظ شده‌اند.\n\nمخزن عمومی: https://github.com/tahamohamadi-ir/wearlab-watch8\n\nقید علمی: بررسی سخت‌افزار و کیفیت داده است؛ مطالعه شرکت‌کنندگان، اعتبارسنجی بالینی، ادعای وسیله پزشکی یا ابزار تشخیص نیست."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/project",
+      "body": {
+        "locale": "en",
+        "status": "draft",
+        "slug": "eeg-bci-social-attention",
+        "title": "EEG-Based BCI for Social Attention in Autism",
+        "summary": "ICSS cognitive neuroscience seminar reviewing ERP/P300 decoding paradigms and outlining a leakage-aware, reproducible analysis plan on the public BCIAUT-P300 dataset.",
+        "methodsSummary": "Context: Fall 2026 four-person seminar in Fundamentals of Cognitive Neuroscience at the Institute for Cognitive Science Studies (ICSS).\n\nRole & Scope: Owned the technical EEG-to-feedback pipeline section covering ERP/P300 preprocessing, decoding approaches, leakage-aware cross-validation, and human-facing feedback design. Compiled a reproducible analysis plan targeting the public BCIAUT-P300 dataset.\n\nCaveats: Consists of a literature review and reproducible analysis plan only. No original participant collection or intervention results are reported."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/project",
+      "body": {
+        "locale": "fa",
+        "status": "draft",
+        "slug": "eeg-bci-social-attention",
+        "title": "رابط مغز و رایانه مبتنی بر EEG برای توجه اجتماعی در اوتیسم",
+        "summary": "سمینار علوم اعصاب شناختی در ICSS شامل مرور پارادایم‌های ERP/P300 و طرح تحلیل بازتولیدپذیر با کنترل نشت داده روی مجموعه‌داده عمومی BCIAUT-P300.",
+        "methodsSummary": "زمینه: سمینار چهارنفره درس مبانی علوم اعصاب شناختی در پژوهشکده علوم شناختی (ICSS)، پاییز ۱۴۰۵.\n\nنقش و دامنه کار: مسئول بخش فنی زنجیره سیگنال تا بازخورد شامل پیش‌پردازش ERP/P300، رمزگشایی، اعتبارسنجی با کنترل نشت داده و طراحی بازخورد. تدوین طرح تحلیل بازتولیدپذیر مبتنی بر مجموعه‌داده عمومی BCIAUT-P300.\n\nقید علمی: خروجی شامل مرور ادبیات و طرح تحلیل است؛ گروه داده شرکت‌کننده یا نتیجه مداخله جدیدی برای گزارش ندارد."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/project",
+      "body": {
+        "locale": "en",
+        "status": "draft",
+        "slug": "eam-applied-ai-suite",
+        "title": "Enterprise Applied AI & Data Systems (EAM Suite)",
+        "summary": "Sanitized architectural overview of enterprise AI work at MCI (Hamrah-e Aval): controlled Persian querying over Oracle, anomaly-detection data readiness, and event-correlation contracts.",
+        "methodsSummary": "Context: Technical responsibility within the MCI (Hamrah-e Aval) team for applied AI/ML components around enterprise asset management and operational analytics. No proprietary data, schemas, or internal credentials are disclosed.\n\nComponents:\n- Smart Assistant & Dashboard: FastAPI routing Persian questions to controlled read-only SELECT views, tabular/Chart.js outputs, and grounded summaries.\n- Anomaly Detection Readiness: Data profiling, golden cases, and execution planning for enterprise traffic/feed monitoring.\n- User Behavior Architecture: Event semantics separating frontend intent from backend business outcomes with correlation contracts.\n\nCaveats: Architecture and component work; independent production benchmark scores, live detector acceptance, and causal personalization effects are not claimed."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/project",
+      "body": {
+        "locale": "fa",
+        "status": "draft",
+        "slug": "eam-applied-ai-suite",
+        "title": "مجموعه سامانه‌های هوش مصنوعی کاربردی و داده سازمانی (EAM)",
+        "summary": "نمای کلی معماری و غیرمحرمانه از کارهای هوش مصنوعی تیمی در همراه اول: پرس‌وجوی کنترل‌شده فارسی روی Oracle، آماده‌سازی داده کشف ناهنجاری و قراردادهای رویداد رفتار کاربر.",
+        "methodsSummary": "زمینه: مسئولیت فنی در تیم همراه اول برای اجزای AI/ML مرتبط با مدیریت دارایی سازمانی و تحلیل عملیاتی. هیچ داده، شِما یا اطلاعات محرمانه سازمانی منتشر نشده است.\n\nاجزای اصلی:\n- دستیار و داشبورد هوشمند: سرویس FastAPI برای هدایت پرسش فارسی به پرس‌وجوی کنترل‌شده فقط‌خواندنی، جداول و نمودارهای Chart.js و خلاصه متکی به داده.\n- آماده‌سازی کشف ناهنجاری: پروفایل‌سازی داده، تعریف موارد مرجع (golden cases) و برنامه اجرایی پایش سلامت فیدها.\n- معماری رفتار کاربر: تعریف معنای رویداد و قراردادهای هم‌بستگی برای تفکیک قصد فرانت‌اند از نتیجه کسب‌وکار بک‌اند.\n\nقید علمی: تمرکز بر معماری و اجزای پیاده‌سازی‌شده؛ امتیاز بنچمارک تولید، استقرار نهایی آشکارساز ML یا اثر علّی شخصی‌سازی ادعا نمی‌شود."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/project",
+      "body": {
+        "locale": "en",
+        "status": "draft",
+        "slug": "story-driven-dashboard-design",
+        "title": "Story-Driven Dashboard Design Framework",
+        "summary": "Applied R&D project (alternative national service) producing nine organizational dashboard suites and a twelve-chapter Persian manuscript on evidence-aware analytical dashboards.",
+        "methodsSummary": "Context: Aug 2023 – Aug 2025 applied dashboard research for the National Administrative and Employment Organization of Iran, conducted as an alternative national-service R&D project approved through Iran's National Elites Foundation.\n\nOutputs: Stakeholder interviews, information-needs analysis, KPI/interaction definitions, nine iteratively designed organizational dashboard suites, and a twelve-chapter Persian book manuscript addressing visual perception, narrative structure, evidence, uncertainty, and human control.\n\nCaveats: Nine suites represent documented applied design work rather than nine independent controlled experiments. The manuscript remains unpublished and under scientific/editorial revision, with prior AI-assistance disclosure preserved."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/project",
+      "body": {
+        "locale": "fa",
+        "status": "draft",
+        "slug": "story-driven-dashboard-design",
+        "title": "چارچوب طراحی داشبورد روایت‌محور",
+        "summary": "پروژه تحقیق‌وتوسعه جایگزین خدمت (تأیید بنیاد ملی نخبگان) در سازمان اداری و استخدامی کشور شامل طراحی ۹ مجموعه داشبورد و تدوین دست‌نوشته فارسی ۱۲ فصلی.",
+        "methodsSummary": "زمینه: پژوهش کاربردی طراحی داشبورد (مرداد ۱۴۰۲ تا مرداد ۱۴۰۴) برای سازمان اداری و استخدامی کشور در قالب پروژه جایگزین خدمت با تأیید بنیاد ملی نخبگان ایران.\n\nخروجی‌ها: مصاحبه با ذی‌نفعان، تحلیل نیازهای اطلاعاتی، تعریف شاخص‌ها و تعامل‌ها، طراحی و بازنگری ۹ مجموعه داشبورد سازمانی و تدوین دست‌نوشته فارسی دوازده‌فصلی با محوریت ادراک بصری، روایت، شواهد، عدم‌قطعیت و کنترل انسانی.\n\nقید علمی: عدد ۹ مجموعه بیانگر کار طراحی مستند شخصی است، نه ۹ مطالعه آزمایشی مستقل. دست‌نوشته کتاب منتشر نشده و در حال بازنگری علمی و ویرایشی است؛ افشای همکاری ابزارهای AI حفظ می‌شود."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/project",
+      "body": {
+        "locale": "en",
+        "status": "draft",
+        "slug": "visual-political-communication",
+        "title": "Visual Political Communication Research (MA Thesis)",
+        "summary": "Master's thesis at Shahed University analyzing visual elements in Iranian presidential election campaigns (1997–2017) using a structured visual-semiotic and discourse coding framework.",
+        "methodsSummary": "Context: Completed MA thesis in Visual Communication, Shahed University (2018–2022), supervised by Dr. Nizamuddin Emamifar. Thesis grade 18.19/20 (official transcript; excluded from overall 17.52/20 GPA).\n\nMethod: Assembled a thesis corpus described in the CV record as approximately 80 campaign images and 33 promotional films, selected 18 discursive prototypes, and applied structured visual-semiotic and comparative discourse coding.\n\nCaveats: Qualitative interpretation does not establish causal effects on voters; corpus counts belong to the thesis record and must not be conflated with subsequent manuscript revisions."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/project",
+      "body": {
+        "locale": "fa",
+        "status": "draft",
+        "slug": "visual-political-communication",
+        "title": "پژوهش ارتباطات سیاسی بصری (پایان‌نامه ارشد)",
+        "summary": "پایان‌نامه کارشناسی ارشد دانشگاه شاهد: تحلیل عناصر تصویری تبلیغات انتخابات ریاست‌جمهوری ایران (۱۳۷۶ تا ۱۳۹۶) با چارچوب کدگذاری نشانه‌شناختی و گفتمانی.",
+        "methodsSummary": "زمینه: پایان‌نامه تکمیل‌شده کارشناسی ارشد ارتباط تصویری در دانشگاه شاهد (۱۳۹۷–۱۴۰۱) به راهنمایی دکتر نظام‌الدین امامی‌فر با نمره ۱۸.۱۹ از ۲۰ (در کارنامه رسمی مستقل از معدل کل ۱۷.۵۲).\n\nروش: گردآوری پیکره‌ای مشتمل بر حدود ۸۰ تصویر و ۳۳ فیلم تبلیغاتی (مطابق رکورد رزومه)، انتخاب ۱۸ نمونه گفتمانی و تحلیل مقایسه‌ای با چارچوب کدگذاری نشانه‌شناختی بصری و گفتمانی.\n\nقید علمی: تفسیر کیفی اثر علّی بر رأی‌دهندگان را اثبات نمی‌کند و اعداد پیکره پایان‌نامه نباید با بازنگری‌های بعدی مقاله خلط شوند."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/project",
+      "body": {
+        "locale": "en",
+        "status": "draft",
+        "slug": "tahamohammadi-platform",
+        "title": "Bilingual Research & Interactive Learning Platform",
+        "summary": "Multi-repository bilingual platform (tahamohamadi.ir) built with Astro 7, Django 5.2 / Django Ninja, React 19, LMD Bundle v2, Pyodide Python labs, interactive math labs, and an MCP/CLI CMS bridge.",
+        "methodsSummary": "Architecture: Three independent repositories — public static site (Astro 7, TypeScript, Tailwind CSS 4, Pagefind), content administration SPA (React 19, Vite, TypeScript), and backend API/CMS (Django 5.2, Django Ninja, PostgreSQL 17).\n\nLearning System: Hosts 10 bilingual courses (over 1,100 published lessons across mathematics, cognitive neuroscience, and IELTS) authored as LMD Bundle v2, synced via CI, with isolated Pyodide Python labs and interactive math widgets.\n\nAgent Tooling: Includes a scoped AdminApiToken model, zero-dependency MCP stdio server (taha-cms), and terminal CLI so AI harnesses can manage drafts and media safely under human-gated publishing."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/content/project",
+      "body": {
+        "locale": "fa",
+        "status": "draft",
+        "slug": "tahamohammadi-platform",
+        "title": "پلتفرم دوزبانه پژوهش و آموزش تعاملی (tahamohamadi.ir)",
+        "summary": "پلتفرم سه‌مخزنه دوزبانه مبتنی بر Astro 7، Django Ninja و React 19 همراه با ۱۰ دوره تعاملی، آزمایشگاه‌های پایتون و ریاضی، و سرور MCP/CLI اختصاصی مدیریت محتوا.",
+        "methodsSummary": "معماری: سه مخزن مستقل شامل سایت عمومی استاتیک (Astro 7، TypeScript، Tailwind CSS 4، Pagefind)، پنل ادمین (React 19، Vite، TypeScript) و بک‌اند (Django 5.2، Django Ninja، PostgreSQL 17).\n\nسامانه آموزش: میزبانی ۱۰ دوره دوزبانه (بیش از ۱٬۱۰۰ درس منتشرشده در ریاضیات هوش مصنوعی، علوم اعصاب شناختی و آیلتس) با قالب LMD Bundle v2، همگام‌سازی خودکار CI، آزمایشگاه ایزوله Python با Pyodide و ویجت‌های تعاملی ریاضی.\n\nابزارهای ایجنتی: مجهز به توکن محدوده محور (AdminApiToken)، سرور MCP استاندارد (taha-cms) و CLI ترمینال برای مدیریت امن پیش‌نویس و رسانه با گیت انتشار انسانی."
+      }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "_meta": {
+    "description": "Wave 1B site settings, contact info, SEO metadata, and 4 hash-pinned CV/Resume PDF uploads. Replace ifMatch timestamps with live /site/{locale} values before --apply --execute.",
+    "owner_decisions": {
+      "email": "mohammadi_t@icss.ac.ir",
+      "linkedin": "https://www.linkedin.com/in/taha-mohammadi",
+      "github": "https://github.com/tahamohamadi-ir",
+      "orcid": "https://orcid.org/0009-0006-7736-7638"
+    },
+    "note_before_apply": "Review Academic_CV_*.pdf and Industry_Resume_*.pdf for personal phone numbers before public publication. Re-hash if redacted PDFs are generated."
+  },
+  "operations": [
+    {
+      "method": "POST",
+      "path": "/media",
+      "file": "D:\\Project\\tahamohammadi-platform\\Docs\\01-product\\content-refresh-2026-12\\media\\taha-portrait-avatar.webp",
+      "sha256": "aa82dfb2c0d39c99d10caec576b2ad8523a7bf7f04edde1c7edb9dc52e46d1cb",
+      "title": "Taha Mohammadi — Portrait Avatar (480x480 WebP)",
+      "altTextEn": "Portrait of Taha Mohammadi",
+      "altTextFa": "پرتره طه محمدی"
+    },
+    {
+      "method": "POST",
+      "path": "/media",
+      "file": "D:\\Project\\tahamohammadi-platform\\Docs\\01-product\\content-refresh-2026-12\\media\\taha-portrait-card.webp",
+      "sha256": "f39b0fe5fa8b6a18aca8dc788b8223ca606d4948628b84d8bd4cc8226c035c43",
+      "title": "Taha Mohammadi — Portrait Card (640x800 WebP)",
+      "altTextEn": "Portrait of Taha Mohammadi",
+      "altTextFa": "پرتره طه محمدی"
+    },
+    {
+      "method": "POST",
+      "path": "/media",
+      "file": "D:\\Taha Mohamamdi\\Academia\\Apply\\PhD_Application_Master\\01_CV\\Academic_CV_EN.pdf",
+      "sha256": "a5fb3938845e623ccfbc7e52d1973f073958f1a0f358ce681562b2a7f8d44fe8",
+      "title": "Taha Mohammadi — Academic CV (English)",
+      "altTextEn": "Academic CV of Taha Mohammadi in English (PDF)",
+      "altTextFa": "رزومه آکادمیک طه محمدی به زبان انگلیسی (PDF)"
+    },
+    {
+      "method": "POST",
+      "path": "/media",
+      "file": "D:\\Taha Mohamamdi\\Academia\\Apply\\PhD_Application_Master\\01_CV\\Academic_CV_FA.pdf",
+      "sha256": "b83cec25a01f0f1d987e654d01bc07a324ac60807a091bb95f1ee02047c48f4f",
+      "title": "طه محمدی — رزومه آکادمیک (فارسی)",
+      "altTextEn": "Academic CV of Taha Mohammadi in Persian (PDF)",
+      "altTextFa": "رزومه آکادمیک طه محمدی به زبان فارسی (PDF)"
+    },
+    {
+      "method": "POST",
+      "path": "/media",
+      "file": "D:\\Taha Mohamamdi\\Academia\\Apply\\PhD_Application_Master\\01_CV\\Industry_Resume_EN.pdf",
+      "sha256": "932e58a854150482263c4a6848c829ab92978fc60c9c50a962deafd5b0e5b213",
+      "title": "Taha Mohammadi — Industry Resume (English)",
+      "altTextEn": "Industry software and AI resume of Taha Mohammadi in English (PDF)",
+      "altTextFa": "رزومه حرفه‌ای مهندسی نرم‌افزار و هوش مصنوعی طه محمدی (انگلیسی)"
+    },
+    {
+      "method": "POST",
+      "path": "/media",
+      "file": "D:\\Taha Mohamamdi\\Academia\\Apply\\PhD_Application_Master\\01_CV\\Industry_Resume_FA.pdf",
+      "sha256": "b4de34a831a6387f009e176630a816df251d454d35f9a9f87d0b6bf5dc46072e",
+      "title": "طه محمدی — رزومه حرفه‌ای و مهندسی (فارسی)",
+      "altTextEn": "Industry software and AI resume of Taha Mohammadi in Persian (PDF)",
+      "altTextFa": "رزومه حرفه‌ای مهندسی نرم‌افزار و هوش مصنوعی طه محمدی (فارسی)"
+    }
+  ],
+  "siteSettingsDrafts": {
+    "en": {
+      "brandName": "Taha Mohammadi",
+      "tagline": "Applied AI Researcher · Software Engineer · Open Educator",
+      "footerText": "Taha Mohammadi — Human-centered AI, trustworthy data systems, and bilingual open education. Tehran, Iran.",
+      "seoDefaultTitle": "Taha Mohammadi — Applied AI Researcher & Software Engineer",
+      "seoDefaultDescription": "Human-centered AI, Persian Text-to-SQL, wearable and neural signals, enterprise data systems, and bilingual interactive courses.",
+      "contact": {
+        "email": "mohammadi_t@icss.ac.ir",
+        "location": "Tehran, Iran",
+        "linkedin": "https://www.linkedin.com/in/taha-mohammadi",
+        "github": "https://github.com/tahamohamadi-ir",
+        "orcid": "https://orcid.org/0009-0006-7736-7638",
+        "employer": "MCI (Hamrah-e Aval)",
+        "employerUrl": "https://mci.ir",
+        "formEnabled": true
+      }
+    },
+    "fa": {
+      "brandName": "طه محمدی",
+      "tagline": "پژوهشگر هوش مصنوعی کاربردی · مهندس نرم‌افزار · مدرس دوره‌های باز",
+      "footerText": "طه محمدی — هوش مصنوعی انسان‌محور، سامانه‌های داده‌محور قابل اعتماد و آموزش باز دوزبانه. تهران، ایران.",
+      "seoDefaultTitle": "طه محمدی — پژوهشگر هوش مصنوعی کاربردی و مهندس نرم‌افزار",
+      "seoDefaultDescription": "پژوهش در هوش مصنوعی انسان‌محور، تبدیل زبان فارسی به SQL، حسگرهای پوشیدنی و سیگنال‌های عصبی، سامانه‌های سازمانی و دوره‌های تعاملی دوزبانه.",
+      "contact": {
+        "email": "mohammadi_t@icss.ac.ir",
+        "location": "تهران، ایران",
+        "linkedin": "https://www.linkedin.com/in/taha-mohammadi",
+        "github": "https://github.com/tahamohamadi-ir",
+        "orcid": "https://orcid.org/0009-0006-7736-7638",
+        "employer": "همراه اول",
+        "employerUrl": "https://mci.ir",
+        "formEnabled": true
+      }
+    }
+  }
+}
