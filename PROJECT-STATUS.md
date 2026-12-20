@@ -2,7 +2,9 @@
 
 Living status document for the whole platform: repositories, environments,
 server, gates, and a dated changelog of everything done.
-**Last updated: 2026-12-19 11:50 PST. See sections 4–6 for the v4.1 landing, dynamic CV, and `taha-cms` MCP production release.**
+**Last updated: 2026-12-20 08:10 PST. See sections 2–6 for Waves A–C public polish (`public-site` #92–#97), server disk cleanup & IP update (`45.195.250.145`), Root #72, and Back-End #52 (`PUT /api/v1/admin/site` fix, verified live HTTP 200).**
+
+**Previous update: 2026-12-19 11:50 PST (v4.1 landing, dynamic CV, and `taha-cms` MCP production release).**
 
 **Previous update: 2026-12-14 08:00 PST (public #90 mobile/link fixes; live verification).**
 
@@ -48,31 +50,23 @@ server, gates, and a dated changelog of everything done.
 
 ### Production — `https://tahamohamadi.ir`
 
-> 2026-10-23: direct GETs confirm current public content; SSH timed out before authentication. Container/image, SMTP and backup details below remain last-recorded history, not freshly verified server facts.
 - Stack: compose project `taha-cms-prod`
   (`/home/deploy/taha-cms-stage/deploy/docker-compose.prod.yml`, env `.env.prod`).
-- Database: `taha_prod` (container `taha-cms-prod-db-1`) — migrated from the
+- Database: `taha_prod` (container `taha-cms-prod-db-1`, `postgres:17-alpine`) — migrated from the
   legacy production data; test artifacts removed.
 - Ingress: managed apex block in the host Compose edge
   (`/home/deploy/cms-repo/infra/caddy/Caddyfile.compose`), upstreams
   `taha-prod-*`; TLS certificates already in the Caddy store.
-- DNS: Cloudflare (currently proxied); canonical `https://tahamohammadi.ir`.
-- Mail: Mailpit until real SMTP is configured (§8).
+- DNS: Cloudflare (proxied); canonical `https://tahamohammadi.ir`. Current production origin host is **`45.195.250.145`** (SSH alias `taha-prod`, port `22`; previous host `85.192.29.196:2222` / `taha-nl` is retired). Historical 2026-09-16 DNS closeout notes stay in
+  [`Docs/10-tracking/HERO-V2-PRODUCTION-FINAL-CLOSEOUT-2026-09-16.md`](Docs/10-tracking/HERO-V2-PRODUCTION-FINAL-CLOSEOUT-2026-09-16.md) and
+  [`Docs/10-tracking/PRODUCTION-STABILIZATION-2026-09-15.md`](Docs/10-tracking/PRODUCTION-STABILIZATION-2026-09-15.md).
+- Mail: Mailpit (`axllent/mailpit:v1.27`) until real SMTP is configured (§8).
 - Web content refresh: rebuild `taha-web-prod` + sync the
   `taha-cms-prod_prod_public_html` volume (see §10 commands).
-- Current release: **`prod-457b7fe7`** (Hero v2, promoted 2026-09-15 — only the web
-  service was recreated; previous `prod-7a5c495a` kept as rollback).
-- DNS: **resolved and verified (2026-09-16).** The apex `A` record is the single proxied record
-  `85.192.29.196` (id `f8921a153bd2b2c386fbf31fa1e481ff`) and the authoritative path now serves the
-  Cloudflare edge exactly as `proxied: true` implies: `dale` and `harmony`, over **UDP and TCP**
-  with `+norecurse`, return `172.67.220.35` / `104.21.24.197` with the AA flag, TTL 300, and the
-  identical SOA serial `2414083257`; `1.1.1.1` and `8.8.8.8` agree; `https://tahamohamadi.ir/en/`
-  and `/fa/` return HTTP/2 200. `213.176.74.133` occurs **zero** times in the zone and is no longer
-  authoritative (the 2026-09-15 finding was accurate for its date and is now historical/resolved).
-  Final record:
-  [`Docs/10-tracking/HERO-V2-PRODUCTION-FINAL-CLOSEOUT-2026-09-16.md`](Docs/10-tracking/HERO-V2-PRODUCTION-FINAL-CLOSEOUT-2026-09-16.md);
-  the original root-cause analysis stays as history in
-  [`Docs/10-tracking/PRODUCTION-STABILIZATION-2026-09-15.md`](Docs/10-tracking/PRODUCTION-STABILIZATION-2026-09-15.md).
+- Current running images (verified 2026-12-20):
+  - `taha-cms-prod-web-1`: **`taha-web-prod:prod-5a77a252`** (`public-site` PR #97)
+  - `taha-cms-prod-cms-1`: **`taha-cms-prod:prod-be-e1dc786b`** (`Back-End` PR #52)
+  - `taha-cms-prod-admin-1`: **`taha-admin-prod:prod-ad-b443139c`** (`admin-panel` PR #38)
 - Fonts in production are served by the **web container** (`/fonts/<family>/<file>.woff2`) after the
   2026-09-15 route correction; all ten referenced faces return `200 font/woff2`.
 
@@ -81,24 +75,22 @@ server, gates, and a dated changelog of everything done.
   containers `taha-cms-{cms,web,admin,caddy,db}` — untouched since the
   promotion; kept for rollback.
 
-## 3. Server inventory (`taha-nl`)
+## 3. Server inventory (`taha-prod`)
 
-- SSH: `85.192.29.196:2222`, user `deploy` (key on this machine, see §9).
+- SSH: `45.195.250.145:22`, user `deploy` (SSH alias `taha-prod`, key on this machine, see §9). The older `taha-nl` (`85.192.29.196:2222`) host is retired.
 - Running stacks: `taha-cms` (legacy), `taha-cms-stage`, `taha-cms-prod`,
   `phd-radar`.
-- Disk: 30 GB total, ~6.6 GB free (77% used). On 2026-09-13 it hit 99% (421 MB) and blocked a deploy; reclaimed to 9.7 GB by pruning only unused buildx cache + unused staging image tags, then ~6.6 GB after the release builds. ~11 GB of images remain reclaimable if it tightens again — monitor.
-- Backups: `/home/deploy/taha-cms-stage/backups/` — per-release deploy backups,
-  `legacy-20260911-165545` (old DB/media/static) and
-  `promotion-20260911-191139` (pre-promotion DBs + Caddy snapshot + checksums).
+- Disk: `38G` total, `16G` used, `23G` free (`42%` used as of 2026-12-20, down from `93%` / `3.1G` free after pruning 181 old Docker image tags and 31 old DB backups; `40%` immediately post-cleanup). Automated retention (keep 2 app images per repo + 14 DB backups) shipped in `public-site` [PR #92](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/pull/92).
+- Backups: `/home/deploy/taha-cms-stage/backups/` and `/home/deploy/backups/` — per-release deploy backups (latest 14 retained automatically), plus historical `legacy-20260911-165545` and `promotion-20260911-191139`.
 
 ## 4. Status by area
 
-| Area | Verified through 2026-12-19 | Remaining gate |
+| Area | Verified through 2026-12-20 | Remaining gate |
 | --- | --- | --- |
-| Site | Public release `ce9cc4ed` ([PR #91](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/pull/91), `taha-web-prod:prod-ce9cc4ed`). Live HTTP 200 on `/health/`, `/en/`, `/fa/`, `/en/cv/`, `/fa/cv/` with v4.1 markup and `#097b69` light accent. | Owner visual review remains open; `CMS-01`–`CMS-05` drafts not yet applied/published. |
-| Admin | `b443139c` ([PR #38](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-adminPanel/pull/38), `taha-admin-prod:prod-ad-b443139c`). `/admin/` HTTP 200 (`index-CqLFnxWJ.js`). Visual `/resumes` editor and `vite` lockfile security fix shipped. | Live authenticated `/resumes` edit/publish journey awaiting `TAHA_CMS_TOKEN` / sign-in. |
-| CMS | `0a8b17a0` ([PR #51](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-backEnd/pull/51), `taha-cms-prod:prod-be-0a8b17a0`). Migrations `content.0040_resume_document` and `security.0003_admin_api_token` applied; `/api/v1/cv/{en,fa}` return HTTP 200 (`[]`). | Mint `TAHA_CMS_TOKEN` on server to apply/publish `CMS-01`–`CMS-05` drafts. |
-| Delivery | [CMS run 50530397948](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50530397948), [public run 50530455819](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50530455819), [reclaim-disk run 50530814904](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50530814904), and [admin run 50531025656](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50531025656) succeeded. | This release does not approve visual sign-off or publish staged content plans. |
+| Site | Public release `5a77a25` ([PR #97](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/pull/97), `taha-web-prod:prod-5a77a252`). Waves A–C polish, illustrated scroll-animated `JourneyPath` timeline (`#93`, `#94`), and retention (`#92`) live. All live routes return HTTP 200 in `fa` and `en`; bilingual content published (portraits `id=2/3`, 9 projects, 2 books, 4 talks, 4 dynamic CVs, 2 learning roadmaps, localized `site/{en,fa}`, 6-band Home, portrait-hero About). | Owner visual review remains open; gallery content curation pending (structure ready). |
+| Admin | `b443139c` ([PR #38](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-adminPanel/pull/38), `taha-admin-prod:prod-ad-b443139c`). `/admin/` HTTP 200 (`index-CqLFnxWJ.js`). Visual `/resumes` editor and `vite` lockfile security fix shipped. | Authenticated browser smoke check of `/resumes` edit/publish remains optional. |
+| CMS | `e1dc786` ([PR #52](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-backEnd/pull/52), `taha-cms-prod:prod-be-e1dc786b`). Scoped `select_for_update(of=("self",))` in `PUT /api/v1/admin/site` fixed the PostgreSQL outer-join HTTP 500; live `GET /health/` (200), `GET /api/v1/admin/site` (200), and no-op `PUT /api/v1/admin/site` (200, unchanged `brandName`) verified. | Rotate `antigravity-local` `TAHA_CMS_TOKEN` when convenient. |
+| Delivery | Public runs [50535903191](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50535903191) (`#92`), [50599384624](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50599384624) (`#93`), [50603092201](https://github.com/tahamohamadi-ir/TahaMohamadi-platform-FrontEnd-publicSite/actions/runs/50603092201) (`#94`), [50621541605](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50621541605) (`#95`), [50628648022](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50628648022) (`#96`), [50638538122](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50638538122) (`#97`), and CMS run [50648039803](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50648039803) (`#52`) all succeeded. | These deploys do not sign off owner visual acceptance. |
 
 ### Historical area observations (October through December 2026)
 
@@ -129,12 +121,26 @@ The dated observations below describe earlier states. Use the release evidence a
 
 | Repository | Reviewed PR | Production merge |
 | --- | --- | --- |
-| ROOT | Docs PR (`docs/landing-v41-cv-mcp`) | Content plans + MCP docs only |
-| PUBLIC | #91 | `ce9cc4ed` |
-| ADMIN | #38 | `b443139c` |
-| BACKEND | #51 | `0a8b17a0` |
+| ROOT | [PR #72](https://github.com/tahamohamadi-ir/TahaMohammadi-platform/pull/72) (+ this status PR) | `bb998fe` (docs only) |
+| PUBLIC | [PR #97](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/pull/97) | `5a77a25` (`prod-5a77a252`) |
+| ADMIN | [PR #38](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-adminPanel/pull/38) | `b443139c` (`prod-ad-b443139c`) |
+| BACKEND | [PR #52](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-backEnd/pull/52) | `e1dc786` (`prod-be-e1dc786b`) |
 
 ## 6. Changelog
+
+### 2026-12-20
+
+- 08:10 PST · **Waves A–C public polish, server optimization, `PUT /api/v1/admin/site` fix, and status/IP refresh.**
+  - **Back-End [PR #52](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-backEnd/pull/52)** (`e1dc786`, CI run [50647764373](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-backEnd/actions/runs/50647764373)): scoped `SiteSettings.objects.select_for_update(of=("self",))` in `apps/api/admin_siteconfig.py` to fix the PostgreSQL HTTP 500 (`FOR UPDATE cannot be applied to the nullable side of an outer join`) and added regression test `test_settings_put_select_for_update_scopes_lock_to_self`. Deployed as `taha-cms-prod:prod-be-e1dc786b` via [run 50648039803](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50648039803) and verified live: `GET /health/` 200, `GET /api/v1/admin/site` 200, no-op `PUT /api/v1/admin/site` 200 with unchanged `brandName`.
+  - **Server optimization & automated retention:** pruned 181 old Docker image tags and 31 old DB backups on `taha-prod` (`45.195.250.145:22`), dropping root disk from `93%` (`3.1G` free) to `40%` (`23G` free; `42%` after the latest CMS build). `public-site` [PR #92](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/pull/92) (`ca3ca86`, [run 50535903191](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50535903191)) added automatic 2-image-per-repo and 14-DB-backup retention to deploy scripts.
+  - **Live bilingual content published:** portraits `id=2`/`id=3`, 9 bilingual projects, 2 books, 4 talks, 4 dynamic resumes (`academic`/`industry` × `en`/`fa`), 2 learning roadmaps (`mathematics-for-ai`, `machine-learning-engineer`), localized `site/{en,fa}`, global `SiteSettings`, 6-band Home (`en id=3`, `fa id=4`), and portrait-hero About (`en id=5`, `fa id=6`).
+  - **`JourneyPath` timeline redesign:** `public-site` [PR #93](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/pull/93) (`3efb04f`, [run 50599384624](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50599384624)) added a 5-stage bento progression; [PR #94](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/pull/94) (`78e337e`, [run 50603092201](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50603092201)) replaced it with an alternating scroll-animated illustrated timeline.
+  - **Site-wide polish Waves A–C:**
+    - **Wave A — [PR #95](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/pull/95)** (`6a775ab`, [run 50621541605](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50621541605)): removed global `text-align: justify` from `main p, main li`, localized `PublicationsList` labels, hid metadata-only badge on book cards, aligned `CtaBand`, and balanced Home `#selected-work`.
+    - **Wave B — [PR #96](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/pull/96)** (`847a384`, [run 50628648022](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50628648022)): added 3D Editorial Book Cover SVG with unique dot-pattern IDs, upgraded `/projects/` to a filterable card grid with diagram covers, and styled `/blog/` search + split Book Feature Card.
+    - **Wave C — [PR #97](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/pull/97)** (`5a77a25`, [run 50638538122](https://github.com/tahamohamadi-ir/TahaMohammadi-platform-FrontEnd-publicSite/actions/runs/50638538122)): deduplicated `/research/` systems vs. topics, removed stray Latin name in Persian `ResearchStatement`, added 2-column Learning Roadmaps companion & Talk cards on `/education/`, and upgraded `/about/` with portrait hero, domains, "Now", and 3-path CTA.
+  - **AI resources audit:** Root [PR #72](https://github.com/tahamohamadi-ir/TahaMohammadi-platform/pull/72) (`bb998fe`) added [`Docs/06-operations/AI-RESOURCES-ADOPTION.md`](Docs/06-operations/AI-RESOURCES-ADOPTION.md).
+  - **Server inventory updated:** replaced retired `taha-nl` (`85.192.29.196:2222`) in §2–§3 with live `taha-prod` (`45.195.250.145:22`). Historical entries below remain unchanged.
 
 ### 2026-12-19
 
